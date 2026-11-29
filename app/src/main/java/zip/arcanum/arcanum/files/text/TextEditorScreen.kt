@@ -296,7 +296,6 @@ fun TextEditorScreen(
                         TextEditorViewModel.Failure.NOT_TEXT  -> stringResource(R.string.editor_error_not_text_desc)
                         else                                  -> null
                     },
-                    loop     = false,
                     modifier = Modifier.padding(horizontal = 32.dp)
                 )
 

@@ -111,9 +111,6 @@
 # ── Coil ─────────────────────────────────────────────────────────────────────
 -dontwarn coil.**
 
-# ── Lottie ───────────────────────────────────────────────────────────────────
--dontwarn com.airbnb.lottie.**
-
 # ── AboutLibraries ───────────────────────────────────────────────────────────
 -keep class com.mikepenz.aboutlibraries.** { *; }
 -dontwarn com.mikepenz.aboutlibraries.**

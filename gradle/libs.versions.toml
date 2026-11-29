@@ -27,7 +27,6 @@ biometric = "1.1.0"
 coil = "2.5.0"
 media3 = "1.2.0"
 haze = "1.5.3"
-lottieCompose = "6.6.4"
 timber = "5.0.1"
 kotlinxSerialization = "1.6.2"
 metadataExtractor = "2.19.0"
@@ -78,7 +77,6 @@ media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", versi
 media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3" }
 media3-session = { group = "androidx.media3", name = "media3-session", version.ref = "media3" }
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
-lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
 timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 metadata-extractor = { module = "com.drewnoakes:metadata-extractor", version.ref = "metadataExtractor" }

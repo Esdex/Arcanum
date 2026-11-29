@@ -197,7 +197,6 @@ dependencies {
 
     // UI libraries
     implementation(libs.haze)
-    implementation(libs.lottie.compose)
     implementation(libs.aboutlibraries.compose.m3)
 
     // EXIF reading

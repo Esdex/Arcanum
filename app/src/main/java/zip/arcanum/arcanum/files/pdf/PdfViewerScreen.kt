@@ -182,7 +182,6 @@ fun PdfViewerScreen(
                             stringResource(R.string.pdf_error_password_desc)
                         else -> null
                     },
-                    loop     = false,
                     modifier = Modifier.padding(horizontal = 32.dp)
                 )
 
