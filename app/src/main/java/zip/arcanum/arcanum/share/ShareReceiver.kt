@@ -16,8 +16,11 @@ import androidx.core.content.IntentCompat
  */
 object ShareReceiver {
 
-    private fun aliasComponent(context: Context) =
-        ComponentName(context, context.packageName + ".ShareReceiverAlias")
+    // A component is named by its class, which stays in the code's namespace; the package name
+    // gains ".debug" in the development build, so it cannot be used to build the class name.
+    private const val ALIAS = "zip.arcanum.ShareReceiverAlias"
+
+    private fun aliasComponent(context: Context) = ComponentName(context, ALIAS)
 
     fun setEnabled(context: Context, enabled: Boolean) {
         val state = if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
