@@ -405,7 +405,7 @@ fun FileManagerScreen(
                     }
                     state.files.isEmpty() -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
                         EmptyStateView(
-                            lottieRes = R.raw.empty_files,
+                            hero      = Hero.GHOST,
                             title     = if (state.searchQuery.isNotBlank()) stringResource(R.string.files_empty_no_results_title) else stringResource(R.string.files_empty_folder_title),
                             subtitle  = if (state.searchQuery.isNotBlank()) stringResource(R.string.files_empty_no_results_subtitle)
                                         else stringResource(R.string.files_empty_folder_subtitle),
