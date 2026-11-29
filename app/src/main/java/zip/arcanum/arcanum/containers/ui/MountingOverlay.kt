@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -121,71 +123,73 @@ fun MountingOverlay(
         Crossfade(
             targetState   = isError,
             animationSpec = tween(400),
-            modifier      = Modifier.align(Alignment.Center),
+            modifier      = Modifier.fillMaxSize(),
             label         = "mount_overlay_state"
         ) { error ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier            = Modifier.padding(horizontal = 40.dp)
-            ) {
-                if (error) {
-                    ResultMark(success = false, modifier = Modifier.size(180.dp))
+            if (error) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier            = Modifier.padding(horizontal = 40.dp)
+                    ) {
+                        ResultMark(success = false, modifier = Modifier.size(180.dp))
 
-                    Spacer(Modifier.height(36.dp))
+                        Spacer(Modifier.height(36.dp))
 
-                    Text(
-                        text       = stringResource(R.string.mount_error_title),
-                        style      = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color      = Color.White,
-                        textAlign  = TextAlign.Center
-                    )
-
-                    Spacer(Modifier.height(14.dp))
-
-                    if (showCredentialHints) {
-                        // Failed decryption - could be any of several credential factors, so keep
-                        // the generic body plus the checklist of things to verify.
                         Text(
-                            text      = stringResource(R.string.mount_error_body),
-                            style     = MaterialTheme.typography.bodyMedium,
-                            color     = Color.White.copy(alpha = 0.6f),
-                            textAlign = TextAlign.Center
+                            text       = stringResource(R.string.mount_error_title),
+                            style      = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color      = Color.White,
+                            textAlign  = TextAlign.Center
                         )
 
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(14.dp))
 
-                        listOf(
-                            stringResource(R.string.mount_error_reason_password),
-                            stringResource(R.string.mount_error_reason_pim),
-                            stringResource(R.string.mount_error_reason_prf),
-                            stringResource(R.string.mount_error_reason_not_valid),
-                            stringResource(R.string.mount_error_reason_old_algo),
-                        ).forEach { item ->
+                        if (showCredentialHints) {
+                            // Failed decryption - could be any of several credential factors, so keep
+                            // the generic body plus the checklist of things to verify.
                             Text(
-                                text     = "• $item",
-                                style    = MaterialTheme.typography.bodySmall,
-                                color    = Color.White.copy(alpha = 0.5f),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 2.dp)
+                                text      = stringResource(R.string.mount_error_body),
+                                style     = MaterialTheme.typography.bodyMedium,
+                                color     = Color.White.copy(alpha = 0.6f),
+                                textAlign = TextAlign.Center
+                            )
+
+                            Spacer(Modifier.height(12.dp))
+
+                            listOf(
+                                stringResource(R.string.mount_error_reason_password),
+                                stringResource(R.string.mount_error_reason_pim),
+                                stringResource(R.string.mount_error_reason_prf),
+                                stringResource(R.string.mount_error_reason_not_valid),
+                                stringResource(R.string.mount_error_reason_old_algo),
+                            ).forEach { item ->
+                                Text(
+                                    text     = "• $item",
+                                    style    = MaterialTheme.typography.bodySmall,
+                                    color    = Color.White.copy(alpha = 0.5f),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 2.dp)
+                                )
+                            }
+                        } else {
+                            // Specific, self-explanatory failure (e.g. read-only storage location):
+                            // show its reason verbatim instead of the credential checklist.
+                            Text(
+                                text      = errorMessage ?: stringResource(R.string.mount_error_body),
+                                style     = MaterialTheme.typography.bodyMedium,
+                                color     = Color.White.copy(alpha = 0.6f),
+                                textAlign = TextAlign.Center
                             )
                         }
-                    } else {
-                        // Specific, self-explanatory failure (e.g. read-only storage location):
-                        // show its reason verbatim instead of the credential checklist.
-                        Text(
-                            text      = errorMessage ?: stringResource(R.string.mount_error_body),
-                            style     = MaterialTheme.typography.bodyMedium,
-                            color     = Color.White.copy(alpha = 0.6f),
-                            textAlign = TextAlign.Center
-                        )
                     }
-                } else {
-                    UnlockingSafe(Modifier.size(180.dp))
-
-                    Spacer(Modifier.height(36.dp))
-
+                }
+            } else {
+                // Where the success screen puts its safe, to the pixel: the handle that stops
+                // there is this one, carried on through SafeHandoff.
+                MountStage(picture = { UnlockingSafe(Modifier.fillMaxSize()) }) {
                     Text(
                         text       = stringResource(R.string.mount_unlocking),
                         style      = MaterialTheme.typography.titleLarge,
@@ -334,3 +338,38 @@ private fun BlinkingCursor() {
         color = Color(0xFF57FF81)
     )
 }
+
+/**
+ * The layout the mounting screen and the success screen after it share: the picture's middle a
+ * fixed way above the screen's, whatever the text under it, so one screen can fade into the
+ * other with the picture standing still.
+ */
+@Composable
+internal fun MountStage(
+    picture: @Composable () -> Unit,
+    text: @Composable ColumnScope.() -> Unit
+) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val pictureTop = maxHeight / 2 - STAGE_LIFT - STAGE_PICTURE / 2
+        Box(
+            modifier         = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = pictureTop)
+                .size(STAGE_PICTURE),
+            contentAlignment = Alignment.Center
+        ) { picture() }
+        Column(
+            modifier            = Modifier
+                .align(Alignment.TopCenter)
+                .padding(top = pictureTop + STAGE_PICTURE + STAGE_GAP)
+                .padding(horizontal = 40.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            content             = text
+        )
+    }
+}
+
+private val STAGE_PICTURE = 180.dp
+private val STAGE_GAP     = 36.dp
+// About where the picture's middle sat while the whole block was centred.
+private val STAGE_LIFT    = 60.dp
