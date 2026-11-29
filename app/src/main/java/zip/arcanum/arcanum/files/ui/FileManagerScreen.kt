@@ -177,6 +177,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Corners
 
 private val MEDIA_EXTENSIONS = setOf(
     "jpg", "jpeg", "png", "gif", "webp", "bmp", "heic", "heif",
@@ -1071,7 +1072,7 @@ private fun FileManagerTopBar(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(R.string.files_title))
                     if (isReadOnly) {
-                        Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(50), color = MaterialTheme.colorScheme.primary) {
+                        Surface(shape = Corners.pill, color = MaterialTheme.colorScheme.primary) {
                             Text(
                                 text     = stringResource(R.string.vault_mount_read_only),
                                 style    = MaterialTheme.typography.labelSmall,
@@ -2082,7 +2083,7 @@ private fun DestinationPickerSheetContent(
                             }
                         },
                         placeholder   = { Text(stringResource(R.string.files_dest_filter_placeholder)) },
-                        shape         = RoundedCornerShape(50),
+                        shape         = Corners.pill,
                         modifier      = Modifier.fillMaxWidth().focusRequester(searchFocus)
                     )
                 } else {

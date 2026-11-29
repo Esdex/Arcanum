@@ -113,6 +113,7 @@ import zip.arcanum.core.database.entities.MediaFileType
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.activity.compose.BackHandler
+import zip.arcanum.core.theme.Corners
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -338,7 +339,7 @@ private fun GalleryTopBar(
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.gallery_title))
                         if (isReadOnly) {
-                            Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primary) {
+                            Surface(shape = Corners.pill, color = MaterialTheme.colorScheme.primary) {
                                 Text(
                                     text     = stringResource(R.string.vault_mount_read_only),
                                     style    = MaterialTheme.typography.labelSmall,

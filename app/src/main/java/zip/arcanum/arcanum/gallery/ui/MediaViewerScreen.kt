@@ -201,6 +201,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.abs
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Corners
 
 @OptIn(ExperimentalMaterial3Api::class)
 @androidx.annotation.OptIn(UnstableApi::class)
@@ -837,7 +838,7 @@ fun MediaViewerScreen(
                     verticalAlignment     = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier
-                        .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(50))
+                        .background(Color.Black.copy(alpha = 0.6f), Corners.pill)
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 ) {
                     Text(stringResource(R.string.player_hold_speed), color = Color.White, style = MaterialTheme.typography.labelLarge)
@@ -883,7 +884,7 @@ fun MediaViewerScreen(
                     verticalAlignment     = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     modifier = Modifier
-                        .clip(RoundedCornerShape(50))
+                        .clip(Corners.pill)
                         .background(Color.Black.copy(alpha = 0.6f))
                         .clickable {
                             isLocked   = false
@@ -2080,7 +2081,7 @@ private fun SwipeLevelIndicator(kind: SwipeKind, level: Float) {
         verticalAlignment     = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier
-            .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(50))
+            .background(Color.Black.copy(alpha = 0.6f), Corners.pill)
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Icon(

@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import zip.arcanum.core.theme.LocalAmoledMode
+import zip.arcanum.core.theme.Corners
 
 @Composable
 fun AppDialog(
@@ -44,7 +45,7 @@ fun AppDialog(
 
     if (isAmoled) {
         val hazeState   = LocalHazeState.current
-        val dialogShape = RoundedCornerShape(28.dp)
+        val dialogShape = RoundedCornerShape(Corners.Panel)
 
         /*
          * A screen that provides no HazeState has nothing behind this dialog to blur,

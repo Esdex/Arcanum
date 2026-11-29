@@ -34,6 +34,7 @@ import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import zip.arcanum.core.theme.LocalAmoledMode
+import zip.arcanum.core.theme.Corners
 
 /*
  * The HazeState a screen puts up for the frosted-glass overlays inside it, or null when
@@ -93,7 +94,7 @@ fun AppSheet(
 
     val scrimColor = if (isAmoled) Color.Black.copy(alpha = 0.72f)
                      else Color.Black.copy(alpha = 0.32f)
-    val sheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 40.dp, bottomEnd = 40.dp)
+    val sheetShape = RoundedCornerShape(topStart = Corners.Panel, topEnd = Corners.Panel, bottomStart = 40.dp, bottomEnd = 40.dp)
 
     val noUpwardScroll = remember {
         object : NestedScrollConnection {

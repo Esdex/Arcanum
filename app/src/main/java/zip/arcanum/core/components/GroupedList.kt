@@ -44,6 +44,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import zip.arcanum.R
+import zip.arcanum.core.theme.Corners
 
 /**
  * Rows that belong together, drawn as one block of cards.
@@ -328,8 +329,8 @@ fun groupShape(index: Int, count: Int): Shape {
     }
 }
 
-private val OUTER_RADIUS = 28.dp
-private val INNER_RADIUS = 6.dp
+private val OUTER_RADIUS = Corners.Panel
+private val INNER_RADIUS = Corners.Inner
 private val GAP = 3.dp
 
 // The height of a Material switch plus the row's padding: what a row is when it holds one.

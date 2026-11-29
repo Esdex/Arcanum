@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Button
@@ -42,6 +41,7 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 import kotlinx.coroutines.launch
 import zip.arcanum.R
+import zip.arcanum.core.theme.Corners
 
 private data class OnboardingPage(
     val titleRes: Int,
@@ -103,7 +103,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                         modifier = Modifier
                             .height(8.dp)
                             .width(dotWidth)
-                            .clip(RoundedCornerShape(99.dp))
+                            .clip(Corners.pill)
                             .background(dotColor)
                     )
                 }
@@ -119,7 +119,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
-                shape    = RoundedCornerShape(99.dp)
+                shape    = Corners.pill
             ) {
                 Row(
                     verticalAlignment     = Alignment.CenterVertically,

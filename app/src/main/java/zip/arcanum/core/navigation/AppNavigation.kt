@@ -1,7 +1,6 @@
 package zip.arcanum.core.navigation
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -71,6 +70,7 @@ import zip.arcanum.arcanum.containers.ui.GenerateKeyfileScreen
 import zip.arcanum.arcanum.containers.ui.MoveVaultScreen
 import zip.arcanum.setup.PinEntryScreen
 import zip.arcanum.setup.SetupPinScreen
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun AppNavigation(
@@ -296,10 +296,10 @@ fun AppNavigation(
                 when (targetState.destination.route) {
                     Screen.Calculator.route,
                     Screen.PinEntry.route -> slideOutHorizontally(tween(300)) { it }
-                    else                  -> slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { -it }
+                    else                  -> slideOutHorizontally(Motion.screen()) { -it }
                 }
             },
-            popEnterTransition = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { -it } }
+            popEnterTransition = { slideInHorizontally(Motion.screen()) { -it } }
         ) {
             VaultScreen(
                 onLock = {
@@ -370,8 +370,8 @@ fun AppNavigation(
         // ── App settings ────────────────────────────────────────────────
         composable(
             route             = Screen.AppSettings.route,
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) {
             // Pass the Activity-scoped VM so requestDisguise() reaches MainActivity's observer.
             SettingsScreen(
@@ -428,8 +428,8 @@ fun AppNavigation(
         composable(
             route             = Screen.PhotoEditor.route,
             arguments         = listOf(navArgument(Screen.PhotoEditor.ARG) { type = NavType.StringType }),
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) {
             PhotoEditorScreen(onBack = { savedFileId ->
                 if (savedFileId != null) {
@@ -542,8 +542,8 @@ fun AppNavigation(
         // ── What's new (opens Settings directly at the What's New subscreen) ─
         composable(
             route             = Screen.WhatsNew.route,
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) {
             SettingsScreen(
                 onBack       = { navController.popBackStack() },
@@ -555,8 +555,8 @@ fun AppNavigation(
         // ── Donations (Settings opened at its subscreen) ──
         composable(
             route             = Screen.Donations.route,
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) {
             SettingsScreen(
                 onBack         = { navController.popBackStack() },
@@ -567,8 +567,8 @@ fun AppNavigation(
 
         composable(
             route             = Screen.About.route,
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) {
             SettingsScreen(
                 onBack    = { navController.popBackStack() },
@@ -623,8 +623,8 @@ fun AppNavigation(
         composable(
             route             = Screen.VaultInfo.route,
             arguments         = listOf(navArgument(Screen.VaultInfo.ARG) { type = NavType.StringType }),
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) { backStackEntry ->
             val containerId = backStackEntry.arguments?.getString(Screen.VaultInfo.ARG) ?: return@composable
             val parentEntry = remember(backStackEntry) { navController.getBackStackEntry(Screen.VaultScreen.route) }
@@ -675,8 +675,8 @@ fun AppNavigation(
         composable(
             route             = Screen.MountScreen.route,
             arguments         = listOf(navArgument(Screen.MountScreen.ARG) { type = NavType.StringType }),
-            enterTransition   = { slideInHorizontally(tween(350, easing = EaseInOutCubic)) { it } },
-            popExitTransition = { slideOutHorizontally(tween(350, easing = EaseInOutCubic)) { it } }
+            enterTransition   = { slideInHorizontally(Motion.screen()) { it } },
+            popExitTransition = { slideOutHorizontally(Motion.screen()) { it } }
         ) { backStackEntry ->
             val containerId = backStackEntry.arguments?.getString(Screen.MountScreen.ARG) ?: return@composable
             val parentEntry = remember(backStackEntry) { navController.getBackStackEntry(Screen.VaultScreen.route) }

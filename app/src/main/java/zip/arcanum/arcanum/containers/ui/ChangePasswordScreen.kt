@@ -95,6 +95,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Corners
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -574,7 +575,7 @@ private fun ChPwdStep3(
             color      = if (done) Color(0xFF16A34A) else accentColor,
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             strokeCap  = StrokeCap.Round,
-            modifier   = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(99.dp))
+            modifier   = Modifier.fillMaxWidth().height(8.dp).clip(Corners.pill)
         )
         Spacer(Modifier.height(6.dp))
         Text(

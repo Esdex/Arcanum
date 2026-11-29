@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -45,6 +44,7 @@ import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
+import zip.arcanum.core.theme.Corners
 
 @Composable
 fun FloatingBottomBar(
@@ -56,7 +56,7 @@ fun FloatingBottomBar(
     modifier: Modifier = Modifier,
     rotatingItem: BottomNavItem? = null
 ) {
-    val pillShape    = RoundedCornerShape(50)
+    val pillShape    = Corners.pill
     val surfaceColor = MaterialTheme.colorScheme.surface
 
     Box(modifier = modifier.clip(pillShape)) {
@@ -141,7 +141,7 @@ private fun FloatingBarItem(
         verticalAlignment     = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
         modifier              = modifier
-            .clip(RoundedCornerShape(50))
+            .clip(Corners.pill)
             .background(bgColor)
             .clickable(onClick = onClick)
             .padding(horizontal = if (selected) 16.dp else 12.dp, vertical = 10.dp)

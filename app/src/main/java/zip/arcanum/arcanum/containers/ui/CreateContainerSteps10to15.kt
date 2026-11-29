@@ -89,6 +89,7 @@ import kotlinx.coroutines.delay
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import androidx.compose.ui.res.stringResource
+import zip.arcanum.core.theme.Corners
 
 // ─── Step 10: Hidden Volume Info ─────────────────────────────────────────────
 
@@ -410,7 +411,7 @@ fun StepHiddenPassword(
                 color      = hiddenStrengthColor,
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 strokeCap  = StrokeCap.Round,
-                modifier   = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp))
+                modifier   = Modifier.fillMaxWidth().height(6.dp).clip(Corners.pill)
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(hiddenStrengthLabel, style = MaterialTheme.typography.labelSmall, color = hiddenStrengthColor)
@@ -608,7 +609,7 @@ fun StepHiddenEntropy(state: CreateContainerState, onAddPoint: (Int, Int) -> Uni
             color      = if (done) Color(0xFF16A34A) else accentColor,
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             strokeCap  = StrokeCap.Round,
-            modifier   = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(99.dp))
+            modifier   = Modifier.fillMaxWidth().height(8.dp).clip(Corners.pill)
         )
         Spacer(Modifier.height(6.dp))
         Text(

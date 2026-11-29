@@ -42,6 +42,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import zip.arcanum.core.database.entities.MediaFileEntity
+import zip.arcanum.core.theme.Corners
 
 /**
  * Where each item of the gallery grid sits, for the fast scroller (#191).
@@ -320,7 +321,7 @@ internal fun GalleryFastScroller(
                 Modifier
                     .padding(end = 4.dp)
                     .size(width = handleWidth, height = HANDLE_HEIGHT)
-                    .clip(RoundedCornerShape(50))
+                    .clip(Corners.pill)
                     .background(
                         if (dragging) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)

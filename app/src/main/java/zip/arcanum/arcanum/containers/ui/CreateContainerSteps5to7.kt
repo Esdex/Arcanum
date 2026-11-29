@@ -76,6 +76,7 @@ import androidx.compose.ui.res.stringResource
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Corners
 
 // ─── Step 5: Password ─────────────────────────────────────────────────────────
 
@@ -170,7 +171,7 @@ fun StepPassword(
                 color      = strengthColor,
                 trackColor = MaterialTheme.colorScheme.surfaceVariant,
                 strokeCap  = StrokeCap.Round,
-                modifier   = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp))
+                modifier   = Modifier.fillMaxWidth().height(6.dp).clip(Corners.pill)
             )
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(strengthLabel, style = MaterialTheme.typography.labelSmall, color = strengthColor)
@@ -511,7 +512,7 @@ fun StepEntropy(state: CreateContainerState, onAddPoint: (Int, Int) -> Unit) {
             color      = if (done) Color(0xFF16A34A) else accentColor,
             trackColor = MaterialTheme.colorScheme.surfaceVariant,
             strokeCap  = StrokeCap.Round,
-            modifier   = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(99.dp))
+            modifier   = Modifier.fillMaxWidth().height(8.dp).clip(Corners.pill)
         )
         Spacer(Modifier.height(6.dp))
         Text(

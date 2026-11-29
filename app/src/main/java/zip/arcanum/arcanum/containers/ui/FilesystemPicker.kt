@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
+import zip.arcanum.core.theme.Corners
 
 /**
  * Which filesystem to suggest for a volume of [sizeMb].
@@ -130,7 +131,7 @@ private fun FilesystemCard(
                     if (recommended) {
                         Surface(
                             color = MaterialTheme.colorScheme.primary,
-                            shape = RoundedCornerShape(99.dp)
+                            shape = Corners.pill
                         ) {
                             Text(
                                 text     = stringResource(R.string.create_fs_recommended),
@@ -194,7 +195,7 @@ private fun OsChip(os: String, support: Boolean?) {
         null -> Triple("⚠️", Color(0xFFF59E0B).copy(alpha = 0.12f), Color(0xFFB45309))
         else -> Triple("❌", MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f), MaterialTheme.colorScheme.error)
     }
-    Surface(color = bg, shape = RoundedCornerShape(99.dp)) {
+    Surface(color = bg, shape = Corners.pill) {
         Text(
             text     = "$icon $os${if (support == null) stringResource(R.string.create_fs_os_read_only) else ""}",
             style    = MaterialTheme.typography.labelSmall,

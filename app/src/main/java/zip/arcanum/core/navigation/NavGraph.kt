@@ -79,9 +79,9 @@ import zip.arcanum.core.database.entities.MediaFileType
 import zip.arcanum.core.navigation_components.BottomNavItem
 import zip.arcanum.core.navigation_components.FloatingBottomBar
 import zip.arcanum.core.theme.LocalAmoledMode
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Corners
 
 private val containerTabs = listOf(
     BottomNavItem.ContainerFiles,
@@ -373,7 +373,7 @@ private fun GalleryTopBar(
                             Text(stringResource(R.string.nav_gallery))
                             if (isReadOnly) {
                                 Surface(
-                                    shape = RoundedCornerShape(50),
+                                    shape = Corners.pill,
                                     color = MaterialTheme.colorScheme.primary
                                 ) {
                                     Text(
