@@ -29,10 +29,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.R
 
 /**
@@ -54,8 +50,6 @@ fun WarningOverlay(
     onDismiss: () -> Unit,
     dismissLabel: String = stringResource(R.string.common_cancel)
 ) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.warning))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -84,11 +78,7 @@ fun WarningOverlay(
                         .padding(bottom = 180.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    LottieAnimation(
-                        composition = composition,
-                        progress    = { progress },
-                        modifier    = Modifier.size(160.dp)
-                    )
+                    WarningMark(Modifier.size(160.dp))
 
                     Spacer(Modifier.height(16.dp))
 

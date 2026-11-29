@@ -50,10 +50,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.fragment.app.FragmentActivity
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import androidx.compose.ui.res.stringResource
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
@@ -67,6 +63,8 @@ import zip.arcanum.core.components.SettingsGroup
 import zip.arcanum.core.components.GroupedRow
 import zip.arcanum.core.components.GroupedSwitch
 import zip.arcanum.core.components.GroupedBox
+import zip.arcanum.core.components.WarningMark
+import zip.arcanum.core.components.ShieldMark
 
 // Settings / Security: the PIN, biometrics, auto-lock, screenshots and the disguise.
 
@@ -336,13 +334,7 @@ private fun ScreenshotWarningOverlay(
             ) {
                 Spacer(Modifier.weight(1f))
 
-                val lottieComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.warning))
-                val lottieProgress    by animateLottieCompositionAsState(composition = lottieComposition, iterations = 1)
-                LottieAnimation(
-                    composition = lottieComposition,
-                    progress    = { lottieProgress },
-                    modifier    = Modifier.size(140.dp)
-                )
+                WarningMark(Modifier.size(140.dp), danger = true)
 
                 Spacer(Modifier.height(8.dp))
 
@@ -455,8 +447,6 @@ private fun ScreenshotWarningOverlay(
 fun DisguiseOverlay(onApply: () -> Unit, onMaybeLater: () -> Unit) {
     BackHandler(enabled = true) { /* non-dismissable */ }
 
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.shield))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     Dialog(
         onDismissRequest = { /* non-dismissable */ },
@@ -482,11 +472,7 @@ fun DisguiseOverlay(onApply: () -> Unit, onMaybeLater: () -> Unit) {
                         .padding(horizontal = 28.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    LottieAnimation(
-                        composition = composition,
-                        progress    = { progress },
-                        modifier    = Modifier.size(160.dp)
-                    )
+                    ShieldMark(Modifier.size(160.dp))
 
                     Spacer(Modifier.height(16.dp))
 

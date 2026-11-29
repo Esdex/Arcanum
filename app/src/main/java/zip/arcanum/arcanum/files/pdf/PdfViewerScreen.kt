@@ -65,6 +65,7 @@ import kotlinx.coroutines.launch
 import zip.arcanum.core.components.EmptyStateView
 import kotlin.math.roundToInt
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.Hero
 
 /**
  * Reading a PDF without letting it out of the vault (#137).
@@ -164,10 +165,10 @@ fun PdfViewerScreen(
 
                 state.failure != null -> EmptyStateView(
                     // The error animation for the two that are errors; a vault closed on
-                    // purpose is not one, and gets the quieter of the two.
-                    lottieRes = when (state.failure) {
-                        PdfViewerViewModel.Failure.VAULT_CLOSED -> R.raw.info
-                        else                                    -> R.raw.error
+                    // purpose is not one, and gets the padlock shutting instead.
+                    hero = when (state.failure) {
+                        PdfViewerViewModel.Failure.VAULT_CLOSED -> Hero.LOCKED
+                        else                                    -> Hero.ERROR
                     },
                     title    = stringResource(
                         when (state.failure) {

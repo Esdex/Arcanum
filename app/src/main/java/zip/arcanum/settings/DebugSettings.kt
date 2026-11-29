@@ -66,10 +66,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.fragment.app.FragmentActivity
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.res.painterResource
@@ -90,6 +86,7 @@ import zip.arcanum.core.theme.ArcanumHazeStyle
 import zip.arcanum.core.theme.LocalAmoledMode
 import android.widget.Toast
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.WarningMark
 
 // Settings / Debug: the developer screen, and the largest of them.
 
@@ -933,13 +930,7 @@ private fun DebugWarningDialog(
             },
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-                val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.warning))
-                val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
-                LottieAnimation(
-                    composition = composition,
-                    progress    = { progress },
-                    modifier    = Modifier.size(120.dp)
-                )
+                WarningMark(Modifier.size(120.dp), danger = true)
 
                 Spacer(Modifier.height(4.dp))
 

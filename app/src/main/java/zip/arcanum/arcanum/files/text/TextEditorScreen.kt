@@ -75,6 +75,7 @@ import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.EmptyStateView
 import zip.arcanum.core.security.TextEditorPrefs
 import zip.arcanum.core.theme.LocalDarkMode
+import zip.arcanum.core.components.Hero
 
 /**
  * The text editor (#109).
@@ -276,9 +277,9 @@ fun TextEditorScreen(
                 state.isLoading -> CircularProgressIndicator()
 
                 state.failure != null -> EmptyStateView(
-                    lottieRes = when (state.failure) {
-                        TextEditorViewModel.Failure.VAULT_CLOSED -> R.raw.info
-                        else                                     -> R.raw.error
+                    hero = when (state.failure) {
+                        TextEditorViewModel.Failure.VAULT_CLOSED -> Hero.LOCKED
+                        else                                     -> Hero.ERROR
                     },
                     title = stringResource(
                         when (state.failure) {

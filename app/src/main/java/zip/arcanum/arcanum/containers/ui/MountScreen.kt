@@ -100,10 +100,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import zip.arcanum.core.icons.ArcanumIcons
@@ -118,6 +114,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.ShieldMark
+import zip.arcanum.core.components.ResultMark
 
 private class KeyfileEntry(val content: ByteArray, val displayName: String, val uriString: String) {
     fun zero() = content.fill(0)
@@ -1091,8 +1089,6 @@ private fun MountScreenContent(
             exit     = fadeOut(animationSpec = tween(300)),
             modifier = Modifier.fillMaxSize().zIndex(99f)
         ) {
-            val shieldComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.shield))
-            val shieldProgress    by animateLottieCompositionAsState(shieldComposition, iterations = 1)
             BackHandler(enabled = hiddenProtectionMountSuccessId != null) {
                 hiddenProtectionMountSuccessId?.let { latestOnMountSuccess.value(it) }
                 hiddenProtectionMountSuccessId = null
@@ -1112,7 +1108,7 @@ private fun MountScreenContent(
                         .padding(horizontal = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    LottieAnimation(shieldComposition, { shieldProgress }, modifier = Modifier.size(180.dp))
+                    ShieldMark(Modifier.size(180.dp))
                     Spacer(Modifier.height(36.dp))
                     Text(
                         text       = stringResource(R.string.vault_outer_protected_title),
@@ -1157,8 +1153,6 @@ private fun MountScreenContent(
             exit     = fadeOut(animationSpec = tween(300)),
             modifier = Modifier.fillMaxSize().zIndex(99f)
         ) {
-            val errorComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-            val errorProgress    by animateLottieCompositionAsState(errorComposition, iterations = 1)
             BackHandler(enabled = bioBailOut) { dismissBioBailOut() }
             Box(
                 modifier = Modifier
@@ -1175,7 +1169,7 @@ private fun MountScreenContent(
                         .padding(horizontal = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    LottieAnimation(errorComposition, { errorProgress }, modifier = Modifier.size(180.dp))
+                    ResultMark(success = false, modifier = Modifier.size(180.dp))
                     Spacer(Modifier.height(36.dp))
                     Text(
                         text       = stringResource(

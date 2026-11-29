@@ -1,13 +1,18 @@
 package zip.arcanum.core.components
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import zip.arcanum.core.theme.Motion
 
 /**
  * The animations that head a screen. Each is drawn in Compose, in the theme's colours, rather
@@ -24,6 +29,9 @@ enum class Hero(val loops: Boolean = true) {
 
     /** Something could not be shown: plays once, as the failed operations' does, rather than going on. */
     ERROR(loops = false),
+
+    /** The vault was closed under it: a padlock shuts, once. Not an error, so not the cross. */
+    LOCKED(loops = false),
 }
 
 /** An animation at the head of a screen, in a square of [size]. [speed] paces the ones that go on. */
@@ -34,6 +42,15 @@ fun HeroAnimation(hero: Hero, modifier: Modifier = Modifier, size: Dp = 160.dp, 
             Hero.LOADING -> LoadingDots(Modifier.fillMaxSize())
             Hero.GHOST   -> Ghost(Modifier.fillMaxSize(), speed)
             Hero.ERROR   -> ResultMark(success = false, Modifier.fillMaxSize(0.8f))
+            Hero.LOCKED  -> ShuttingPadlock(Modifier.fillMaxSize(0.7f))
         }
     }
+}
+
+/** A padlock that comes in open and shuts once it is on screen. */
+@Composable
+private fun ShuttingPadlock(modifier: Modifier) {
+    val closed = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { closed.animateTo(1f, tween(Motion.SCREEN, delayMillis = Motion.QUICK, easing = Motion.Easing)) }
+    Padlock(closed = closed.value, modifier = modifier)
 }
