@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.EnterTransition
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -20,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -104,6 +106,7 @@ fun AppNavigation(
 
     var showUnmountOverlay         by remember { mutableStateOf(false) }
     var pendingMountContainerId    by remember { mutableStateOf<String?>(null) }
+    var popMountScreenWhenShown    by remember { mutableStateOf(false) }
 
 
     val mountCoordinator: MountCoordinator = hiltViewModel()
@@ -686,17 +689,35 @@ fun AppNavigation(
                 viewModel      = mountViewModel,
                 onBack         = { navController.popBackStack() },
                 onMountSuccess = { id ->
-                    navController.popBackStack()
+                    // Popped once the success overlay is drawn over it: see the effect there.
+                    popMountScreenWhenShown = true
                     mountCoordinator.beginUnlocking(id)
                 }
             )
         }
     }
 
-    // Mount-success overlay — lock-open animation + indexing progress, lives above NavHost
+    /*
+     * The mount screen leaves only once the success overlay is drawn over it. Popping it at
+     * once slid it away, mounting overlay and all, while the success overlay was still fading
+     * in, and the vault list showed through for a moment. The overlay now comes in opaque, on
+     * the same black with the safe where the mounting screen had it, so one replaces the
+     * other without a seam, and the screen under it goes unseen. Captured, as with the phase.
+     */
+    val unlocking = phase is MountCoordinator.Phase.Unlocking
+    val popPending = popMountScreenWhenShown
+    LaunchedEffect(unlocking, popPending) {
+        if (unlocking && popPending) {
+            withFrameNanos { }
+            popMountScreenWhenShown = false
+            navController.popBackStack()
+        }
+    }
+
+    // Mount-success overlay — the safe opening + indexing progress, lives above NavHost
     AnimatedVisibility(
         visible  = mountPhase !is MountCoordinator.Phase.Idle,
-        enter    = fadeIn(tween(300)),
+        enter    = EnterTransition.None,
         exit     = fadeOut(tween(300)),
         modifier = Modifier.zIndex(200f)
     ) {
