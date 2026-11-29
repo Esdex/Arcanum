@@ -107,6 +107,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.EmptyStateView
+import zip.arcanum.core.components.Hero
 import zip.arcanum.core.components.TopBarSearchField
 import zip.arcanum.core.database.entities.MediaFileEntity
 import zip.arcanum.core.database.entities.MediaFileType
@@ -405,7 +406,7 @@ private fun GalleryContent(
         EmptyStateView(
             title     = stringResource(R.string.gallery_empty_title),
             subtitle  = stringResource(R.string.gallery_empty_subtitle),
-            lottieRes = R.raw.ghost,
+            hero      = Hero.GHOST,
             modifier  = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)

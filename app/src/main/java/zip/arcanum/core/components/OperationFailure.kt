@@ -14,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -23,10 +22,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.R
 
 /**
@@ -45,8 +40,6 @@ fun OperationFailure(
     doneLabel: String = stringResource(R.string.common_done)
 ) {
     val haptic      = LocalHapticFeedback.current
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     LaunchedEffect(Unit) { haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
 
@@ -59,11 +52,7 @@ fun OperationFailure(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                LottieAnimation(
-                    composition = composition,
-                    progress    = { progress },
-                    modifier    = Modifier.size(180.dp)
-                )
+                ResultMark(success = false, modifier = Modifier.size(180.dp))
                 Text(
                     text       = title,
                     style      = MaterialTheme.typography.headlineSmall,

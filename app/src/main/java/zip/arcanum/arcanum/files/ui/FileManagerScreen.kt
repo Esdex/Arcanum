@@ -165,6 +165,7 @@ import zip.arcanum.arcanum.files.text.TextExtensions
 import zip.arcanum.core.components.AppSheet
 import zip.arcanum.core.components.TopBarSearchField
 import zip.arcanum.core.components.EmptyStateView
+import zip.arcanum.core.components.Hero
 import zip.arcanum.core.components.LocalHazeState
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
@@ -392,7 +393,7 @@ fun FileManagerScreen(
                     }
                     state.error != null -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
                         EmptyStateView(
-                            lottieRes = R.raw.ghost,
+                            hero      = Hero.GHOST,
                             title     = stringResource(R.string.files_error_cannot_browse),
                             subtitle  = state.error,
                             modifier  = Modifier.fillMaxSize()

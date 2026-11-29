@@ -147,6 +147,7 @@ import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.groupShape
 import zip.arcanum.core.components.AppSheet
 import zip.arcanum.core.components.EmptyStateView
+import zip.arcanum.core.components.Hero
 import zip.arcanum.core.components.LocalHazeState
 import zip.arcanum.core.icons.ArcanumIcons
 import zip.arcanum.core.database.entities.ContainerEntity
@@ -470,7 +471,7 @@ fun VaultScreen(
                         EmptyStateView(
                             title     = stringResource(R.string.vault_empty_title),
                             subtitle  = stringResource(R.string.vault_empty_subtitle),
-                            lottieRes = R.raw.ghost,
+                            hero      = Hero.GHOST,
                             modifier  = Modifier
                                 .fillMaxSize()
                                 .padding(top = innerPadding.calculateTopPadding())

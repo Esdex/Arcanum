@@ -23,8 +23,9 @@ import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
 
 /**
- * Animated empty-state placeholder. Pass a raw Lottie JSON resource ID via [lottieRes],
- * or null to show just the text (useful before Lottie assets are added).
+ * Animated empty-state placeholder. [hero] is the drawn animation over the text; [lottieRes]
+ * is the old way, still taken by the few screens whose picture is not drawn yet. Neither shows
+ * just the text.
  *
  * [loop] is what an empty screen wants and what a failed one does not: nothing is going to
  * change while the message is up, and an error that keeps replaying its animation reads as
@@ -34,6 +35,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 fun EmptyStateView(
     title: String,
     modifier: Modifier = Modifier,
+    hero: Hero? = null,
     lottieRes: Int? = null,
     subtitle: String? = null,
     loop: Boolean = true
@@ -43,17 +45,20 @@ fun EmptyStateView(
             modifier            = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (lottieRes != null) {
+            if (hero != null) {
+                HeroAnimation(hero, size = HERO_SIZE, speed = if (hero.loops) HERO_SPEED else 1f)
+                Spacer(Modifier.height(16.dp))
+            } else if (lottieRes != null) {
                 val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(lottieRes))
                 val progress    by animateLottieCompositionAsState(
                     composition = composition,
                     iterations  = if (loop) LottieConstants.IterateForever else 1,
-                    speed       = 0.8f
+                    speed       = HERO_SPEED
                 )
                 LottieAnimation(
                     composition = composition,
                     progress    = { progress },
-                    modifier    = Modifier.size(200.dp)
+                    modifier    = Modifier.size(HERO_SIZE)
                 )
                 Spacer(Modifier.height(16.dp))
             }
@@ -77,3 +82,6 @@ fun EmptyStateView(
         }
     }
 }
+
+private val HERO_SIZE = 200.dp
+private const val HERO_SPEED = 0.8f
