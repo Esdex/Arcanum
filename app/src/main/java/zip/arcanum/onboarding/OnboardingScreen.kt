@@ -1,6 +1,5 @@
 package zip.arcanum.onboarding
 
-import androidx.annotation.RawRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -34,11 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.LottieConstants
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import kotlinx.coroutines.launch
 import zip.arcanum.R
 import zip.arcanum.core.theme.Corners
@@ -46,14 +40,14 @@ import zip.arcanum.core.theme.Corners
 private data class OnboardingPage(
     val titleRes: Int,
     val descriptionRes: Int,
-    @RawRes val lottieRes: Int
+    val art: OnboardingArt
 )
 
 private val pages = listOf(
-    OnboardingPage(R.string.onboarding_welcome_title,    R.string.onboarding_welcome_desc,    R.raw.hello_wave),
-    OnboardingPage(R.string.onboarding_secure_title,     R.string.onboarding_secure_desc,     R.raw.vault),
-    OnboardingPage(R.string.onboarding_gallery_title,    R.string.onboarding_gallery_desc,    R.raw.gallery),
-    OnboardingPage(R.string.onboarding_calculator_title, R.string.onboarding_calculator_desc, R.raw.calculator)
+    OnboardingPage(R.string.onboarding_welcome_title,    R.string.onboarding_welcome_desc,    OnboardingArt.WELCOME),
+    OnboardingPage(R.string.onboarding_secure_title,     R.string.onboarding_secure_desc,     OnboardingArt.VAULT),
+    OnboardingPage(R.string.onboarding_gallery_title,    R.string.onboarding_gallery_desc,    OnboardingArt.GALLERY),
+    OnboardingPage(R.string.onboarding_calculator_title, R.string.onboarding_calculator_desc, OnboardingArt.CALCULATOR)
 )
 
 @Composable
@@ -71,7 +65,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
             modifier          = Modifier.fillMaxSize(),
             userScrollEnabled = false
         ) { page ->
-            OnboardingPageContent(page = pages[page])
+            OnboardingPageContent(page = pages[page], shown = pagerState.currentPage == page)
         }
 
         Column(
@@ -144,13 +138,7 @@ fun OnboardingScreen(onFinish: () -> Unit) {
 }
 
 @Composable
-private fun OnboardingPageContent(page: OnboardingPage) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(page.lottieRes))
-    val progress    by animateLottieCompositionAsState(
-        composition = composition,
-        iterations  = LottieConstants.IterateForever
-    )
-
+private fun OnboardingPageContent(page: OnboardingPage, shown: Boolean) {
     Column(
         modifier            = Modifier
             .fillMaxSize()
@@ -158,10 +146,10 @@ private fun OnboardingPageContent(page: OnboardingPage) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        LottieAnimation(
-            composition = composition,
-            progress    = { progress },
-            modifier    = Modifier
+        OnboardingArtView(
+            art      = page.art,
+            shown    = shown,
+            modifier = Modifier
                 .fillMaxWidth(0.75f)
                 .aspectRatio(1f)
         )
