@@ -1,0 +1,4 @@
+<resources>
+    <!-- The development build, beside Arcanum itself on the same phone. -->
+    <string name="app_name" translatable="false">Arcanum Dev</string>
+</resources>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Arcanum</string>
+    <string name="app_name" translatable="false">Arcanum</string>
     <string name="app_name_calculator">Calculator</string>
 
     <!-- Bottom navigation -->

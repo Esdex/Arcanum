@@ -91,6 +91,12 @@ android {
     }
 
     buildTypes {
+        // An app of its own, beside the release on the same phone: development never touches
+        // the vaults in daily use, which live under the release's package and data.
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
