@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -51,11 +50,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.LottieConstants
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
 import zip.arcanum.core.notifications.NotificationCenter
@@ -94,14 +88,8 @@ private sealed interface DonationTarget {
     ) : DonationTarget
 }
 
-private val LOTTIE_HEIGHT = 240.dp
-/** Half of star.json's own whitespace at this size — see the call site. Scales with it. */
-private val LOTTIE_GAP_TRIM = 30.25.dp
-/**
- * Same idea above the animation, but tuned separately: the gap under the top bar was
- * cut by half and then by a further quarter of what was left.
- */
-private val LOTTIE_TOP_TRIM = 37.8.dp
+/** The star's circle, as wide as the pictures on the first screens. */
+private val STAR_SIZE = 168.dp
 /** Gap wanted below the intro text, before the first card. */
 private val INTRO_BOTTOM_GAP = 28.dp
 
@@ -152,12 +140,6 @@ internal fun DonationsSubScreen(onBack: () -> Unit) {
     val haptic  = LocalHapticFeedback.current
     val notifications = LocalNotifications.current
 
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.star))
-    val progress by animateLottieCompositionAsState(
-        composition = composition,
-        iterations  = LottieConstants.IterateForever
-    )
-
     var confettiBurst by remember { mutableIntStateOf(0) }
 
     SubScreenScaffold(
@@ -168,48 +150,33 @@ internal fun DonationsSubScreen(onBack: () -> Unit) {
         LazyColumn(
             modifier       = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             contentPadding = PaddingValues(
-                // star.json is padded on every side, so the space under the top bar is the
-                // animation's own margin, same as the gap below it. Trimming the list's top
-                // padding by the same amount closes it by half. Done here rather than with
-                // offset() so the space is actually reclaimed instead of left behind, and
-                // only the empty part of the canvas ends up under the bar.
-                top    = (innerPadding.calculateTopPadding() - LOTTIE_TOP_TRIM).coerceAtLeast(0.dp),
+                top    = innerPadding.calculateTopPadding() + 8.dp,
                 bottom = innerPadding.calculateBottomPadding() + 24.dp
             )
         ) {
             item {
-                LottieAnimation(
-                    composition = composition,
-                    progress    = { progress },
-                    modifier    = Modifier
-                        .fillMaxWidth()
-                        .height(LOTTIE_HEIGHT)
-                        // No ripple: a circular splash on a free-floating animation looks
-                        // like a rendering fault rather than a button press.
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication        = null
-                        ) {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            confettiBurst++
-                        }
-                )
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    StarArt(
+                        Modifier
+                            .size(STAR_SIZE)
+                            // No ripple: a circular splash on a free-floating picture looks
+                            // like a rendering fault rather than a button press.
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication        = null
+                            ) {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                confettiBurst++
+                            }
+                    )
+                }
             }
 
             item {
                 Column(
                     modifier            = Modifier
                         .fillMaxWidth()
-                        // star.json carries a lot of empty canvas around the artwork, so the
-                        // visible gap is the animation's own padding rather than any spacing
-                        // we set. UpgradeOverlay pulls its text up by 80dp against a 320dp
-                        // animation to cancel it out; half of that, scaled to this size, is
-                        // what closes the gap by half here.
-                        .offset(y = -LOTTIE_GAP_TRIM)
-                        // Reduced by the same amount, since offset() shifts the text without
-                        // giving back the space it left behind. Floored at zero: padding may
-                        // not go negative, and the trim grows every time the animation does.
-                        .padding(bottom = (INTRO_BOTTOM_GAP - LOTTIE_GAP_TRIM).coerceAtLeast(0.dp)),
+                        .padding(top = 20.dp, bottom = INTRO_BOTTOM_GAP),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
