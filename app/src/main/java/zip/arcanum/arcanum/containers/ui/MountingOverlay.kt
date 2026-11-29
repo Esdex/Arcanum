@@ -48,12 +48,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.LottieConstants
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.R
+import zip.arcanum.core.components.ResultMark
+import zip.arcanum.core.components.UnlockingSafe
 
 /**
  * Full-screen mounting overlay shown while PBKDF2 + AES decryption runs (isError = false)
@@ -111,16 +108,6 @@ fun MountingOverlay(
         }
     }
 
-    val loadingComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.vault))
-    val loadingProgress    by animateLottieCompositionAsState(
-        composition = loadingComposition,
-        iterations  = LottieConstants.IterateForever
-    )
-    val errorComposition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-    val errorProgress    by animateLottieCompositionAsState(
-        composition = errorComposition,
-        iterations  = 1
-    )
 
     Box(
         modifier = Modifier
@@ -142,11 +129,7 @@ fun MountingOverlay(
                 modifier            = Modifier.padding(horizontal = 40.dp)
             ) {
                 if (error) {
-                    LottieAnimation(
-                        composition = errorComposition,
-                        progress    = { errorProgress },
-                        modifier    = Modifier.size(180.dp)
-                    )
+                    ResultMark(success = false, modifier = Modifier.size(180.dp))
 
                     Spacer(Modifier.height(36.dp))
 
@@ -199,11 +182,7 @@ fun MountingOverlay(
                         )
                     }
                 } else {
-                    LottieAnimation(
-                        composition = loadingComposition,
-                        progress    = { loadingProgress },
-                        modifier    = Modifier.size(180.dp)
-                    )
+                    UnlockingSafe(Modifier.size(180.dp))
 
                     Spacer(Modifier.height(36.dp))
 
