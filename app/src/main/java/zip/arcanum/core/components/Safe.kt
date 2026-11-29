@@ -241,6 +241,47 @@ fun OpeningSafe(
     )
 }
 
+/**
+ * A vault being closed, the reverse of [OpeningSafe]: the safe comes in open with the papers in
+ * front of it, they go back in one after another, last out first in, the door swings shut and
+ * the handle turns to lock it. [onDoorShut] is the moment the door meets the body, for a haptic;
+ * [onDone] is when the handle has stopped.
+ */
+@Composable
+fun ClosingSafe(
+    modifier: Modifier = Modifier,
+    onDoorShut: () -> Unit = {},
+    onDone: () -> Unit = {},
+) {
+    val turn = remember { Animatable(0f) }
+    val door = remember { Animatable(1f) }
+    val papers = remember { List(PAPER_PATHS.size) { Animatable(1f) } }
+    val doorShut by rememberUpdatedState(onDoorShut)
+    val done by rememberUpdatedState(onDone)
+    LaunchedEffect(Unit) {
+        delay(Motion.STANDARD.toLong())
+        coroutineScope {
+            // The one on top went in last: it comes back first.
+            papers.reversed().mapIndexed { i, p ->
+                async {
+                    delay(i * PAPER_STAGGER)
+                    p.animateTo(0f, tween(Motion.SCREEN, easing = Motion.Easing))
+                }
+            }.awaitAll()
+        }
+        door.animateTo(0f, tween(DOOR_OPEN, easing = Motion.Easing))
+        doorShut()
+        turn.animateTo(-270f, tween(Motion.SCREEN * 2, easing = Motion.Easing))
+        done()
+    }
+    Safe(
+        turn = turn.value,
+        modifier = modifier,
+        door = door.value,
+        papers = papers.map { it.value },
+    )
+}
+
 private const val MARKS = 24
 private const val SPOKES = 3
 private const val DIAL_CYCLE = 3_100
