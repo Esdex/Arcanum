@@ -55,14 +55,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.LottieConstants
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.R
 import zip.arcanum.core.components.OperationSuccess
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.Hero
+import zip.arcanum.core.components.HeroAnimation
+import zip.arcanum.core.components.ResultMark
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -359,11 +357,6 @@ private fun MovingScreen(state: MoveVaultViewModel.State.Moving) {
         onDispose { view.keepScreenOn = false }
     }
 
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.loading))
-    val progress    by animateLottieCompositionAsState(
-        composition = composition,
-        iterations  = LottieConstants.IterateForever
-    )
 
     Column(
         modifier              = Modifier
@@ -375,11 +368,7 @@ private fun MovingScreen(state: MoveVaultViewModel.State.Moving) {
         horizontalAlignment   = Alignment.CenterHorizontally,
         verticalArrangement   = Arrangement.Center
     ) {
-        LottieAnimation(
-            composition = composition,
-            progress    = { progress },
-            modifier    = Modifier.size(184.dp)
-        )
+        HeroAnimation(Hero.LOADING, size = 184.dp)
 
         Spacer(Modifier.height(24.dp))
 
@@ -431,8 +420,6 @@ private fun SuccessScreen(onDone: () -> Unit) = OperationSuccess(
 
 @Composable
 private fun FailureScreen(message: String, onRetry: () -> Unit, onBack: () -> Unit) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     Column(
         modifier              = Modifier
@@ -442,11 +429,7 @@ private fun FailureScreen(message: String, onRetry: () -> Unit, onBack: () -> Un
         horizontalAlignment   = Alignment.CenterHorizontally,
         verticalArrangement   = Arrangement.Center
     ) {
-        LottieAnimation(
-            composition = composition,
-            progress    = { progress },
-            modifier    = Modifier.size(160.dp)
-        )
+        ResultMark(success = false, modifier = Modifier.size(160.dp))
 
         Spacer(Modifier.height(16.dp))
 

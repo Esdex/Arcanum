@@ -81,15 +81,12 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import kotlinx.coroutines.delay
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import androidx.compose.ui.res.stringResource
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.components.ResultMark
 
 // ─── Step 10: Hidden Volume Info ─────────────────────────────────────────────
 
@@ -666,8 +663,6 @@ fun StepCreatingHidden(state: CreateContainerState) {
 @Composable
 fun StepSuccessHidden(state: CreateContainerState, onDone: () -> Unit, onOpenVault: () -> Unit) {
     val haptic      = LocalHapticFeedback.current
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.success_check))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     androidx.compose.runtime.LaunchedEffect(Unit) {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -679,11 +674,7 @@ fun StepSuccessHidden(state: CreateContainerState, onDone: () -> Unit, onOpenVau
             .fillMaxSize()
             .padding(horizontal = 28.dp, vertical = 24.dp)
     ) {
-                LottieAnimation(
-                    composition = composition,
-                    progress    = { progress },
-                    modifier    = Modifier.size(160.dp)
-                )
+                ResultMark(success = true, modifier = Modifier.size(160.dp))
                 Text(
                     text       = stringResource(R.string.create_hidden_done_title),
                     style      = MaterialTheme.typography.headlineMedium,

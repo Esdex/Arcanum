@@ -52,10 +52,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -99,6 +95,7 @@ import zip.arcanum.core.components.OperationSuccess
 import zip.arcanum.core.components.OperationLoading
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.components.OperationFailure
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -598,9 +595,6 @@ private fun ChKfStep4Success(onBack: () -> Unit) = OperationSuccess(
 
 @Composable
 private fun ChKfStep4Error(error: String, onBack: () -> Unit) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-    val progress    by animateLottieCompositionAsState(composition, iterations = 1)
-
     // A failure that knows its own headline supplies it as the first line. Otherwise the
     // generic title stands and the whole message is the explanation - which is right for
     // a bare error code, and wrong for something like "Wrong USB device", where the
@@ -608,30 +602,9 @@ private fun ChKfStep4Error(error: String, onBack: () -> Unit) {
     val headline = error.substringBefore('\n').takeIf { error.contains('\n') }
     val detail   = if (headline != null) error.substringAfter('\n') else error
 
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-            LottieAnimation(composition, { progress }, modifier = Modifier.size(160.dp))
-            Spacer(Modifier.height(16.dp))
-            Text(
-                headline ?: stringResource(R.string.chkeyfile_error_title),
-                style      = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color      = MaterialTheme.colorScheme.error
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                detail,
-                style     = MaterialTheme.typography.bodySmall,
-                color     = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
-        Button(
-            onClick  = onBack,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 24.dp)
-        ) { Text(stringResource(R.string.common_done)) }
-    }
+    OperationFailure(
+        title  = headline ?: stringResource(R.string.chkeyfile_error_title),
+        body   = detail,
+        onDone = onBack
+    )
 }

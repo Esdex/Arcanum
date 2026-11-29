@@ -68,10 +68,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import kotlinx.coroutines.delay
 import zip.arcanum.R
 import zip.arcanum.core.theme.LocalDarkMode
@@ -82,6 +78,7 @@ import zip.arcanum.core.components.OperationSuccess
 import zip.arcanum.core.components.OperationLoading
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.components.OperationFailure
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -455,34 +452,8 @@ private fun GenKfSuccess(names: List<String>, onBack: () -> Unit) = OperationSuc
 }
 
 @Composable
-private fun GenKfError(error: String, onBack: () -> Unit) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-    val progress    by animateLottieCompositionAsState(composition, iterations = 1)
-
-    Box(Modifier.fillMaxSize()) {
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-            LottieAnimation(composition, { progress }, modifier = Modifier.size(160.dp))
-            Spacer(Modifier.height(16.dp))
-            Text(
-                stringResource(R.string.genkeyfile_error_title),
-                style      = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color      = MaterialTheme.colorScheme.error
-            )
-            Spacer(Modifier.height(8.dp))
-            Text(
-                error,
-                style     = MaterialTheme.typography.bodySmall,
-                color     = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
-        Button(
-            onClick  = onBack,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 24.dp)
-        ) { Text(stringResource(R.string.common_done)) }
-    }
-}
+private fun GenKfError(error: String, onBack: () -> Unit) = OperationFailure(
+    title  = stringResource(R.string.genkeyfile_error_title),
+    body   = error,
+    onDone = onBack
+)

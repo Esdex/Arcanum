@@ -34,10 +34,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.outlined.Warning
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.R
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -65,6 +61,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.ResultMark
 
 @Composable
 fun SetPanicPinScreen(
@@ -101,8 +98,6 @@ fun SetPanicPinScreen(
 @Composable
 private fun SetPanicPinSuccess(onDismiss: () -> Unit) {
     val warningAmber = Color(0xFFFFB300)
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.success_check))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     Column(
         modifier            = Modifier
@@ -116,11 +111,7 @@ private fun SetPanicPinSuccess(onDismiss: () -> Unit) {
     ) {
         Spacer(Modifier.height(32.dp))
 
-        LottieAnimation(
-            composition = composition,
-            progress    = { progress },
-            modifier    = Modifier.size(160.dp)
-        )
+        ResultMark(success = true, modifier = Modifier.size(160.dp))
 
         Spacer(Modifier.height(16.dp))
 

@@ -24,12 +24,9 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import zip.arcanum.R
 import androidx.compose.ui.res.stringResource
+import zip.arcanum.core.components.ResultMark
 
 // ─── Step 8: Creating ────────────────────────────────────────────────────────
 
@@ -102,8 +99,6 @@ fun StepCreating(state: CreateContainerState) {
 @Composable
 fun StepSuccess(state: CreateContainerState, onDone: () -> Unit, onOpenVault: () -> Unit) {
     val haptic      = LocalHapticFeedback.current
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.success_check))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
 
     androidx.compose.runtime.LaunchedEffect(Unit) {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -114,11 +109,7 @@ fun StepSuccess(state: CreateContainerState, onDone: () -> Unit, onOpenVault: ()
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            LottieAnimation(
-                composition = composition,
-                progress    = { progress },
-                modifier    = Modifier.size(180.dp)
-            )
+            ResultMark(success = true, modifier = Modifier.size(180.dp))
             Spacer(Modifier.height(16.dp))
             Text(
                 text       = stringResource(R.string.create_done_title),

@@ -51,10 +51,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.animateLottieCompositionAsState
-import com.airbnb.lottie.compose.rememberLottieComposition
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -96,6 +92,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.components.OperationFailure
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -682,12 +679,9 @@ private fun ChPwdStep4Success(onBack: () -> Unit) = OperationSuccess(
 
 @Composable
 private fun ChPwdStep4Error(error: String, onBack: () -> Unit) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.error))
-    val progress    by animateLottieCompositionAsState(composition = composition, iterations = 1)
-
     // See the note in ChangeKeyfileScreen: a failure that knows its own headline puts it
     // on the first line, and it should not be wrapped in the generic "operation failed"
-    // phrasing meant for bare error codes.
+    // phrasing meant for bare error codes. Without one, the message itself is the title.
     val headline = error.substringBefore('\n').takeIf { error.contains('\n') }
     val detail   = if (headline != null) error.substringAfter('\n') else error
     val errorMsg = when {
@@ -696,45 +690,11 @@ private fun ChPwdStep4Error(error: String, onBack: () -> Unit) {
         else                      -> stringResource(R.string.chpwd_step4_error_generic, error)
     }
 
-    Column(
-        modifier            = Modifier.fillMaxSize().padding(horizontal = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                LottieAnimation(
-                    composition = composition,
-                    progress    = { progress },
-                    modifier    = Modifier.size(180.dp)
-                )
-                if (headline != null) {
-                    Text(
-                        headline,
-                        style      = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color      = MaterialTheme.colorScheme.error,
-                        textAlign  = TextAlign.Center
-                    )
-                }
-                Text(
-                    errorMsg,
-                    style     = MaterialTheme.typography.bodyMedium,
-                    color     = if (headline != null) MaterialTheme.colorScheme.onSurfaceVariant
-                                else MaterialTheme.colorScheme.error,
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
-        Button(
-            onClick  = onBack,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
-        ) {
-            Text(stringResource(R.string.common_done), fontWeight = FontWeight.SemiBold)
-        }
-    }
+    OperationFailure(
+        title  = headline ?: errorMsg,
+        body   = if (headline != null) errorMsg else null,
+        onDone = onBack
+    )
 }
 
 // ─── Shared: Keyfile section ──────────────────────────────────────────────────
