@@ -73,6 +73,7 @@ import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.LinkOff
 import androidx.compose.material.icons.outlined.FolderOpen
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.theme.listItemMotion
 import zip.arcanum.usb.isExtendedContainer
@@ -447,7 +448,7 @@ fun VaultScreen(
                                     text       = stringResource(R.string.vault_title),
                                     fontWeight = FontWeight.SemiBold,
                                     modifier   = Modifier
-                                        .clip(RoundedCornerShape(8.dp))
+                                        .clip(RoundedCornerShape(Corners.Small))
                                         .clickable { fabExpanded = false; onOpenAbout() }
                                         .padding(horizontal = 8.dp, vertical = 4.dp)
                                 )
@@ -655,7 +656,7 @@ fun VaultScreen(
                     modifier = Modifier
                         .size(56.dp)
                         .rotate(fabRotation)
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(Corners.Card))
                         .background(MaterialTheme.colorScheme.primary)
                         .clickable { fabExpanded = !fabExpanded },
                     contentAlignment = Alignment.Center
@@ -1464,7 +1465,7 @@ private fun VaultCard(
                 label         = "icon_tint"
             )
             Surface(
-                shape    = RoundedCornerShape(14.dp),
+                shape    = RoundedCornerShape(Corners.Tile),
                 color    = iconBg,
                 modifier = Modifier
                     .size(52.dp)
@@ -1587,7 +1588,7 @@ private fun FabMenuItem(
     ) {
         Card(
             onClick   = onClick,
-            shape     = RoundedCornerShape(8.dp),
+            shape     = RoundedCornerShape(Corners.Small),
             elevation = CardDefaults.cardElevation(4.dp)
         ) {
             Text(

@@ -28,6 +28,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import zip.arcanum.core.theme.Corners
 
 // Shared building blocks for vault General/Encryption/Storage info, used by both
 // the Storage tab and the "Vault details" bottom sheet.
@@ -134,7 +135,7 @@ internal fun InfoSection(title: String, content: @Composable ColumnScope.() -> U
         modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp)
     )
     Surface(
-        shape    = RoundedCornerShape(16.dp),
+        shape    = RoundedCornerShape(Corners.Card),
         color    = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier.fillMaxWidth()
     ) {

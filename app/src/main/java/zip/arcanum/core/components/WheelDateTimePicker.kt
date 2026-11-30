@@ -48,6 +48,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 import kotlin.math.abs
 import zip.arcanum.R
+import zip.arcanum.core.theme.Corners
 
 private val ITEM_HEIGHT = 60.dp
 
@@ -255,7 +256,7 @@ private fun WheelTab(
              else        androidx.compose.ui.graphics.Color.Transparent
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(Corners.Tile))
             .background(bg)
             .clickable(onClick = onClick)
             .padding(vertical = 12.dp, horizontal = 16.dp)

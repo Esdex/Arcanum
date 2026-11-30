@@ -70,6 +70,7 @@ import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.BackButton
 import java.io.ByteArrayOutputStream
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 /**
@@ -235,7 +236,7 @@ fun CameraScreen(
                 Box(
                     Modifier
                         .size(56.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(Corners.Tile))
                         .background(Color.White.copy(alpha = 0.15f))
                 ) {
                     state.lastShot?.let {

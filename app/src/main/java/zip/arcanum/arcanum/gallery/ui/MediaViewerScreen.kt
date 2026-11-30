@@ -719,7 +719,7 @@ fun MediaViewerScreen(
                             verticalAlignment     = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             modifier = Modifier
-                                .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
+                                .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(Corners.Small))
                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                         ) {
                             Icon(Icons.Filled.FastRewind, null, tint = Color.White, modifier = Modifier.size(20.dp))
@@ -737,7 +737,7 @@ fun MediaViewerScreen(
                             verticalAlignment     = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             modifier = Modifier
-                                .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
+                                .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(Corners.Small))
                                 .padding(horizontal = 14.dp, vertical = 10.dp)
                         ) {
                             Text(stringResource(R.string.viewer_seek_forward), color = Color.White, style = MaterialTheme.typography.labelLarge)

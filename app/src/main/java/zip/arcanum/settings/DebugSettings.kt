@@ -84,6 +84,7 @@ import zip.arcanum.core.components.LocalHazeState
 import zip.arcanum.core.components.SettingsSwitch
 import zip.arcanum.core.components.hazeOrSolid
 import zip.arcanum.core.theme.ArcanumHazeStyle
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.LocalAmoledMode
 import android.widget.Toast
 import zip.arcanum.core.components.BackButton
@@ -897,7 +898,7 @@ private fun DebugWarningDialog(
     val warningAmber = Color(0xFFFFA000)
     val isAmoled     = LocalAmoledMode.current
     val hazeState    = LocalHazeState.current
-    val dialogShape  = RoundedCornerShape(28.dp)
+    val dialogShape  = RoundedCornerShape(Corners.Panel)
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -946,8 +947,8 @@ private fun DebugWarningDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(1.dp, warningAmber, RoundedCornerShape(12.dp))
-                        .background(warningAmber.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+                        .border(1.dp, warningAmber, RoundedCornerShape(Corners.Tile))
+                        .background(warningAmber.copy(alpha = 0.08f), RoundedCornerShape(Corners.Tile))
                         .padding(14.dp),
                     verticalAlignment = Alignment.Top
                 ) {
@@ -997,10 +998,10 @@ private fun IconPreview(label: String, bgColor: Color, fgRes: Int, active: Boole
         Box(
             modifier = Modifier
                 .size(60.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(Corners.Tile))
                 .background(bgColor)
                 .then(
-                    if (active) Modifier.border(2.dp, borderColor, RoundedCornerShape(14.dp))
+                    if (active) Modifier.border(2.dp, borderColor, RoundedCornerShape(Corners.Tile))
                     else Modifier
                 ),
             contentAlignment = Alignment.Center

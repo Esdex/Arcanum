@@ -111,7 +111,7 @@ private fun FilesystemCard(
     Card(
         colors   = CardDefaults.cardColors(containerColor = containerColor),
         border   = BorderStroke(if (selected) 2.dp else 1.dp, borderColor),
-        shape    = RoundedCornerShape(14.dp),
+        shape    = RoundedCornerShape(Corners.Card),
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)

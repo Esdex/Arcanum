@@ -61,6 +61,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.ResultMark
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 @Composable
@@ -138,8 +139,8 @@ private fun SetPanicPinSuccess(onDismiss: () -> Unit) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .border(1.dp, warningAmber, RoundedCornerShape(12.dp))
-                .background(warningAmber.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+                .border(1.dp, warningAmber, RoundedCornerShape(Corners.Tile))
+                .background(warningAmber.copy(alpha = 0.08f), RoundedCornerShape(Corners.Tile))
                 .padding(16.dp),
             verticalAlignment = Alignment.Top
         ) {

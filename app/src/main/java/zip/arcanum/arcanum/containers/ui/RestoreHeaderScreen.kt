@@ -58,6 +58,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
@@ -213,7 +214,7 @@ private fun RestoreFormContent(
             colors   = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f)
             ),
-            shape    = RoundedCornerShape(12.dp),
+            shape    = RoundedCornerShape(Corners.Tile),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -266,7 +267,7 @@ private fun RestoreFormContent(
                 if (state.backupFileName.isNotEmpty()) {
                     Card(
                         colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                        shape    = RoundedCornerShape(12.dp),
+                        shape    = RoundedCornerShape(Corners.Tile),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(

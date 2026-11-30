@@ -54,6 +54,7 @@ import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
 import zip.arcanum.core.notifications.NotificationCenter
 import zip.arcanum.R
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.LocalAmoledMode
 import zip.arcanum.core.theme.LocalDarkMode
 
@@ -318,8 +319,8 @@ private fun DonationCard(
 
     Surface(
         color    = cardColor,
-        shape    = RoundedCornerShape(18.dp),
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(onClick = onClick)
+        shape    = RoundedCornerShape(Corners.Card),
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(Corners.Card)).clickable(onClick = onClick)
     ) {
         Row(
             modifier          = Modifier.fillMaxWidth().padding(14.dp),

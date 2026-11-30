@@ -238,7 +238,7 @@ internal fun GalleryFastScroller(
                 lastY = y
                 val current = year == currentYear
                 Surface(
-                    shape    = RoundedCornerShape(10.dp),
+                    shape    = RoundedCornerShape(Corners.Small),
                     color    = if (current) MaterialTheme.colorScheme.primary
                                else MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.92f),
                     modifier = Modifier
@@ -263,7 +263,7 @@ internal fun GalleryFastScroller(
         if (dragging && text != null) {
             val clear = if (index.yearMarks.isNotEmpty()) HANDLE_TOUCH + YEAR_COLUMN else HANDLE_TOUCH + 4.dp
             Surface(
-                shape    = RoundedCornerShape(16.dp),
+                shape    = RoundedCornerShape(Corners.Card),
                 color    = MaterialTheme.colorScheme.primaryContainer,
                 shadowElevation = 4.dp,
                 modifier = Modifier

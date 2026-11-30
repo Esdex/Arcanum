@@ -87,6 +87,7 @@ import zip.arcanum.R
 import zip.arcanum.core.components.LocalHazeState
 import zip.arcanum.core.components.SettingsRow
 import zip.arcanum.core.theme.ArcanumHazeStyle
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.LocalAmoledMode
 import zip.arcanum.core.theme.LocalDarkMode
 import android.widget.Toast
@@ -148,7 +149,7 @@ internal fun AboutSubScreen(
                         contentDescription = null,
                         modifier           = Modifier
                             .size(80.dp)
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(RoundedCornerShape(Corners.Large))
                             .clickable {
                                 if (debugMode) return@clickable
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -335,7 +336,7 @@ internal fun WhatsNewSubScreen(onBack: () -> Unit) {
                     )
                     Surface(
                         color = MaterialTheme.colorScheme.primaryContainer,
-                        shape = RoundedCornerShape(6.dp)
+                        shape = RoundedCornerShape(Corners.Small)
                     ) {
                         Text(
                             text     = stringResource(R.string.settings_whats_new_current),
@@ -429,7 +430,7 @@ private fun WhatsNewEntry(
             Box(
                 modifier         = Modifier
                     .size(32.dp)
-                    .background(color.copy(alpha = 0.15f), RoundedCornerShape(8.dp)),
+                    .background(color.copy(alpha = 0.15f), RoundedCornerShape(Corners.Small)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(

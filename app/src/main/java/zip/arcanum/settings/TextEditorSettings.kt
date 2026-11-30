@@ -36,6 +36,7 @@ import zip.arcanum.core.components.GroupedBox
 import zip.arcanum.core.components.GroupedSwitch
 import zip.arcanum.core.components.SettingsGroup
 import zip.arcanum.core.security.TextEditorPrefs
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.LocalDarkMode
 
 /**
@@ -202,7 +203,7 @@ private fun EditorPreview(prefs: TextEditorPrefs) {
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 150.dp)
-                .clip(RoundedCornerShape(28.dp))
+                .clip(RoundedCornerShape(Corners.Panel))
                 .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                 .padding(vertical = 12.dp)
         ) {

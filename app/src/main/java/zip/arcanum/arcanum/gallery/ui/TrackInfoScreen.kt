@@ -95,6 +95,7 @@ import zip.arcanum.core.components.AppSheet
 import zip.arcanum.core.components.BackButton
 import java.text.DateFormat
 import java.util.Date
+import zip.arcanum.core.theme.Corners
 
 /**
  * File info for a track, laid out after AIMP's: the cover with the file's format beside it,
@@ -371,7 +372,7 @@ private fun Cover(info: TrackInfoViewModel.TrackInfo, editor: TrackInfoViewModel
     Box(
         modifier = Modifier
             .size(150.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(Corners.Large))
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
             .then(if (onClick != null) Modifier.clickable(onClickLabel = changeLabel, onClick = onClick) else Modifier),
         contentAlignment = Alignment.Center
@@ -462,7 +463,7 @@ private fun VaultPictureSheet(viewModel: TrackInfoViewModel, onPick: (MediaFile)
                     Box(
                         Modifier
                             .aspectRatio(1f)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(Corners.Small))
                             .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                             .clickable { onPick(picture) }
                     ) {

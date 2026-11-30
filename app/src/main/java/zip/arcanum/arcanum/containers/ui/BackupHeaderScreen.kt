@@ -57,6 +57,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.launch
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
@@ -207,7 +208,7 @@ private fun BackupFormContent(
         // ── Info card ─────────────────────────────────────────────────────
         Card(
             colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-            shape    = RoundedCornerShape(12.dp),
+            shape    = RoundedCornerShape(Corners.Tile),
             modifier = Modifier.fillMaxWidth()
         ) {
             Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -289,7 +290,7 @@ private fun BackupFormContent(
         if (state.outputFileName.isNotEmpty()) {
             Card(
                 colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape    = RoundedCornerShape(12.dp),
+                shape    = RoundedCornerShape(Corners.Tile),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -344,7 +345,7 @@ internal fun KeyfileSectionCompact(
     if (displayNames.isNotEmpty()) {
         Card(
             colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-            shape    = RoundedCornerShape(12.dp),
+            shape    = RoundedCornerShape(Corners.Tile),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

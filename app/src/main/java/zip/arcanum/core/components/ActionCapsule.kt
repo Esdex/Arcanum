@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import zip.arcanum.core.theme.Corners
 
 /**
  * One of the wide round actions that sit under the title of a screen, after the ones on
@@ -49,7 +49,7 @@ fun ActionCapsule(
         emphasised -> MaterialTheme.colorScheme.onPrimaryContainer
         else       -> MaterialTheme.colorScheme.onSecondaryContainer
     }
-    val shape = RoundedCornerShape(30.dp)
+    val shape = Corners.pill
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Box(

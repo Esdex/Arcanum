@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.usb.UsbBlockDevice
 import zip.arcanum.usb.UsbPartitioner
 import java.text.DecimalFormat
@@ -226,7 +227,7 @@ private fun PartitionCard(
             containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
                              else MaterialTheme.colorScheme.surface
         ),
-        shape    = RoundedCornerShape(16.dp),
+        shape    = RoundedCornerShape(Corners.Card),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(

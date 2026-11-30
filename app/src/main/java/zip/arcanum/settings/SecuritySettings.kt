@@ -66,6 +66,7 @@ import zip.arcanum.core.components.GroupedSwitch
 import zip.arcanum.core.components.GroupedBox
 import zip.arcanum.core.components.WarningMark
 import zip.arcanum.core.components.ShieldMark
+import zip.arcanum.core.theme.Corners
 
 // Settings / Security: the PIN, biometrics, auto-lock, screenshots and the disguise.
 
@@ -349,7 +350,7 @@ private fun ScreenshotWarningOverlay(
                 Spacer(Modifier.height(20.dp))
 
                 Surface(
-                    shape    = RoundedCornerShape(16.dp),
+                    shape    = RoundedCornerShape(Corners.Card),
                     color    = MaterialTheme.colorScheme.surfaceContainerHigh,
                     modifier = Modifier.fillMaxWidth()
                 ) {

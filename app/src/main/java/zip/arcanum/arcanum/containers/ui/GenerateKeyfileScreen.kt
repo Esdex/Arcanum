@@ -351,7 +351,7 @@ private fun GenKfStep2(
     ) {
         Card(
             colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-            shape    = RoundedCornerShape(20.dp),
+            shape    = RoundedCornerShape(Corners.Card),
             border   = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
             modifier = Modifier.fillMaxWidth().height(260.dp)
         ) {
@@ -427,7 +427,7 @@ private fun GenKfSuccess(names: List<String>, onBack: () -> Unit) = OperationSuc
     val warningFg = if (LocalDarkMode.current) Color(0xFFFBBF24) else Color(0xFFB45309)
     Card(
         colors   = CardDefaults.cardColors(containerColor = Color(0xFFF59E0B).copy(alpha = 0.12f)),
-        shape    = RoundedCornerShape(16.dp),
+        shape    = RoundedCornerShape(Corners.Card),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(

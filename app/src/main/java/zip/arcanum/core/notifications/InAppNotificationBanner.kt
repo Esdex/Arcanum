@@ -52,6 +52,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 /** How long the arrival takes, and how long it waits for the one before it to leave. */
@@ -149,7 +150,7 @@ fun InAppNotificationBanner(
         ) {
             Card(
                 onClick   = { onAction(notif) },
-                shape     = RoundedCornerShape(16.dp),
+                shape     = RoundedCornerShape(Corners.Card),
                 colors    = CardDefaults.cardColors(containerColor = config.color),
                 elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
                 modifier  = Modifier.fillMaxWidth()
@@ -163,7 +164,7 @@ fun InAppNotificationBanner(
                         contentAlignment = Alignment.Center,
                         modifier         = Modifier
                             .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(Corners.Tile))
                             .background(Color.White.copy(alpha = 0.15f))
                     ) {
                         Icon(

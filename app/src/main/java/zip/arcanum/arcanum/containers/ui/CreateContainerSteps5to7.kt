@@ -285,7 +285,7 @@ fun StepPassword(
         if (state.keyfileDisplayNames.isNotEmpty()) {
             Card(
                 colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape    = RoundedCornerShape(12.dp),
+                shape    = RoundedCornerShape(Corners.Tile),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -475,7 +475,7 @@ fun StepEntropy(state: CreateContainerState, onAddPoint: (Int, Int) -> Unit) {
     ) {
         Card(
             colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-            shape    = RoundedCornerShape(20.dp),
+            shape    = RoundedCornerShape(Corners.Card),
             border   = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
             modifier = Modifier
                 .fillMaxWidth()

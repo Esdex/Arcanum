@@ -99,6 +99,7 @@ import zip.arcanum.arcanum.gallery.EncryptedDataSourceFactory
 import zip.arcanum.arcanum.gallery.domain.AudioMetadata
 import kotlin.random.Random
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -404,7 +405,7 @@ private fun AlbumArtView(
     dominantColor: Int?,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(Corners.Large)
 
     Box(
         modifier = modifier

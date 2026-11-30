@@ -85,6 +85,9 @@ object Corners {
     /** A file tile, a small cover, a code block. */
     val Tile = 12.dp
 
+    /** A card in a screen: an option to pick, a notice, a warning, the floating button. */
+    val Card = 16.dp
+
     /** A large picture: the app icon in About, the cover in the player. */
     val Large = 20.dp
 

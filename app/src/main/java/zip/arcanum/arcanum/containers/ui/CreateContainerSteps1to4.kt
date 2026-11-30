@@ -58,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import zip.arcanum.R
 import zip.arcanum.core.icons.ArcanumIcons
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 // ─── Step 1: Volume Type ─────────────────────────────────────────────────────
@@ -356,7 +357,7 @@ internal fun AlgorithmRow(name: String, description: String, speed: AlgorithmSpe
             containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
                              else MaterialTheme.colorScheme.surface
         ),
-        shape    = RoundedCornerShape(12.dp),
+        shape    = RoundedCornerShape(Corners.Tile),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(
@@ -602,7 +603,7 @@ fun SelectionCard(
             containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
                              else MaterialTheme.colorScheme.surface
         ),
-        shape    = RoundedCornerShape(16.dp),
+        shape    = RoundedCornerShape(Corners.Card),
         modifier = Modifier.fillMaxWidth()
     ) {
         Row(

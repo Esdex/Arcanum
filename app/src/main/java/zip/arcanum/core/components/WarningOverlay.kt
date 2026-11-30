@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import zip.arcanum.R
+import zip.arcanum.core.theme.Corners
 
 /**
  * A full-screen warning that has to be read before something is done anyway.
@@ -92,7 +93,7 @@ fun WarningOverlay(
                     Spacer(Modifier.height(20.dp))
 
                     Surface(
-                        shape    = RoundedCornerShape(16.dp),
+                        shape    = RoundedCornerShape(Corners.Card),
                         color    = MaterialTheme.colorScheme.surfaceContainerHigh,
                         modifier = Modifier.fillMaxWidth()
                     ) {

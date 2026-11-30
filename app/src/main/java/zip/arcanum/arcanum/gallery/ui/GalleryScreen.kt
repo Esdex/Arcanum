@@ -1160,7 +1160,7 @@ private fun FolderRow(
         Box(
             modifier = Modifier
                 .size(52.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(Corners.Tile))
         ) {
             icon()
             // The tick sits on the tile rather than beside the count: the tile is what the

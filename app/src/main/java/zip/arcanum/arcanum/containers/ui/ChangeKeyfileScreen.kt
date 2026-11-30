@@ -435,7 +435,7 @@ private fun ChKfStep2(
                 Spacer(Modifier.height(16.dp))
                 Card(
                     colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                    shape    = RoundedCornerShape(12.dp),
+                    shape    = RoundedCornerShape(Corners.Tile),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -521,7 +521,7 @@ private fun ChKfStep3(
     ) {
         Card(
             colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-            shape    = RoundedCornerShape(20.dp),
+            shape    = RoundedCornerShape(Corners.Card),
             border   = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
             modifier = Modifier.fillMaxWidth().height(260.dp)
         ) {

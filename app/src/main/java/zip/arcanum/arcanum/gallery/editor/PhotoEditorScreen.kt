@@ -87,6 +87,7 @@ import zip.arcanum.arcanum.gallery.editor.model.DrawMode
 import zip.arcanum.arcanum.gallery.editor.model.EditorTab
 import zip.arcanum.arcanum.gallery.editor.model.PathProperties
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 @Composable
@@ -453,7 +454,7 @@ private fun CropToolbar(
                     style    = MaterialTheme.typography.labelMedium,
                     color    = if (selected) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.7f),
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(Corners.Small))
                         .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f) else Color.Transparent)
                         .then(Modifier.pointerInput(ratio) { detectTapGestures { onAspectSelect(ratio) } })
                         .padding(horizontal = 10.dp, vertical = 4.dp)

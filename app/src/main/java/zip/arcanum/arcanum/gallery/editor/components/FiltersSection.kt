@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import zip.arcanum.arcanum.gallery.editor.adjustments.lerpColorMatrix
 import zip.arcanum.arcanum.gallery.editor.adjustments.namedFilters
 import androidx.compose.ui.graphics.ColorMatrix
+import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
 private fun makeThumbnail(src: Bitmap, matrix: FloatArray?, intensity: Float = 1f): Bitmap? {
@@ -107,8 +108,8 @@ fun FiltersSection(
                     Box(
                         modifier = Modifier
                             .size(64.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .border(borderWidth, borderColor, RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(Corners.Small))
+                            .border(borderWidth, borderColor, RoundedCornerShape(Corners.Small))
                             .background(Color.DarkGray)
                     ) {
                         if (thumb != null) {

@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import zip.arcanum.R
 import zip.arcanum.core.components.ResultMark
 import zip.arcanum.core.components.UnlockingSafe
+import zip.arcanum.core.theme.Corners
 
 /**
  * Full-screen mounting overlay shown while PBKDF2 + AES decryption runs (isError = false)
@@ -303,7 +304,7 @@ private fun MountLogTerminal(logs: List<String>, modifier: Modifier = Modifier) 
     Box(
         modifier = modifier
             .heightIn(min = 120.dp, max = 220.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(Corners.Small))
             .background(Color(0xFF0D1117))
             .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {

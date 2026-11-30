@@ -98,7 +98,7 @@ fun StepHiddenInfo(state: CreateContainerState) {
         subtitle = stringResource(R.string.create_hidden_intro_body)
     ) {
         Surface(
-            shape  = RoundedCornerShape(12.dp),
+            shape  = RoundedCornerShape(Corners.Tile),
             color  = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -119,7 +119,7 @@ fun StepHiddenInfo(state: CreateContainerState) {
         Spacer(Modifier.height(16.dp))
 
         Surface(
-            shape    = RoundedCornerShape(12.dp),
+            shape    = RoundedCornerShape(Corners.Tile),
             color    = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -370,7 +370,7 @@ fun StepHiddenPassword(
     StepContent(title = stringResource(R.string.create_hidden_pwd_title), subtitle = stringResource(R.string.create_hidden_pwd_subtitle)) {
 
         Surface(
-            shape    = RoundedCornerShape(12.dp),
+            shape    = RoundedCornerShape(Corners.Tile),
             color    = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.5f),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -468,7 +468,7 @@ fun StepHiddenPassword(
         if (state.hiddenKeyfileDisplayNames.isNotEmpty()) {
             Card(
                 colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-                shape    = RoundedCornerShape(12.dp),
+                shape    = RoundedCornerShape(Corners.Tile),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -570,7 +570,7 @@ fun StepHiddenEntropy(state: CreateContainerState, onAddPoint: (Int, Int) -> Uni
     ) {
         Card(
             colors   = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
-            shape    = RoundedCornerShape(20.dp),
+            shape    = RoundedCornerShape(Corners.Card),
             border   = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f)),
             modifier = Modifier
                 .fillMaxWidth()
@@ -698,7 +698,7 @@ fun StepSuccessHidden(state: CreateContainerState, onDone: () -> Unit, onOpenVau
                 )
                 Spacer(Modifier.height(20.dp))
                 Surface(
-                    shape    = RoundedCornerShape(12.dp),
+                    shape    = RoundedCornerShape(Corners.Tile),
                     color    = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.7f),
                     modifier = Modifier.fillMaxWidth()
                 ) {

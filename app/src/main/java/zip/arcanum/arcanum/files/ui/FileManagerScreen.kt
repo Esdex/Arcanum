@@ -721,7 +721,7 @@ fun FileManagerScreen(
                 modifier = Modifier
                     .size(56.dp)
                     .rotate(fabRotation)
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(Corners.Card))
                     .background(MaterialTheme.colorScheme.primary)
                     .clickable { showFabMenu = !showFabMenu },
                 contentAlignment = Alignment.Center
@@ -1478,7 +1478,7 @@ private fun FileListItem(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(42.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(Corners.Tile))
                         .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     if (isSelected) {
@@ -1492,7 +1492,7 @@ private fun FileListItem(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(42.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(Corners.Tile))
                         .background(iconColor.copy(alpha = 0.12f))
                 ) {
                     if (thumbnail != null) {
@@ -1664,7 +1664,7 @@ private fun FileGridContent(
             Box(
                 modifier = gridItemMotion()
                     .alpha(if (file.name.startsWith(".")) 0.6f else 1f)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(Corners.Tile))
                     .background(bgColor)
                     .combinedClickable(
                         onClick     = { onFileClick(file) },
@@ -1679,7 +1679,7 @@ private fun FileGridContent(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .size(48.dp)
-                                .clip(RoundedCornerShape(10.dp))
+                                .clip(RoundedCornerShape(Corners.Tile))
                                 .background(iconColor.copy(alpha = 0.15f))
                         ) {
                             if (thumbnail != null) {
@@ -1782,7 +1782,7 @@ private fun FabMenuItem(label: String, icon: ImageVector, onClick: () -> Unit) {
     ) {
         Card(
             onClick = onClick,
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(Corners.Small),
             elevation = CardDefaults.cardElevation(4.dp)
         ) {
             Text(label, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -1855,7 +1855,7 @@ private fun FilePropertiesContent(file: NativeFileInfo, formatSize: (Long) -> St
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(Corners.Tile))
                     .background(iconColor.copy(alpha = 0.12f))
             ) {
                 Icon(icon, null, tint = iconColor, modifier = Modifier.size(26.dp))
