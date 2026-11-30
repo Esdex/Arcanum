@@ -53,6 +53,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
@@ -154,6 +155,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import kotlinx.coroutines.delay
 import zip.arcanum.R
 import zip.arcanum.arcanum.camera.rememberCameraPermission
 import zip.arcanum.core.components.hazeOrSolid
@@ -192,6 +194,18 @@ private val MEDIA_EXTENSIONS = setOf(
 
 /** Opened by the app's own reader rather than handed to another app (#137). */
 private const val PDF_EXTENSION = "pdf"
+
+/**
+ * How long a folder may take to list before a spinner says so. Most list in a few
+ * milliseconds, and a spinner that blinks on and off for them reads as a flicker.
+ */
+private const val SPINNER_GRACE_MS = 400L
+
+/** What the file area shows, one at a time, so a change between them is a fade, not a cut. */
+private enum class FilesPhase { NOTHING, LOADING, ERROR, EMPTY, LIST, GRID }
+
+/** The last phase shown while nothing was loading, kept outside the snapshot on purpose. */
+private class SettledPhase(var phase: FilesPhase)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
@@ -378,6 +392,39 @@ fun FileManagerScreen(
 
     val isAtRoot          = state.currentPath == "/"
     val isAmoled          = LocalAmoledMode.current
+
+    /*
+     * While a folder lists, the area keeps what it showed before: the old list, which then
+     * slides to the new one, and before the vault's first listing nothing at all instead of
+     * the ghost of an empty folder. Only a listing slower than SPINNER_GRACE_MS swaps that
+     * for a spinner. It used to switch to the spinner at once, so a slow folder cut from list
+     * to spinner to list, and the folder slide never played for it. Keyed on a captured value
+     * (#176).
+     */
+    val loading = state.isLoading
+    var spinnerDue by remember { mutableStateOf(false) }
+    LaunchedEffect(loading) {
+        spinnerDue = false
+        if (loading) {
+            delay(SPINNER_GRACE_MS)
+            spinnerDue = true
+        }
+    }
+    val settledNow = when {
+        state.error != null                        -> FilesPhase.ERROR
+        // Nothing yet, but the search is still walking: "no results" would be a guess.
+        state.files.isEmpty() && state.isSearching -> FilesPhase.LOADING
+        state.files.isEmpty()                      -> FilesPhase.EMPTY
+        state.viewMode == ViewMode.LIST            -> FilesPhase.LIST
+        else                                       -> FilesPhase.GRID
+    }
+    val settled = remember { SettledPhase(FilesPhase.NOTHING) }
+    SideEffect { if (!loading) settled.phase = settledNow }
+    val phase = when {
+        !loading   -> settledNow
+        spinnerDue -> FilesPhase.LOADING
+        else       -> settled.phase
+    }
     val localHazeState    = remember { HazeState() }
     var headerHeight      by remember { mutableStateOf(0) }
     val density           = LocalDensity.current
@@ -392,89 +439,92 @@ fun FileManagerScreen(
                     .fillMaxSize()
                     .hazeSource(localHazeState)
             ) {
-                when {
-                    state.isLoading -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
-                        CircularProgressIndicator(Modifier.align(Alignment.Center))
-                    }
-                    state.error != null -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
-                        EmptyStateView(
-                            hero      = Hero.GHOST,
-                            title     = stringResource(R.string.files_error_cannot_browse),
-                            subtitle  = state.error,
-                            modifier  = Modifier.fillMaxSize()
-                        )
-                    }
-                    // Nothing yet, but the search is still walking: "no results" would be a guess.
-                    state.files.isEmpty() && state.isSearching -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
-                        CircularProgressIndicator(Modifier.align(Alignment.Center))
-                    }
-                    state.files.isEmpty() -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
-                        EmptyStateView(
-                            hero      = Hero.GHOST,
-                            title     = if (state.searchQuery.isNotBlank()) stringResource(R.string.files_empty_no_results_title) else stringResource(R.string.files_empty_folder_title),
-                            subtitle  = if (state.searchQuery.isNotBlank()) stringResource(R.string.files_empty_no_results_subtitle)
-                                        else stringResource(R.string.files_empty_folder_subtitle),
-                            modifier  = Modifier.fillMaxSize()
-                        )
-                    }
-                    state.viewMode == ViewMode.LIST -> {
-                        AnimatedContent(
-                            targetState = state.currentPath,
-                            transitionSpec = {
-                                val deeper = targetState.length > initialState.length
-                                if (deeper) {
-                                    (slideInHorizontally(Motion.screen()) { it } + fadeIn(Motion.screen())) togetherWith
-                                    (slideOutHorizontally(Motion.screen()) { -it } + fadeOut(Motion.standard()))
-                                } else {
-                                    (slideInHorizontally(Motion.screen()) { -it } + fadeIn(Motion.screen())) togetherWith
-                                    (slideOutHorizontally(Motion.screen()) { it } + fadeOut(Motion.standard()))
-                                }
-                            },
-                            label = "file_list"
-                        ) {
-                            FileListContent(
-                                files                = state.files,
-                                currentPath          = state.currentPath,
-                                selectedItems        = state.selectedItems,
-                                isSelectionMode      = state.isSelectionMode,
-                                isReadOnly           = state.isReadOnly,
-                                searchQuery          = state.searchQuery,
-                                thumbnails           = state.thumbnails,
-                                topPadding           = topPadding,
-                                bottomPadding        = bottomPadding + if (state.isSelectionMode) 72.dp else 80.dp,
-                                onThumbnailRequest   = viewModel::requestThumbnail,
-                                onFileClick          = handleFileClick,
-                                onFileLongClick      = { file ->
-                                    if (!state.isSelectionMode) viewModel.enterSelectionMode(file.path)
-                                    else viewModel.toggleSelection(file.path)
-                                },
-                                onRename             = { renameTarget = it },
-                                onProperties         = { propertiesTarget = it },
-                                canLink              = state.supportsLinks,
-                                onCreateLink         = { linkTargets = listOf(it) },
-                                onOpenWith           = launchOpenWith,
-                                onEditAsText         = onTextFileClick?.let { open ->
-                                    { file -> open(file.path, file.name, file.size) }
-                                },
-                                formatSize           = viewModel::formatFileSize
+                AnimatedContent(
+                    targetState    = phase,
+                    transitionSpec = { fadeIn(Motion.standard()) togetherWith fadeOut(Motion.quick()) },
+                    label          = "files_phase"
+                ) { shown ->
+                    when (shown) {
+                        FilesPhase.NOTHING -> Box(Modifier.fillMaxSize())
+                        FilesPhase.LOADING -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
+                            CircularProgressIndicator(Modifier.align(Alignment.Center))
+                        }
+                        FilesPhase.ERROR -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
+                            EmptyStateView(
+                                hero      = Hero.GHOST,
+                                title     = stringResource(R.string.files_error_cannot_browse),
+                                subtitle  = state.error,
+                                modifier  = Modifier.fillMaxSize()
                             )
                         }
-                    }
-                    else -> {
-                        FileGridContent(
-                            files              = state.files,
-                            selectedItems      = state.selectedItems,
-                            isSelectionMode    = state.isSelectionMode,
-                            thumbnails         = state.thumbnails,
-                            topPadding         = topPadding,
-                            bottomPadding      = bottomPadding + if (state.isSelectionMode) 72.dp else 80.dp,
-                            onThumbnailRequest = viewModel::requestThumbnail,
-                            onFileClick     = handleFileClick,
-                            onFileLongClick = { file ->
-                                if (!state.isSelectionMode) viewModel.enterSelectionMode(file.path)
-                                else viewModel.toggleSelection(file.path)
+                        FilesPhase.EMPTY -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
+                            EmptyStateView(
+                                hero      = Hero.GHOST,
+                                title     = if (state.searchQuery.isNotBlank()) stringResource(R.string.files_empty_no_results_title) else stringResource(R.string.files_empty_folder_title),
+                                subtitle  = if (state.searchQuery.isNotBlank()) stringResource(R.string.files_empty_no_results_subtitle)
+                                            else stringResource(R.string.files_empty_folder_subtitle),
+                                modifier  = Modifier.fillMaxSize()
+                            )
+                        }
+                        FilesPhase.LIST -> {
+                            AnimatedContent(
+                                targetState = state.currentPath,
+                                transitionSpec = {
+                                    val deeper = targetState.length > initialState.length
+                                    if (deeper) {
+                                        (slideInHorizontally(Motion.screen()) { it } + fadeIn(Motion.screen())) togetherWith
+                                        (slideOutHorizontally(Motion.screen()) { -it } + fadeOut(Motion.standard()))
+                                    } else {
+                                        (slideInHorizontally(Motion.screen()) { -it } + fadeIn(Motion.screen())) togetherWith
+                                        (slideOutHorizontally(Motion.screen()) { it } + fadeOut(Motion.standard()))
+                                    }
+                                },
+                                label = "file_list"
+                            ) {
+                                FileListContent(
+                                    files                = state.files,
+                                    currentPath          = state.currentPath,
+                                    selectedItems        = state.selectedItems,
+                                    isSelectionMode      = state.isSelectionMode,
+                                    isReadOnly           = state.isReadOnly,
+                                    searchQuery          = state.searchQuery,
+                                    thumbnails           = state.thumbnails,
+                                    topPadding           = topPadding,
+                                    bottomPadding        = bottomPadding + if (state.isSelectionMode) 72.dp else 80.dp,
+                                    onThumbnailRequest   = viewModel::requestThumbnail,
+                                    onFileClick          = handleFileClick,
+                                    onFileLongClick      = { file ->
+                                        if (!state.isSelectionMode) viewModel.enterSelectionMode(file.path)
+                                        else viewModel.toggleSelection(file.path)
+                                    },
+                                    onRename             = { renameTarget = it },
+                                    onProperties         = { propertiesTarget = it },
+                                    canLink              = state.supportsLinks,
+                                    onCreateLink         = { linkTargets = listOf(it) },
+                                    onOpenWith           = launchOpenWith,
+                                    onEditAsText         = onTextFileClick?.let { open ->
+                                        { file -> open(file.path, file.name, file.size) }
+                                    },
+                                    formatSize           = viewModel::formatFileSize
+                                )
                             }
-                        )
+                        }
+                        FilesPhase.GRID -> {
+                            FileGridContent(
+                                files              = state.files,
+                                selectedItems      = state.selectedItems,
+                                isSelectionMode    = state.isSelectionMode,
+                                thumbnails         = state.thumbnails,
+                                topPadding         = topPadding,
+                                bottomPadding      = bottomPadding + if (state.isSelectionMode) 72.dp else 80.dp,
+                                onThumbnailRequest = viewModel::requestThumbnail,
+                                onFileClick     = handleFileClick,
+                                onFileLongClick = { file ->
+                                    if (!state.isSelectionMode) viewModel.enterSelectionMode(file.path)
+                                    else viewModel.toggleSelection(file.path)
+                                }
+                            )
+                        }
                     }
                 }
             }

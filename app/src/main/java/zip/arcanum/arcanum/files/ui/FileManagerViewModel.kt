@@ -252,7 +252,9 @@ class FileManagerViewModel @Inject constructor(
         val pathSegments: List<String> = listOf("/"),
         val files: List<NativeFileInfo> = emptyList(),
         val rawFiles: List<NativeFileInfo> = emptyList(),
-        val isLoading: Boolean = false,
+        /* True from the start: the first listing is on its way the moment the screen opens,
+         * and "not loading, no files" is what an empty folder looks like. */
+        val isLoading: Boolean = true,
         val viewMode: ViewMode = ViewMode.LIST,
         val sortBy: SortBy = SortBy.DATE,
         val sortAscending: Boolean = false,
