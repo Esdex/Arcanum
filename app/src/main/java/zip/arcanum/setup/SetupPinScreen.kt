@@ -3,8 +3,6 @@ package zip.arcanum.setup
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -60,8 +58,8 @@ fun SetupPinScreen(
     AnimatedContent(
         targetState   = state.isSuccess,
         transitionSpec = {
-            (scaleIn(initialScale = 0.85f, animationSpec = spring()) + fadeIn()) togetherWith
-            fadeOut(animationSpec = tween(150))
+            (scaleIn(Motion.screen(), initialScale = 0.85f) + fadeIn(Motion.screen())) togetherWith
+            fadeOut(Motion.quick())
         },
         label = "pinSetupContent"
     ) { isSuccess ->

@@ -6,7 +6,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -239,8 +238,8 @@ fun ChangeKeyfileScreen(
                     targetState = state.currentStep,
                     transitionSpec = {
                         val forward = targetState >= initialState
-                        val enter = slideInHorizontally(spring()) { if (forward) it else -it }
-                        val exit  = slideOutHorizontally(spring()) { if (forward) -it else it }
+                        val enter = slideInHorizontally(Motion.screen()) { if (forward) it else -it }
+                        val exit  = slideOutHorizontally(Motion.screen()) { if (forward) -it else it }
                         enter togetherWith exit
                     },
                     label    = "chkeyfile_step",

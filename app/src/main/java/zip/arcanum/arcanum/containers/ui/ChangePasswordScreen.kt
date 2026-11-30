@@ -6,7 +6,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -79,6 +78,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
@@ -226,8 +226,8 @@ fun ChangePasswordScreen(
                     targetState = state.currentStep,
                     transitionSpec = {
                         val forward = targetState >= initialState
-                        val enter = slideInHorizontally(spring()) { if (forward) it else -it }
-                        val exit  = slideOutHorizontally(spring()) { if (forward) -it else it }
+                        val enter = slideInHorizontally(Motion.screen()) { if (forward) it else -it }
+                        val exit  = slideOutHorizontally(Motion.screen()) { if (forward) -it else it }
                         enter togetherWith exit
                     },
                     label    = "chpwd_step",

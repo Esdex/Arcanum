@@ -6,8 +6,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.keyframes
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -69,8 +67,8 @@ fun ChangePinScreen(
     AnimatedContent(
         targetState   = state.isSuccess,
         transitionSpec = {
-            (scaleIn(initialScale = 0.85f, animationSpec = spring()) + fadeIn()) togetherWith
-            fadeOut(animationSpec = tween(150))
+            (scaleIn(Motion.screen(), initialScale = 0.85f) + fadeIn(Motion.screen())) togetherWith
+            fadeOut(Motion.quick())
         },
         label = "changePinContent"
     ) { isSuccess ->
@@ -209,8 +207,8 @@ private fun ChangePinEntry(
             targetState   = state.step,
             transitionSpec = {
                 val forward = targetState.ordinal > initialState.ordinal
-                (slideInHorizontally(tween(300)) { if (forward) it else -it } + fadeIn(tween(300))) togetherWith
-                (slideOutHorizontally(tween(300)) { if (forward) -it else it } + fadeOut(tween(200)))
+                slideInHorizontally(Motion.screen()) { if (forward) it else -it } togetherWith
+                slideOutHorizontally(Motion.screen()) { if (forward) -it else it }
             },
             modifier = Modifier.weight(1f),
             label    = "changePinStep"

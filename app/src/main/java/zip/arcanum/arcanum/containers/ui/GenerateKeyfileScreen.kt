@@ -6,7 +6,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -71,6 +70,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import zip.arcanum.R
 import zip.arcanum.core.theme.LocalDarkMode
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.FileUtils
 import zip.arcanum.crypto.VeraCryptEngine
 import kotlin.math.roundToInt
@@ -153,8 +153,8 @@ fun GenerateKeyfileScreen(
                     targetState    = state.currentStep,
                     transitionSpec = {
                         val forward = targetState >= initialState
-                        val enter = slideInHorizontally(spring()) { if (forward) it else -it }
-                        val exit  = slideOutHorizontally(spring()) { if (forward) -it else it }
+                        val enter = slideInHorizontally(Motion.screen()) { if (forward) it else -it }
+                        val exit  = slideOutHorizontally(Motion.screen()) { if (forward) -it else it }
                         enter togetherWith exit
                     },
                     label    = "genkeyfile_step",

@@ -2,12 +2,12 @@ package zip.arcanum.arcanum.containers.ui
 
 import android.content.Intent
 import android.net.Uri
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.FileUtils
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -240,8 +240,8 @@ fun CreateContainerScreen(
                     targetState   = state.currentStep,
                     transitionSpec = {
                         val forward = targetState >= initialState
-                        val enter = slideInHorizontally(spring()) { if (forward) it else -it }
-                        val exit  = slideOutHorizontally(spring()) { if (forward) -it else it }
+                        val enter = slideInHorizontally(Motion.screen()) { if (forward) it else -it }
+                        val exit  = slideOutHorizontally(Motion.screen()) { if (forward) -it else it }
                         enter togetherWith exit
                     },
                     label    = "wizard_step",
