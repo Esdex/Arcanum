@@ -9,6 +9,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
@@ -1088,6 +1089,9 @@ private fun MountScreenContent(
         }
 
         // ── Hidden volume protection success overlay ──────────────────────────
+        // Black in every theme, not the theme's background: it stands between the black
+        // mounting screen and the black safe that opens after it, and a light one there would
+        // flash white in the middle of the mount.
         AnimatedVisibility(
             visible  = hiddenProtectionMountSuccessId != null,
             enter    = fadeIn(animationSpec = Motion.screen()),
@@ -1101,7 +1105,7 @@ private fun MountScreenContent(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(androidx.compose.ui.graphics.Color.Black)
+                    .background(Color.Black)
                     .clickable(
                         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                         indication        = null
@@ -1119,14 +1123,14 @@ private fun MountScreenContent(
                         text       = stringResource(R.string.vault_outer_protected_title),
                         style      = MaterialTheme.typography.titleLarge,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                        color      = androidx.compose.ui.graphics.Color.White,
+                        color      = Color.White,
                         textAlign  = TextAlign.Center
                     )
                     Spacer(Modifier.height(14.dp))
                     Text(
                         text      = stringResource(R.string.vault_outer_protected_body),
                         style     = MaterialTheme.typography.bodyMedium,
-                        color     = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
+                        color     = Color.White.copy(alpha = 0.6f),
                         textAlign = TextAlign.Center
                     )
                 }
@@ -1146,6 +1150,8 @@ private fun MountScreenContent(
         }
 
         // ── Biometric bail-out overlay (keyfiles gone, or protection needs the password) ──
+        // Black in every theme, like the protection overlay above: a failed mount, told on the
+        // same black as the mounting screen's own failure.
         val bioBailOut = biometricKeyfileMissing || biometricNeedsHiddenPassword
         val dismissBioBailOut = {
             biometricKeyfileMissing = false
@@ -1162,7 +1168,7 @@ private fun MountScreenContent(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(androidx.compose.ui.graphics.Color.Black)
+                    .background(Color.Black)
                     .clickable(
                         interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
                         indication        = null
@@ -1183,7 +1189,7 @@ private fun MountScreenContent(
                         ),
                         style      = MaterialTheme.typography.titleLarge,
                         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-                        color      = androidx.compose.ui.graphics.Color.White,
+                        color      = Color.White,
                         textAlign  = TextAlign.Center
                     )
                     Spacer(Modifier.height(14.dp))
@@ -1193,7 +1199,7 @@ private fun MountScreenContent(
                             else R.string.vault_biometric_keyfile_missing_body
                         ),
                         style     = MaterialTheme.typography.bodyMedium,
-                        color     = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.6f),
+                        color     = Color.White.copy(alpha = 0.6f),
                         textAlign = TextAlign.Center
                     )
                 }
