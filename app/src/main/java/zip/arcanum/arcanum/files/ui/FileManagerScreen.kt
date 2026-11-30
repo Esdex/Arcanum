@@ -450,8 +450,9 @@ fun FileManagerScreen(
                             CircularProgressIndicator(Modifier.align(Alignment.Center))
                         }
                         FilesPhase.ERROR -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
+                            // An error, not an empty folder: the ghost is for nothing being there.
                             EmptyStateView(
-                                hero      = Hero.GHOST,
+                                hero      = Hero.ERROR,
                                 title     = stringResource(R.string.files_error_cannot_browse),
                                 subtitle  = state.error,
                                 modifier  = Modifier.fillMaxSize()
