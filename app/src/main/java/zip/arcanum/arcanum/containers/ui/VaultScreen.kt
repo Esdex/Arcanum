@@ -74,6 +74,7 @@ import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.LinkOff
 import androidx.compose.material.icons.outlined.FolderOpen
 import zip.arcanum.core.theme.Motion
+import zip.arcanum.core.theme.listItemMotion
 import zip.arcanum.usb.isExtendedContainer
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Usb
@@ -532,7 +533,8 @@ fun VaultScreen(
                                             onRename               = { renameText = container.name; renameContainer = container },
                                             isMissing              = container.id in missingIds,
                                             onLongClick            = { selectionMode = true; selectedIds = selectedIds + container.id },
-                                            onUnmount              = { containerToUnmount = container }
+                                            onUnmount              = { containerToUnmount = container },
+                                            modifier               = listItemMotion()
                                         )
                                     }
                                 }
@@ -550,7 +552,8 @@ fun VaultScreen(
                                         onRename               = { renameText = container.name; renameContainer = container },
                                         isMissing              = container.id in missingIds,
                                         onLongClick            = { selectionMode = true; selectedIds = selectedIds + container.id },
-                                        onUnmount              = { containerToUnmount = container }
+                                        onUnmount              = { containerToUnmount = container },
+                                        modifier               = listItemMotion()
                                     )
                                 }
                             }
@@ -1125,6 +1128,7 @@ private fun VaultCardItem(
     onOpen: () -> Unit,
     onLongClick: () -> Unit,
     onUnmount: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     VaultCard(
         container               = container,
@@ -1140,7 +1144,8 @@ private fun VaultCardItem(
         onUnmount               = onUnmount,
         onVaultInfo             = onVaultInfo,
         onRename                = onRename,
-        isMissing               = isMissing
+        isMissing               = isMissing,
+        modifier                = modifier
     )
 }
 
@@ -1334,6 +1339,7 @@ private fun VaultCard(
     onRename: () -> Unit = {},
     /** The file this vault lives in is not where it was: it can be pointed at one again. */
     isMissing: Boolean = false,
+    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val appStr   = stringResource(R.string.vault_storage_app)
@@ -1393,13 +1399,15 @@ private fun VaultCard(
     var menuWidthPx     by remember { mutableIntStateOf(0) }
     var cardHeightPx    by remember { mutableIntStateOf(0) }
     Box(
-        modifier = if (cardShape != null)
-            Modifier.padding(
-                start  = 16.dp,
-                end    = 16.dp,
-                bottom = if (isLastInGroup) 0.dp else GROUP_GAP
-            )
-        else Modifier
+        modifier = modifier.then(
+            if (cardShape != null)
+                Modifier.padding(
+                    start  = 16.dp,
+                    end    = 16.dp,
+                    bottom = if (isLastInGroup) 0.dp else GROUP_GAP
+                )
+            else Modifier
+        )
     ) {
     Row(
         modifier              = Modifier

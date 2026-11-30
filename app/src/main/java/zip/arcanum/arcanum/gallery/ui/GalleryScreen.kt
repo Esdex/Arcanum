@@ -21,7 +21,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -115,6 +114,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.activity.compose.BackHandler
 import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
+import zip.arcanum.core.theme.gridItemMotion
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -512,7 +512,7 @@ private fun GalleryContent(
                     title      = monthGroup.month,
                     triState   = monthSelState,
                     onCheckClick = { onMonthSelect(monthGroup) },
-                    modifier   = Modifier.animateItem()
+                    modifier   = gridItemMotion()
                 )
             }
 
@@ -532,7 +532,7 @@ private fun GalleryContent(
                         date       = dayGroup.displayDate,
                         triState   = daySelState,
                         onCheckClick = { onDaySelect(dayGroup) },
-                        modifier   = Modifier.animateItem()
+                        modifier   = gridItemMotion()
                     )
                 }
 
@@ -545,14 +545,7 @@ private fun GalleryContent(
                         /* What was asked for: a photograph that the filter takes away fades
                            where it stands, and the ones after it walk into the gap rather
                            than jumping. */
-                        modifier      = Modifier.animateItem(
-                            fadeInSpec    = tween(180),
-                            placementSpec = spring(
-                                dampingRatio = Spring.DampingRatioNoBouncy,
-                                stiffness    = Spring.StiffnessMediumLow
-                            ),
-                            fadeOutSpec   = tween(150)
-                        ),
+                        modifier      = gridItemMotion(),
                         onVisible     = { onThumbnailRequest(file) },
                         onClick       = {
                             if (selectionMode) onPhotoSelect(file) else onMediaClick(file)

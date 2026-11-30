@@ -3,9 +3,15 @@ package zip.arcanum.core.theme
 import androidx.compose.animation.core.EaseInOutCubic
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.TweenSpec
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.lazy.LazyItemScope
+import androidx.compose.foundation.lazy.grid.LazyGridItemScope
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 /**
@@ -43,7 +49,27 @@ object Motion {
 
     /** For what follows a measured value, like a position read a few times a second: no speeding up or slowing down. */
     fun <T> linear(durationMillis: Int): TweenSpec<T> = tween(durationMillis, easing = LinearEasing)
+
+    /**
+     * Items making room in a list. A spring rather than a time: a move cut short by the next
+     * change (a second delete, a sort while things still slide) carries on from where it is
+     * instead of starting over. No bounce; it settles in about [SCREEN].
+     */
+    fun <T> place(): SpringSpec<T> =
+        spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
 }
+
+/**
+ * How a row moves when its list changes: one that arrives fades in where it lands, one that
+ * leaves fades where it stood, and the rest walk into the gap or out of the way instead of
+ * jumping. The gallery was asked for this first; every list does it the same way.
+ */
+fun LazyItemScope.listItemMotion(): Modifier =
+    Modifier.animateItem(fadeInSpec = Motion.standard(), placementSpec = Motion.place(), fadeOutSpec = Motion.quick())
+
+/** [listItemMotion] for a tile in a grid. */
+fun LazyGridItemScope.gridItemMotion(): Modifier =
+    Modifier.animateItem(fadeInSpec = Motion.standard(), placementSpec = Motion.place(), fadeOutSpec = Motion.quick())
 
 /**
  * The corners of the app, by what they round. Anything fully rounded (buttons, capsules, thin

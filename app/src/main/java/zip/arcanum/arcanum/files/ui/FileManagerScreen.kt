@@ -158,6 +158,8 @@ import zip.arcanum.R
 import zip.arcanum.arcanum.camera.rememberCameraPermission
 import zip.arcanum.core.components.hazeOrSolid
 import zip.arcanum.core.theme.Motion
+import zip.arcanum.core.theme.gridItemMotion
+import zip.arcanum.core.theme.listItemMotion
 import zip.arcanum.core.utils.MediaExtensions
 import zip.arcanum.arcanum.containers.domain.Container
 import zip.arcanum.arcanum.files.ui.FileManagerViewModel.SortBy
@@ -1326,7 +1328,8 @@ private fun FileListContent(
                 onEditAsText       = onEditAsText?.let { edit -> { edit(file) } },
                 canLink            = canLink,
                 onCreateLink       = { onCreateLink(file) },
-                formatSize         = formatSize
+                formatSize         = formatSize,
+                modifier           = listItemMotion()
             )
         }
     }
@@ -1392,7 +1395,8 @@ private fun FileListItem(
     onEditAsText: (() -> Unit)?,
     canLink: Boolean,
     onCreateLink: () -> Unit,
-    formatSize: (Long) -> String
+    formatSize: (Long) -> String,
+    modifier: Modifier = Modifier
 ) {
     val isHidden = file.name.startsWith(".")
     val (icon, iconColor) = fileTypeIconAndColor(file)
@@ -1405,7 +1409,7 @@ private fun FileListItem(
     var showItemMenu by remember { mutableStateOf(false) }
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .alpha(if (isHidden) 0.6f else 1f)
             .background(bgColor)
@@ -1607,7 +1611,7 @@ private fun FileGridContent(
                 label = "grid_bg"
             )
             Box(
-                modifier = Modifier
+                modifier = gridItemMotion()
                     .alpha(if (file.name.startsWith(".")) 0.6f else 1f)
                     .clip(RoundedCornerShape(12.dp))
                     .background(bgColor)
