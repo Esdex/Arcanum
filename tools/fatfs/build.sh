@@ -22,3 +22,8 @@ $CC $FLAGS -o "$HERE/selfmove" "$HERE/selfmove.c" "$HERE/diskio_host.c" \
 # The rename guard of #208 lives in the app's cpp tree, one level above FatFs.
 $CC $FLAGS -I"$FATFS_DIR/.." -o "$HERE/pathguard" "$HERE/pathguard.c" "$HERE/diskio_host.c" \
     "$FATFS_DIR/ff.c" "$FATFS_DIR/ffunicode.c" "$FATFS_DIR/ffsystem.c"
+# ChaN's patch 2 (CVE-2026-6682/6683/6687): under AddressSanitizer, so an overflow stops
+# the run instead of passing quietly. bpbcheck.py drives it.
+$CC -O1 -g -std=gnu99 -w -fsanitize=address,undefined -fno-omit-frame-pointer -I"$FATFS_DIR" \
+    -o "$HERE/badbpb" "$HERE/badbpb.c" "$HERE/diskio_host.c" \
+    "$FATFS_DIR/ff.c" "$FATFS_DIR/ffunicode.c" "$FATFS_DIR/ffsystem.c"
