@@ -956,6 +956,10 @@ class FileManagerViewModel @Inject constructor(
             for ((itemIndex, item) in toCopy.withIndex()) {
                 val parentDir = item.path.substringBeforeLast("/").let { if (it.isEmpty()) "/" else it }
                 val intoOwnFolder = destinationContainerId == s.containerId && parentDir == destinationPath
+                /* A copy of a folder inside itself keeps finding its own new copy and
+                   nests until the path is too long to write (#208). */
+                if (destinationContainerId == s.containerId && item.isDirectory &&
+                    VaultPaths.isWithin(destinationPath, item.path)) { failed++; continue }
 
                 try {
                     /*
@@ -1077,6 +1081,11 @@ class FileManagerViewModel @Inject constructor(
             for ((itemIndex, item) in toMove.withIndex()) {
                 val parentDir = item.path.substringBeforeLast("/").let { if (it.isEmpty()) "/" else it }
                 if (destinationContainerId == s.containerId && parentDir == destinationPath) { skipped++; continue }
+                /* Never a folder into itself or into one of its own (#208). On FAT and
+                   exFAT the rename went through and the folder vanished with all it held;
+                   the picker no longer offers it, and this holds whatever else asks. */
+                if (destinationContainerId == s.containerId && item.isDirectory &&
+                    VaultPaths.isWithin(destinationPath, item.path)) { failed++; continue }
 
                 var destName  = item.name
                 var replacing = false

@@ -839,6 +839,7 @@
     <string name="viewer_playback_error">无法播放此视频</string>
     <string name="files_dest_filter_placeholder">搜索文件夹</string>
     <string name="files_dest_filter_empty">没有匹配的文件夹</string>
+    <string name="files_dest_into_itself">文件夹不能移动或复制到它自身里面。请选择它之外的位置。</string>
     <string name="files_cd_more_actions">更多操作</string>
     <string name="files_type_link">链接</string>
     <string name="files_type_link_broken">链接指向不存在的位置</string>

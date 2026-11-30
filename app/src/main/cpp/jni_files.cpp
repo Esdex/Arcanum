@@ -11,6 +11,7 @@
 
 #include "arcanum_file_kind.h"
 #include "arcanum_internal.h"
+#include "vault_path.h"
 
 extern "C" {
 /* The driver's own logging, used here for the read entry points only: it is the one
@@ -718,6 +719,13 @@ Java_zip_arcanum_crypto_VeraCryptEngine_nativeRenameFile(
 
     std::string oldPath = jstring_to_string(env, jOldPath);
     std::string newPath = jstring_to_string(env, jNewPath);
+
+    /* Never a folder into itself or into one of its own (#208). FatFs does not check:
+     * it wrote the folder's entry inside the folder and removed the one in its parent,
+     * reported success, and the folder was gone with everything in it - unreachable,
+     * and clean to fsck. The app refuses earlier; this is for whatever asks next. The
+     * ext4 path has its own refusal. */
+    if (vault_path_is_inside(newPath.c_str(), oldPath.c_str())) return ERR_FS;
 
     std::lock_guard<std::mutex> lock(g_fatfs_mutex);
     int pdrv = decode_handle(handle);

@@ -866,6 +866,7 @@
     <string name="viewer_playback_error">Не удаётся воспроизвести это видео</string>
     <string name="files_dest_filter_placeholder">Поиск папок</string>
     <string name="files_dest_filter_empty">Подходящих папок нет</string>
+    <string name="files_dest_into_itself">Папку нельзя переместить или скопировать в саму себя. Выберите место за её пределами.</string>
     <string name="files_cd_more_actions">Ещё действия</string>
     <string name="files_type_link">Ссылка</string>
     <string name="files_type_link_broken">Ссылка никуда не ведёт</string>

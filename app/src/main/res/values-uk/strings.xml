@@ -866,6 +866,7 @@
     <string name="viewer_playback_error">Не вдається відтворити це відео</string>
     <string name="files_dest_filter_placeholder">Пошук тек</string>
     <string name="files_dest_filter_empty">Відповідних тек немає</string>
+    <string name="files_dest_into_itself">Теку не можна перемістити або скопіювати в саму себе. Виберіть місце поза нею.</string>
     <string name="files_cd_more_actions">Більше дій</string>
     <string name="files_type_link">Посилання</string>
     <string name="files_type_link_broken">Посилання нікуди не веде</string>

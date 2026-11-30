@@ -1,7 +1,9 @@
 package zip.arcanum.arcanum.files
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import zip.arcanum.crypto.NativeFileInfo
 
@@ -28,6 +30,24 @@ class VaultPathsTest {
     init {
         dir("/Photos"); dir("/Photos/2026"); file("/Photos/2026/a.jpg")
         dir("/Links")
+    }
+
+    @Test
+    fun aFolderAndWhatIsInsideItAreWithinIt() {
+        assertTrue(VaultPaths.isWithin("/Photos", "/Photos"))
+        assertTrue(VaultPaths.isWithin("/Photos/Cats", "/Photos"))
+        assertTrue(VaultPaths.isWithin("/Photos/Cats/2026", "/Photos"))
+        assertTrue(VaultPaths.isWithin("/Photos", "/"))
+    }
+
+    @Test
+    fun aNeighbourWithTheSameStartIsNotWithin() {
+        // "/Photos 2" begins with "/Photos" but is a folder of its own: a move into it is fine.
+        assertFalse(VaultPaths.isWithin("/Photos 2", "/Photos"))
+        assertFalse(VaultPaths.isWithin("/PhotosOld/Cats", "/Photos"))
+        assertFalse(VaultPaths.isWithin("/", "/Photos"))
+        assertFalse(VaultPaths.isWithin("/Cats", "/Photos"))
+        assertFalse(VaultPaths.isWithin("/Photos", "/Photos/Cats"))
     }
 
     @Test

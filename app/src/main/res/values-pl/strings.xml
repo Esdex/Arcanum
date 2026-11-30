@@ -866,6 +866,7 @@
     <string name="viewer_playback_error">Nie można odtworzyć tego wideo</string>
     <string name="files_dest_filter_placeholder">Szukaj folderów</string>
     <string name="files_dest_filter_empty">Brak pasujących folderów</string>
+    <string name="files_dest_into_itself">Folderu nie można przenieść ani skopiować do niego samego. Wybierz miejsce poza nim.</string>
     <string name="files_cd_more_actions">Więcej działań</string>
     <string name="files_type_link">Dowiązanie</string>
     <string name="files_type_link_broken">Dowiązanie prowadzi donikąd</string>

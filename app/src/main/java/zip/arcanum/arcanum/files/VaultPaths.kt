@@ -5,6 +5,16 @@ import zip.arcanum.crypto.NativeFileInfo
 /** Path arithmetic inside a vault that has to know what the entries are. */
 internal object VaultPaths {
 
+    /**
+     * Whether [path] is [folder] itself or somewhere inside it. A folder moved or copied
+     * to such a place would go into itself (#208): on FAT and exFAT the move succeeded and
+     * the folder vanished with everything in it, its only entry now inside itself where
+     * nothing can reach it; a copy kept finding its own new copy and went on nesting.
+     * Paths are compared as written, which is how the listings give them.
+     */
+    fun isWithin(path: String, folder: String): Boolean =
+        path == folder || folder == "/" || path.startsWith("$folder/")
+
     /** Linux gives up after 40 links in one lookup (MAXSYMLINKS); so does this. */
     const val MAX_LINK_HOPS = 40
 

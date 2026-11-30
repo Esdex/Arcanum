@@ -839,6 +839,7 @@
     <string name="viewer_playback_error">無法播放這部影片</string>
     <string name="files_dest_filter_placeholder">搜尋資料夾</string>
     <string name="files_dest_filter_empty">沒有符合的資料夾</string>
+    <string name="files_dest_into_itself">資料夾不能移動或複製到它自身裡面。請選擇它之外的位置。</string>
     <string name="files_cd_more_actions">更多動作</string>
     <string name="files_type_link">連結</string>
     <string name="files_type_link_broken">連結指向不存在的位置</string>

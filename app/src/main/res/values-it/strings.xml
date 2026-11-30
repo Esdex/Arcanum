@@ -857,6 +857,7 @@
     <string name="viewer_playback_error">Impossibile riprodurre questo video</string>
     <string name="files_dest_filter_placeholder">Cerca cartelle</string>
     <string name="files_dest_filter_empty">Nessuna cartella corrisponde</string>
+    <string name="files_dest_into_itself">Una cartella non può essere spostata o copiata dentro sé stessa. Scegli un posto fuori da essa.</string>
     <string name="files_cd_more_actions">Altre azioni</string>
     <string name="files_type_link">Collegamento</string>
     <string name="files_type_link_broken">Il collegamento non punta a nulla</string>

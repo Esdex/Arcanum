@@ -157,6 +157,7 @@ import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.delay
 import zip.arcanum.R
 import zip.arcanum.arcanum.camera.rememberCameraPermission
+import zip.arcanum.arcanum.files.VaultPaths
 import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.components.hazeOrSolid
 import zip.arcanum.core.theme.Motion
@@ -2295,8 +2296,23 @@ private fun DestinationPickerSheetContent(
             Spacer(Modifier.height(16.dp))
 
             val destLabel = container.name + if (browsePath == "/") "" else browsePath
+            /* Inside a folder that is itself being moved or copied, nothing can go here: a
+               folder moved into itself vanished from FAT and exFAT vaults with all it held
+               (#208), and one copied into itself nested without end. */
+            val intoItself = container.id == currentContainerId &&
+                selectedPaths.any { VaultPaths.isWithin(browsePath, it) }
+            if (intoItself) {
+                Text(
+                    text      = stringResource(R.string.files_dest_into_itself),
+                    style     = MaterialTheme.typography.bodyMedium,
+                    color     = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    modifier  = Modifier.fillMaxWidth().padding(bottom = 12.dp)
+                )
+            }
             androidx.compose.material3.Button(
                 onClick  = { onConfirm(container.id, browsePath, destLabel) },
+                enabled  = !intoItself,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(Icons.AutoMirrored.Outlined.DriveFileMove, null,

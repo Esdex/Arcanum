@@ -839,6 +839,7 @@
     <string name="viewer_playback_error">이 동영상을 재생할 수 없습니다</string>
     <string name="files_dest_filter_placeholder">폴더 검색</string>
     <string name="files_dest_filter_empty">맞는 폴더가 없습니다</string>
+    <string name="files_dest_into_itself">폴더를 자기 자신 안으로 이동하거나 복사할 수 없습니다. 폴더 바깥의 위치를 선택하세요.</string>
     <string name="files_cd_more_actions">더 보기</string>
     <string name="files_type_link">링크</string>
     <string name="files_type_link_broken">링크가 가리키는 대상이 없습니다</string>

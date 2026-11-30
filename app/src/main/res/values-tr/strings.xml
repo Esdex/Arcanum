@@ -848,6 +848,7 @@
     <string name="viewer_playback_error">Bu video oynatılamıyor</string>
     <string name="files_dest_filter_placeholder">Klasör ara</string>
     <string name="files_dest_filter_empty">Eşleşen klasör yok</string>
+    <string name="files_dest_into_itself">Bir klasör kendi içine taşınamaz veya kopyalanamaz. Onun dışında bir yer seçin.</string>
     <string name="files_cd_more_actions">Diğer işlemler</string>
     <string name="files_type_link">Bağlantı</string>
     <string name="files_type_link_broken">Bağlantı hiçbir yeri göstermiyor</string>

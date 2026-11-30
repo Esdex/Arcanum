@@ -857,6 +857,7 @@
     <string name="viewer_playback_error">No se puede reproducir este vídeo</string>
     <string name="files_dest_filter_placeholder">Buscar carpetas</string>
     <string name="files_dest_filter_empty">Ninguna carpeta coincide</string>
+    <string name="files_dest_into_itself">Una carpeta no se puede mover ni copiar dentro de sí misma. Elige un lugar fuera de ella.</string>
     <string name="files_cd_more_actions">Más acciones</string>
     <string name="files_type_link">Enlace</string>
     <string name="files_type_link_broken">El enlace no apunta a nada</string>

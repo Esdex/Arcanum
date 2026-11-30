@@ -857,6 +857,7 @@
     <string name="viewer_playback_error">Não é possível reproduzir este vídeo</string>
     <string name="files_dest_filter_placeholder">Procurar pastas</string>
     <string name="files_dest_filter_empty">Nenhuma pasta corresponde</string>
+    <string name="files_dest_into_itself">Uma pasta não pode ser movida nem copiada para dentro de si própria. Escolha um local fora dela.</string>
     <string name="files_cd_more_actions">Mais ações</string>
     <string name="files_type_link">Ligação</string>
     <string name="files_type_link_broken">A ligação não aponta para nada</string>

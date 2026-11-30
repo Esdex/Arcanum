@@ -857,6 +857,7 @@
     <string name="viewer_playback_error">Impossible de lire cette vidéo</string>
     <string name="files_dest_filter_placeholder">Rechercher des dossiers</string>
     <string name="files_dest_filter_empty">Aucun dossier correspondant</string>
+    <string name="files_dest_into_itself">Un dossier ne peut pas être déplacé ou copié dans lui-même. Choisissez un emplacement en dehors.</string>
     <string name="files_cd_more_actions">Plus d\'actions</string>
     <string name="files_type_link">Lien</string>
     <string name="files_type_link_broken">Le lien ne pointe vers rien</string>

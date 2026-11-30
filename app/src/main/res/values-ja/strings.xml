@@ -839,6 +839,7 @@
     <string name="viewer_playback_error">この動画は再生できません</string>
     <string name="files_dest_filter_placeholder">フォルダを検索</string>
     <string name="files_dest_filter_empty">一致するフォルダがありません</string>
+    <string name="files_dest_into_itself">フォルダをそれ自身の中に移動またはコピーすることはできません。フォルダの外の場所を選んでください。</string>
     <string name="files_cd_more_actions">その他の操作</string>
     <string name="files_type_link">リンク</string>
     <string name="files_type_link_broken">リンク先がありません</string>

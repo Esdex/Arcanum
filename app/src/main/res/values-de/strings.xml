@@ -848,6 +848,7 @@
     <string name="viewer_playback_error">Dieses Video kann nicht abgespielt werden</string>
     <string name="files_dest_filter_placeholder">Ordner suchen</string>
     <string name="files_dest_filter_empty">Keine passenden Ordner</string>
+    <string name="files_dest_into_itself">Ein Ordner kann nicht in sich selbst verschoben oder kopiert werden. Wähle einen Ort außerhalb davon.</string>
     <string name="files_cd_more_actions">Weitere Aktionen</string>
     <string name="files_type_link">Verknüpfung</string>
     <string name="files_type_link_broken">Verknüpfung zeigt ins Leere</string>
