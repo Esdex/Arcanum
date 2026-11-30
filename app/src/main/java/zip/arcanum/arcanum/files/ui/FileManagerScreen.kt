@@ -1735,6 +1735,8 @@ private fun SelectionBottomBar(
     onExport: () -> Unit,
     onDelete: () -> Unit
 ) {
+    // The bar's colour runs under the navigation bar to the edge; its buttons stay above it.
+    // They sat under the three navigation buttons before, out of reach (#209).
     Surface(
         tonalElevation = 3.dp,
         shadowElevation = 8.dp,
@@ -1743,6 +1745,7 @@ private fun SelectionBottomBar(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
                 .padding(horizontal = 8.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
