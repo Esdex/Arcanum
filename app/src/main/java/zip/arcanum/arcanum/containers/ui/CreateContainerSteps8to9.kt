@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import zip.arcanum.R
 import androidx.compose.ui.res.stringResource
+import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.ResultMark
 
 // ─── Step 8: Creating ────────────────────────────────────────────────────────
@@ -109,7 +110,7 @@ fun StepSuccess(state: CreateContainerState, onDone: () -> Unit, onOpenVault: ()
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            ResultMark(success = true, modifier = Modifier.size(180.dp))
+            ResultMark(success = true, modifier = Modifier.size(HeroSize))
             Spacer(Modifier.height(16.dp))
             Text(
                 text       = stringResource(R.string.create_done_title),

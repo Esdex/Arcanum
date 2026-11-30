@@ -56,6 +56,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.R
+import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.OperationSuccess
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.components.Hero
@@ -368,7 +369,7 @@ private fun MovingScreen(state: MoveVaultViewModel.State.Moving) {
         horizontalAlignment   = Alignment.CenterHorizontally,
         verticalArrangement   = Arrangement.Center
     ) {
-        HeroAnimation(Hero.LOADING, size = 184.dp)
+        HeroAnimation(Hero.LOADING)
 
         Spacer(Modifier.height(24.dp))
 
@@ -429,7 +430,7 @@ private fun FailureScreen(message: String, onRetry: () -> Unit, onBack: () -> Un
         horizontalAlignment   = Alignment.CenterHorizontally,
         verticalArrangement   = Arrangement.Center
     ) {
-        ResultMark(success = false, modifier = Modifier.size(160.dp))
+        ResultMark(success = false, modifier = Modifier.size(HeroSize))
 
         Spacer(Modifier.height(16.dp))
 

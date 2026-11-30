@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Warning
+import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.icons.ArcanumIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -674,7 +675,7 @@ fun StepSuccessHidden(state: CreateContainerState, onDone: () -> Unit, onOpenVau
             .fillMaxSize()
             .padding(horizontal = 28.dp, vertical = 24.dp)
     ) {
-                ResultMark(success = true, modifier = Modifier.size(160.dp))
+                ResultMark(success = true, modifier = Modifier.size(HeroSize))
                 Text(
                     text       = stringResource(R.string.create_hidden_done_title),
                     style      = MaterialTheme.typography.headlineMedium,

@@ -36,7 +36,7 @@ fun OperationLoading(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            HeroAnimation(Hero.LOADING, size = 160.dp)
+            HeroAnimation(Hero.LOADING)
             Text(
                 text       = title,
                 style      = MaterialTheme.typography.titleMedium,

@@ -132,7 +132,7 @@ fun MountingOverlay(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier            = Modifier.padding(horizontal = 40.dp)
                     ) {
-                        ResultMark(success = false, modifier = Modifier.size(180.dp))
+                        ResultMark(success = false, modifier = Modifier.size(STAGE_PICTURE))
 
                         Spacer(Modifier.height(36.dp))
 
@@ -369,7 +369,9 @@ internal fun MountStage(
     }
 }
 
-private val STAGE_PICTURE = 180.dp
+// The safe's size, and every picture's on the black mount screens: larger than the app's
+// HeroSize, as the safe is the one picture there and it has the whole black screen to itself.
+internal val STAGE_PICTURE = 180.dp
 private val STAGE_GAP     = 36.dp
 // About where the picture's middle sat while the whole block was centred.
 private val STAGE_LIFT    = 60.dp

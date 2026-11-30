@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.fragment.app.FragmentActivity
 import androidx.compose.ui.res.stringResource
+import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
 import zip.arcanum.R
@@ -334,7 +335,7 @@ private fun ScreenshotWarningOverlay(
             ) {
                 Spacer(Modifier.weight(1f))
 
-                WarningMark(Modifier.size(140.dp), danger = true)
+                WarningMark(Modifier.size(HeroSize), danger = true)
 
                 Spacer(Modifier.height(8.dp))
 
@@ -472,7 +473,7 @@ fun DisguiseOverlay(onApply: () -> Unit, onMaybeLater: () -> Unit) {
                         .padding(horizontal = 28.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    ShieldMark(Modifier.size(160.dp))
+                    ShieldMark(Modifier.size(HeroSize))
 
                     Spacer(Modifier.height(16.dp))
 

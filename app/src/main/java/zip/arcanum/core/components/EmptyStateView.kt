@@ -34,7 +34,7 @@ fun EmptyStateView(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (hero != null) {
-                HeroAnimation(hero, size = HERO_SIZE, speed = if (hero.loops) HERO_SPEED else 1f)
+                HeroAnimation(hero, size = HeroSize, speed = if (hero.loops) HERO_SPEED else 1f)
                 Spacer(Modifier.height(16.dp))
             }
             Text(
@@ -58,5 +58,4 @@ fun EmptyStateView(
     }
 }
 
-private val HERO_SIZE = 200.dp
 private const val HERO_SPEED = 0.8f

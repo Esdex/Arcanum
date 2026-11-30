@@ -73,6 +73,7 @@ import androidx.compose.ui.res.stringResource
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import zip.arcanum.core.components.HeroSizeInDialog
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
 import zip.arcanum.core.notifications.ImportFailureReason
@@ -930,7 +931,7 @@ private fun DebugWarningDialog(
             },
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-                WarningMark(Modifier.size(120.dp), danger = true)
+                WarningMark(Modifier.size(HeroSizeInDialog), danger = true)
 
                 Spacer(Modifier.height(4.dp))
 

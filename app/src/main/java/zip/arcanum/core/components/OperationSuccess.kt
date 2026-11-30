@@ -59,7 +59,7 @@ fun OperationSuccess(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                ResultMark(success = true, modifier = Modifier.size(180.dp))
+                ResultMark(success = true, modifier = Modifier.size(HeroSize))
                 Text(
                     text       = title,
                     style      = MaterialTheme.typography.headlineSmall,

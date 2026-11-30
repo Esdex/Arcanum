@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.R
+import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.ResultMark
 import zip.arcanum.core.theme.Motion
 
@@ -88,7 +89,7 @@ private fun PinSuccessContent(onGetStarted: () -> Unit) {
                 .padding(horizontal = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ResultMark(success = true, modifier = Modifier.size(160.dp))
+            ResultMark(success = true, modifier = Modifier.size(HeroSize))
 
             Spacer(Modifier.height(16.dp))
 

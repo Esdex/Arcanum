@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.ResultMark
 import zip.arcanum.core.theme.Motion
 
@@ -110,7 +111,7 @@ private fun SetPanicPinSuccess(onDismiss: () -> Unit) {
     ) {
         Spacer(Modifier.height(32.dp))
 
-        ResultMark(success = true, modifier = Modifier.size(160.dp))
+        ResultMark(success = true, modifier = Modifier.size(HeroSize))
 
         Spacer(Modifier.height(16.dp))
 

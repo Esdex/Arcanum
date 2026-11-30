@@ -52,7 +52,7 @@ fun OperationFailure(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                ResultMark(success = false, modifier = Modifier.size(180.dp))
+                ResultMark(success = false, modifier = Modifier.size(HeroSize))
                 Text(
                     text       = title,
                     style      = MaterialTheme.typography.headlineSmall,

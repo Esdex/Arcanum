@@ -78,7 +78,7 @@ fun WarningOverlay(
                         .padding(bottom = 180.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    WarningMark(Modifier.size(160.dp))
+                    WarningMark(Modifier.size(HeroSize))
 
                     Spacer(Modifier.height(16.dp))
 

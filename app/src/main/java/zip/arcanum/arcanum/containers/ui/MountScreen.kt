@@ -1113,7 +1113,7 @@ private fun MountScreenContent(
                         .padding(horizontal = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    ShieldMark(Modifier.size(180.dp))
+                    ShieldMark(Modifier.size(STAGE_PICTURE))
                     Spacer(Modifier.height(36.dp))
                     Text(
                         text       = stringResource(R.string.vault_outer_protected_title),
@@ -1174,7 +1174,7 @@ private fun MountScreenContent(
                         .padding(horizontal = 40.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    ResultMark(success = false, modifier = Modifier.size(180.dp))
+                    ResultMark(success = false, modifier = Modifier.size(STAGE_PICTURE))
                     Spacer(Modifier.height(36.dp))
                     Text(
                         text       = stringResource(
