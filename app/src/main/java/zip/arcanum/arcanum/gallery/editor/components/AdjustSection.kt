@@ -26,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import zip.arcanum.arcanum.gallery.editor.adjustments.VarFilterDef
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun AdjustSection(
@@ -40,8 +41,8 @@ fun AdjustSection(
         // Scrubber for active filter
         AnimatedVisibility(
             visible = activeKey != null,
-            enter   = fadeIn() + slideInVertically { it / 2 },
-            exit    = fadeOut() + slideOutVertically { it / 2 }
+            enter   = fadeIn(Motion.standard()) + slideInVertically(Motion.standard()) { it / 2 },
+            exit    = fadeOut(Motion.quick()) + slideOutVertically(Motion.quick()) { it / 2 }
         ) {
             val def = filters.find { it.key == activeKey }
             if (def != null) {

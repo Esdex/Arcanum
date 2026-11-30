@@ -1,6 +1,10 @@
 package zip.arcanum.arcanum.containers.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -54,6 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import zip.arcanum.R
 import zip.arcanum.core.icons.ArcanumIcons
+import zip.arcanum.core.theme.Motion
 
 // ─── Step 1: Volume Type ─────────────────────────────────────────────────────
 
@@ -102,7 +107,11 @@ fun StepVolumeLocation(
                 onUpdate { copy(location = StorageLocation.INTERNAL_STORAGE, filePath = "") }
             }
         )
-        AnimatedVisibility(visible = state.location == StorageLocation.INTERNAL_STORAGE) {
+        AnimatedVisibility(
+            visible = state.location == StorageLocation.INTERNAL_STORAGE,
+            enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
+        ) {
             Column {
                 Row(
                     modifier          = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
@@ -148,7 +157,11 @@ fun StepVolumeLocation(
                 onUpdate { copy(location = StorageLocation.APP_STORAGE, filePath = path) }
             }
         )
-        AnimatedVisibility(visible = state.location == StorageLocation.APP_STORAGE) {
+        AnimatedVisibility(
+            visible = state.location == StorageLocation.APP_STORAGE,
+            enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
+        ) {
             Column {
                 Row(
                     modifier          = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
@@ -228,7 +241,11 @@ fun StepVolumeLocation(
                 onDetectUsb()
             }
         )
-        AnimatedVisibility(visible = state.location == StorageLocation.USB_DRIVE) {
+        AnimatedVisibility(
+            visible = state.location == StorageLocation.USB_DRIVE,
+            enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
+        ) {
             Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
                 // The drive's own size, not the vault's: what the vault gets is decided on
                 // the next step, and this used to key off that number - which stays zero

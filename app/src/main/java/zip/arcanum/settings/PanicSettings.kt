@@ -1,5 +1,9 @@
 package zip.arcanum.settings
 
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +41,7 @@ import zip.arcanum.core.components.GroupedRow
 import zip.arcanum.core.components.GroupedSwitch
 import zip.arcanum.core.components.GroupedBox
 import androidx.compose.ui.graphics.Shape
+import zip.arcanum.core.theme.Motion
 
 // Settings / Panic mode: what the duress PIN does, and to which vaults.
 
@@ -98,7 +103,11 @@ internal fun PanicModeSubScreen(
             }
 
             // Everything below only exists once the panic PIN does
-            AnimatedVisibility(visible = settings.enabled) {
+            AnimatedVisibility(
+                visible = settings.enabled,
+                enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+                exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
+            ) {
                 Column {
                     SettingsGroup(title = stringResource(R.string.settings_panic_pin_section)) {
                         row { shape ->

@@ -748,8 +748,8 @@ fun MediaViewerScreen(
                     AnimatedVisibility(
                         visible  = isWideVideo && !isFullscreen && showBars &&
                                    uiState.currentFile?.fileType == MediaFileType.VIDEO,
-                        enter    = fadeIn(),
-                        exit     = fadeOut(),
+                        enter    = fadeIn(Motion.quick()),
+                        exit     = fadeOut(Motion.quick()),
                         modifier = Modifier.align(Alignment.BottomEnd)
                     ) {
                         Box(modifier = Modifier.padding(8.dp)) {
@@ -901,8 +901,8 @@ fun MediaViewerScreen(
             // ── Top bar ───────────────────────────────────────────────────
             AnimatedVisibility(
                 visible  = showBars,
-                enter    = fadeIn() + slideInVertically { -it },
-                exit     = fadeOut() + slideOutVertically { -it },
+                enter    = fadeIn(Motion.standard()) + slideInVertically(Motion.standard()) { -it },
+                exit     = fadeOut(Motion.quick()) + slideOutVertically(Motion.quick()) { -it },
                 modifier = Modifier.align(Alignment.TopCenter)
             ) {
                 Box(
@@ -990,8 +990,8 @@ fun MediaViewerScreen(
             // ── Bottom bar ────────────────────────────────────────────────
             AnimatedVisibility(
                 visible  = showBars,
-                enter    = fadeIn() + slideInVertically { it },
-                exit     = fadeOut() + slideOutVertically { it },
+                enter    = fadeIn(Motion.standard()) + slideInVertically(Motion.standard()) { it },
+                exit     = fadeOut(Motion.quick()) + slideOutVertically(Motion.quick()) { it },
                 modifier = Modifier.align(Alignment.BottomCenter)
             ) {
                 if (uiState.currentFile?.fileType == MediaFileType.VIDEO) {

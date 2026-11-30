@@ -1,5 +1,7 @@
 package zip.arcanum.arcanum.files.ui
 
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.rounded.Add
 import android.content.Context
@@ -419,11 +421,11 @@ fun FileManagerScreen(
                             transitionSpec = {
                                 val deeper = targetState.length > initialState.length
                                 if (deeper) {
-                                    (slideInHorizontally { it } + fadeIn()) togetherWith
-                                    (slideOutHorizontally { -it } + fadeOut())
+                                    (slideInHorizontally(Motion.screen()) { it } + fadeIn(Motion.screen())) togetherWith
+                                    (slideOutHorizontally(Motion.screen()) { -it } + fadeOut(Motion.standard()))
                                 } else {
-                                    (slideInHorizontally { -it } + fadeIn()) togetherWith
-                                    (slideOutHorizontally { it } + fadeOut())
+                                    (slideInHorizontally(Motion.screen()) { -it } + fadeIn(Motion.screen())) togetherWith
+                                    (slideOutHorizontally(Motion.screen()) { it } + fadeOut(Motion.standard()))
                                 }
                             },
                             label = "file_list"
@@ -548,7 +550,11 @@ fun FileManagerScreen(
                     )
                 }
 
-                AnimatedVisibility(visible = state.isOperationInProgress) {
+                AnimatedVisibility(
+                    visible = state.isOperationInProgress,
+                    enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+                    exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
+                ) {
                     // Tapping it opens the whole picture (#158). One line is not much when a
                     // folder of a hundred files is going in.
                     //
@@ -587,8 +593,8 @@ fun FileManagerScreen(
         // ── Selection Bottom Bar ──────────────────────────────────────────
         AnimatedVisibility(
             visible  = state.isSelectionMode,
-            enter    = slideInVertically { it } + fadeIn(),
-            exit     = slideOutVertically { it } + fadeOut(),
+            enter    = slideInVertically(Motion.standard()) { it } + fadeIn(Motion.standard()),
+            exit     = slideOutVertically(Motion.quick()) { it } + fadeOut(Motion.quick()),
             modifier = Modifier.align(Alignment.BottomCenter)
         ) {
             SelectionBottomBar(
@@ -1411,7 +1417,7 @@ private fun FileListItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         // Selection indicator or icon
-        AnimatedContent(targetState = isSelectionMode, label = "icon_mode") { selMode ->
+        AnimatedContent(targetState = isSelectionMode, transitionSpec = { fadeIn(Motion.quick()) togetherWith fadeOut(Motion.quick()) }, label = "icon_mode") { selMode ->
             if (selMode) {
                 Box(
                     contentAlignment = Alignment.Center,

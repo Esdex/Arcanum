@@ -128,8 +128,8 @@ fun PhotoEditorScreen(
             // ── Top bar ───────────────────────────────────────────────────
             AnimatedVisibility(
                 visible = !isMarkup,
-                enter   = fadeIn() + slideInVertically { -it },
-                exit    = fadeOut() + slideOutVertically { -it }
+                enter   = fadeIn(Motion.standard()) + slideInVertically(Motion.standard()) { -it },
+                exit    = fadeOut(Motion.quick()) + slideOutVertically(Motion.quick()) { -it }
             ) {
                 Row(
                     modifier          = Modifier.fillMaxWidth().statusBarsPadding()
@@ -412,8 +412,8 @@ fun PhotoEditorScreen(
         // Saving overlay
         AnimatedVisibility(
             visible  = s.isSaving,
-            enter    = fadeIn(),
-            exit     = fadeOut(),
+            enter    = fadeIn(Motion.screen()),
+            exit     = fadeOut(Motion.standard()),
             modifier = Modifier.fillMaxSize()
         ) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {

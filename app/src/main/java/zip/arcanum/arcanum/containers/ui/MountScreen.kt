@@ -842,8 +842,8 @@ private fun MountScreenContent(
                             }
                             AnimatedVisibility(
                                 visible = showAdvanced,
-                                enter   = expandVertically(),
-                                exit    = shrinkVertically()
+                                enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+                                exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
                             ) {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     if (biometricAvailable) {
@@ -931,7 +931,11 @@ private fun MountScreenContent(
                                             enabled         = !readOnly
                                         )
                                     }
-                                    AnimatedVisibility(visible = protectHidden) {
+                                    AnimatedVisibility(
+                                        visible = protectHidden,
+                                        enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+                                        exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
+                                    ) {
                                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                             OutlinedTextField(
                                                 value                = hiddenPassword,

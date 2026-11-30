@@ -288,8 +288,8 @@ private fun GenKfStep1(
 
         AnimatedVisibility(
             visible = !state.randomSize,
-            enter   = fadeIn(),
-            exit    = fadeOut()
+            enter   = fadeIn(Motion.standard()),
+            exit    = fadeOut(Motion.quick())
         ) {
             Column {
                 Spacer(Modifier.height(16.dp))

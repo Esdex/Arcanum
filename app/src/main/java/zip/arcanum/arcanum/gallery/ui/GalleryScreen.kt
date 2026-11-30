@@ -327,8 +327,8 @@ private fun GalleryTopBar(
             title = {
                 AnimatedVisibility(
                     visible = isSearchActive,
-                    enter   = expandHorizontally() + fadeIn(),
-                    exit    = shrinkHorizontally() + fadeOut()
+                    enter   = expandHorizontally(Motion.standard()) + fadeIn(Motion.standard()),
+                    exit    = shrinkHorizontally(Motion.quick()) + fadeOut(Motion.quick())
                 ) {
                     TopBarSearchField(
                         query         = searchQuery,
@@ -336,7 +336,7 @@ private fun GalleryTopBar(
                         placeholder   = stringResource(R.string.gallery_search_placeholder)
                     )
                 }
-                AnimatedVisibility(visible = !isSearchActive, enter = fadeIn(), exit = fadeOut()) {
+                AnimatedVisibility(visible = !isSearchActive, enter = fadeIn(Motion.standard()), exit = fadeOut(Motion.quick())) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.gallery_title))
                         if (isReadOnly) {

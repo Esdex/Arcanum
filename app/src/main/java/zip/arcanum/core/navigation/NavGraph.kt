@@ -273,8 +273,8 @@ fun ContainerScreen(
                 // Floating bottom bar
                 AnimatedVisibility(
                     visible  = showBottomBar,
-                    enter    = slideInVertically(initialOffsetY = { it }) + fadeIn(),
-                    exit     = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
+                    enter    = slideInVertically(Motion.standard(), initialOffsetY = { it }) + fadeIn(Motion.standard()),
+                    exit     = slideOutVertically(Motion.quick(), targetOffsetY = { it }) + fadeOut(Motion.quick()),
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
