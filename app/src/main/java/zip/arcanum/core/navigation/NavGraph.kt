@@ -6,8 +6,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Row
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -295,8 +293,8 @@ fun ContainerScreen(
                                 val direction = if (newIndex > oldIndex) 1f else -1f
                                 tabAnimScope.launch {
                                     tabOffsets[newIndex].snapTo(direction)
-                                    launch { tabOffsets[newIndex].animateTo(0f, tween(300, easing = EaseInOutCubic)) }
-                                    launch { tabOffsets[oldIndex].animateTo(-direction, tween(300, easing = EaseInOutCubic)) }
+                                    launch { tabOffsets[newIndex].animateTo(0f, Motion.screen()) }
+                                    launch { tabOffsets[oldIndex].animateTo(-direction, Motion.screen()) }
                                 }
                                 selectedTab = item.route
                             }

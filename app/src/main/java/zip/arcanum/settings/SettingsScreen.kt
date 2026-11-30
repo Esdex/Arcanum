@@ -29,8 +29,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.EaseInOutCubic
-import androidx.compose.animation.core.tween
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
@@ -68,6 +66,7 @@ import zip.arcanum.core.components.rememberCollapsedLargeTopBarBehavior
 import zip.arcanum.core.components.SettingsGroup
 import zip.arcanum.core.components.GroupedRow
 import zip.arcanum.core.components.GroupedRoundIcon
+import zip.arcanum.core.theme.Motion
 
 // Settings: the router between the sub-screens, and the list that leads to them.
 // Each sub-screen lives in a file of its own beside this one.
@@ -117,7 +116,7 @@ fun SettingsScreen(
     AnimatedContent(
         targetState  = subScreen,
         transitionSpec = {
-            val spec = tween<IntOffset>(350, easing = EaseInOutCubic)
+            val spec = Motion.screen<IntOffset>()
             val initialOrd = initialState?.ordinal ?: -1
             val targetOrd  = targetState?.ordinal  ?: -1
             if (targetOrd > initialOrd) {

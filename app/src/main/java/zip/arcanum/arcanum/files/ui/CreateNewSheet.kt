@@ -2,7 +2,6 @@ package zip.arcanum.arcanum.files.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -57,6 +56,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import zip.arcanum.R
+import zip.arcanum.core.theme.Motion
 
 /**
  * What the FAB's "New" opens: one sheet that walks from what to create, through what kind of
@@ -133,8 +133,8 @@ fun CreateNewSheetContent(
             transitionSpec = {
                 val forward = targetState.ordinal > initialState.ordinal
                 val width   = if (forward) 1 else -1
-                (slideInHorizontally(tween(220)) { it / 3 * width } + fadeIn(tween(160))) togetherWith
-                    (slideOutHorizontally(tween(220)) { -it / 3 * width } + fadeOut(tween(120)))
+                (slideInHorizontally(Motion.standard()) { it / 3 * width } + fadeIn(Motion.standard())) togetherWith
+                    (slideOutHorizontally(Motion.standard()) { -it / 3 * width } + fadeOut(Motion.quick()))
             },
             label = "new_item_stage"
         ) { current ->
