@@ -1,6 +1,15 @@
 {
   "versions": [
     {
+      "version": "0.0.0",
+      "versionCode": 13,
+      "entries": [
+        { "type": "new", "title": "Every picture in the app is its own", "description": "The animations on the screens that tell you something - an operation that worked or failed, something loading, a list with nothing in it, a warning, the first screens after installing - are now drawn by Arcanum itself instead of played from animation files. They take the colours of your theme, light, dark, AMOLED or Material You. Opening a vault shows a safe whose handle turns while it works; once the vault is open, the door swings open and the papers fall out, and closing the vault puts them back and locks the door again. The app is a little smaller for it." },
+        { "type": "fix", "title": "An empty folder no longer shows an empty space", "description": "Opening a folder with nothing in it showed a large blank area above \"This folder is empty\". It now shows the same small ghost as the other empty screens." },
+        { "type": "fix", "title": "The vault list no longer flashes when a vault opens", "description": "Right after a vault opened, the list of vaults showed through for a moment before the success screen covered it. The success screen now comes in at once and the list stays hidden behind it." }
+      ]
+    },
+    {
       "version": "1.7.0",
       "versionCode": 12,
       "entries": [
