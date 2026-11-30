@@ -98,7 +98,6 @@ import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -158,6 +157,7 @@ import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.delay
 import zip.arcanum.R
 import zip.arcanum.arcanum.camera.rememberCameraPermission
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.components.hazeOrSolid
 import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.theme.gridItemMotion
@@ -447,7 +447,7 @@ fun FileManagerScreen(
                     when (shown) {
                         FilesPhase.NOTHING -> Box(Modifier.fillMaxSize())
                         FilesPhase.LOADING -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
-                            CircularProgressIndicator(Modifier.align(Alignment.Center))
+                            LoadingSpinner(Modifier.align(Alignment.Center))
                         }
                         FilesPhase.ERROR -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
                             // An error, not an empty folder: the ghost is for nothing being there.
@@ -2201,7 +2201,7 @@ private fun DestinationPickerSheetContent(
                     Modifier.fillMaxWidth().padding(16.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(Modifier.size(24.dp))
+                    LoadingSpinner()
                 }
             }
 

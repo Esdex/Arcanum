@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Surface
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -66,6 +65,7 @@ import zip.arcanum.core.components.EmptyStateView
 import kotlin.math.roundToInt
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.components.Hero
+import zip.arcanum.core.components.LoadingSpinner
 
 /**
  * Reading a PDF without letting it out of the vault (#137).
@@ -161,7 +161,7 @@ fun PdfViewerScreen(
             contentAlignment = Alignment.Center
         ) {
             when {
-                state.isLoading -> CircularProgressIndicator()
+                state.isLoading -> LoadingSpinner()
 
                 state.failure != null -> EmptyStateView(
                     // The error animation for the two that are errors; a vault closed on

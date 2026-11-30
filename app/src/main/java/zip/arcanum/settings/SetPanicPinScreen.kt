@@ -34,7 +34,6 @@ import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.outlined.Warning
 import zip.arcanum.R
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -60,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.components.HeroSize
+import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.components.ResultMark
 import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
@@ -281,11 +281,7 @@ private fun SetPanicPinEntry(
                 shape    = CircleShape
             ) {
                 if (state.isSaving) {
-                    CircularProgressIndicator(
-                        modifier    = Modifier.size(20.dp),
-                        color       = MaterialTheme.colorScheme.onPrimary,
-                        strokeWidth = 2.dp
-                    )
+                    InlineSpinner(color = MaterialTheme.colorScheme.onPrimary)
                 } else {
                     Text(
                         text  = if (state.step == SetPanicPinViewModel.Step.ENTER) stringResource(R.string.panic_pin_btn_continue) else stringResource(R.string.panic_pin_btn_confirm),

@@ -43,7 +43,6 @@ import androidx.compose.material.icons.automirrored.outlined.Redo
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Surface
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -73,6 +72,7 @@ import zip.arcanum.R
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.EmptyStateView
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.security.TextEditorPrefs
 import zip.arcanum.core.theme.LocalDarkMode
 import zip.arcanum.core.components.Hero
@@ -274,7 +274,7 @@ fun TextEditorScreen(
 
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
             when {
-                state.isLoading -> CircularProgressIndicator()
+                state.isLoading -> LoadingSpinner()
 
                 state.failure != null -> EmptyStateView(
                     hero = when (state.failure) {

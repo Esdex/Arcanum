@@ -47,7 +47,6 @@ import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Smartphone
 import androidx.compose.material.icons.outlined.Tag
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -95,6 +94,8 @@ import zip.arcanum.core.components.AppSheet
 import zip.arcanum.core.components.BackButton
 import java.text.DateFormat
 import java.util.Date
+import zip.arcanum.core.components.InlineSpinner
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.theme.Corners
 
 /**
@@ -221,7 +222,7 @@ fun TrackInfoScreen(
                     val e = editor
                     val loaded = state as? TrackInfoViewModel.State.Loaded
                     when {
-                        e?.saving == true -> CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                        e?.saving == true -> InlineSpinner()
                         e != null -> FilledTonalIconButton(onClick = { viewModel.save(onSaved = onBack) }, enabled = !e.preparingCover) {
                             Icon(Icons.Outlined.Save, stringResource(R.string.common_save))
                         }
@@ -236,7 +237,7 @@ fun TrackInfoScreen(
 
             when (val s = state) {
                 TrackInfoViewModel.State.Loading -> Box(Modifier.fillMaxSize(), Alignment.Center) {
-                    CircularProgressIndicator()
+                    LoadingSpinner()
                 }
                 TrackInfoViewModel.State.Failed -> Box(Modifier.fillMaxSize().padding(32.dp), Alignment.Center) {
                     Text(
@@ -404,7 +405,7 @@ private fun Cover(info: TrackInfoViewModel.TrackInfo, editor: TrackInfoViewModel
                 contentAlignment = Alignment.Center
             ) {
                 if (editor.preparingCover) {
-                    CircularProgressIndicator(Modifier.size(18.dp), color = Color.White, strokeWidth = 2.dp)
+                    InlineSpinner(color = Color.White)
                 } else {
                     Icon(Icons.Outlined.Edit, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                 }

@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.R
+import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.theme.Motion
 
 @Composable
@@ -162,11 +162,7 @@ fun PinEntryScreen(
             shape    = CircleShape
         ) {
             if (isVerifying) {
-                CircularProgressIndicator(
-                    modifier    = Modifier.size(20.dp),
-                    color       = MaterialTheme.colorScheme.onPrimary,
-                    strokeWidth = 2.dp
-                )
+                InlineSpinner(color = MaterialTheme.colorScheme.onPrimary)
             } else {
                 Text(
                     text       = stringResource(R.string.pin_entry_unlock),

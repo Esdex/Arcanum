@@ -33,7 +33,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import kotlinx.coroutines.delay
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -74,6 +73,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
 import zip.arcanum.core.components.HeroSizeInDialog
+import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
 import zip.arcanum.core.notifications.ImportFailureReason
@@ -186,7 +186,7 @@ internal fun DebugSubScreen(
                         }
                         IconButton(onClick = { debugViewModel.refresh() }, enabled = !state.isLoading) {
                             if (state.isLoading) {
-                                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                                InlineSpinner()
                             } else {
                                 Icon(Icons.Outlined.Refresh, contentDescription = stringResource(R.string.settings_debug_cd_refresh))
                             }

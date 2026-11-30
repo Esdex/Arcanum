@@ -31,6 +31,7 @@ import zip.arcanum.arcanum.gallery.ServiceEncryptedDataSource
 import zip.arcanum.arcanum.gallery.service.NEUTRAL_METADATA
 import zip.arcanum.arcanum.gallery.service.ArcanumMediaService
 import zip.arcanum.arcanum.gallery.service.HINT_VIDEO_SESSION
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.database.entities.MediaFileType
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -96,7 +97,6 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -781,7 +781,7 @@ fun MediaViewerScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         if (isBuffering) {
-                            CircularProgressIndicator(color = Color.White, modifier = Modifier.size(34.dp), strokeWidth = 2.5.dp)
+                            LoadingSpinner(color = Color.White)
                         } else {
                             Icon(
                                 if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
@@ -1600,7 +1600,7 @@ private fun ZoomableImagePage(
         when {
             animated != null -> Image(rememberDrawablePainter(animated), null,
                 contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-            isLoading    -> CircularProgressIndicator(color = Color.White, modifier = Modifier.size(48.dp))
+            isLoading    -> LoadingSpinner(color = Color.White)
             bitmap != null -> Image(bitmap.asImageBitmap(), null,
                 contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
             else -> Icon(Icons.Filled.BrokenImage, null,

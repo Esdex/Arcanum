@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -43,6 +42,7 @@ import zip.arcanum.arcanum.containers.domain.Container
 import zip.arcanum.arcanum.containers.domain.StorageBreakdown
 import zip.arcanum.arcanum.containers.domain.StorageCategory
 import kotlin.math.roundToInt
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.theme.Motion
 
 /**
@@ -97,7 +97,7 @@ fun VaultStorageScreen(
             contentAlignment = Alignment.Center
         ) {
             if (breakdown.isLoading) {
-                CircularProgressIndicator()
+                LoadingSpinner()
             } else {
                 StorageDonutChart(
                     segments = segments,

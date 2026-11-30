@@ -99,6 +99,7 @@ import zip.arcanum.arcanum.gallery.EncryptedDataSourceFactory
 import zip.arcanum.arcanum.gallery.domain.AudioMetadata
 import kotlin.random.Random
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
@@ -595,9 +596,7 @@ fun AudioPlayerScreen(
 
         val currentFile = file
         if (currentFile == null || handle == null) {
-            androidx.compose.material3.CircularProgressIndicator(
-                modifier = Modifier.align(Alignment.Center)
-            )
+            LoadingSpinner(Modifier.align(Alignment.Center))
         } else {
             val dataSourceFactory = remember(handle, currentFile.relativePath) {
                 EncryptedDataSourceFactory(engine, handle, currentFile.relativePath, currentFile.size)

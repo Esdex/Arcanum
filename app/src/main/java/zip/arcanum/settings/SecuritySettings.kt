@@ -29,7 +29,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -52,6 +51,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.fragment.app.FragmentActivity
 import androidx.compose.ui.res.stringResource
 import zip.arcanum.core.components.HeroSize
+import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
 import zip.arcanum.R
@@ -419,11 +419,7 @@ private fun ScreenshotWarningOverlay(
                             modifier = Modifier.weight(1f)
                         ) {
                             if (verifying) {
-                                CircularProgressIndicator(
-                                    modifier    = Modifier.size(18.dp),
-                                    strokeWidth = 2.dp,
-                                    color       = MaterialTheme.colorScheme.onError
-                                )
+                                InlineSpinner(color = MaterialTheme.colorScheme.onError)
                             } else {
                                 Text(stringResource(R.string.settings_security_screenshot_warn_disable_ready))
                             }

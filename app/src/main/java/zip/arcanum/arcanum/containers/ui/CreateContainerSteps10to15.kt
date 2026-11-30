@@ -27,12 +27,13 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.Warning
+import zip.arcanum.core.components.Hero
+import zip.arcanum.core.components.HeroAnimation
 import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.icons.ArcanumIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -631,10 +632,7 @@ fun StepCreatingHidden(state: CreateContainerState) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            CircularProgressIndicator(
-                modifier    = Modifier.size(80.dp),
-                strokeWidth = 6.dp
-            )
+            HeroAnimation(Hero.LOADING)
             Text(
                 text       = stringResource(R.string.create_hidden_creating_title),
                 style      = MaterialTheme.typography.titleLarge,

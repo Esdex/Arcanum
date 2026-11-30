@@ -38,7 +38,6 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Crop
 import androidx.compose.material.icons.outlined.Flip
 import androidx.compose.material.icons.outlined.RotateRight
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -87,6 +86,7 @@ import zip.arcanum.arcanum.gallery.editor.model.DrawMode
 import zip.arcanum.arcanum.gallery.editor.model.EditorTab
 import zip.arcanum.arcanum.gallery.editor.model.PathProperties
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.components.LoadingSpinner
 import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
 
@@ -332,7 +332,7 @@ fun PhotoEditorScreen(
                         )
                     }
                 } else if (s.isLoading) {
-                    CircularProgressIndicator(color = Color.White)
+                    LoadingSpinner(color = Color.White)
                 } else if (s.error != null) {
                     Text(s.error ?: "", color = Color.White.copy(alpha = 0.7f), modifier = Modifier.padding(24.dp))
                 }
@@ -418,7 +418,7 @@ fun PhotoEditorScreen(
             modifier = Modifier.fillMaxSize()
         ) {
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = Color.White)
+                LoadingSpinner(color = Color.White)
             }
         }
     }

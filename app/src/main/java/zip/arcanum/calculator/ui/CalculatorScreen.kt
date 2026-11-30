@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.withTimeoutOrNull
+import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.theme.Motion
 
 private val buttons = listOf(
@@ -311,11 +311,7 @@ private fun EqualsButton(
         contentAlignment = Alignment.Center
     ) {
         if (isVerifying) {
-            CircularProgressIndicator(
-                modifier    = Modifier.size(28.dp),
-                color       = fg,
-                strokeWidth = 2.5.dp
-            )
+            InlineSpinner(color = fg)
         } else {
             Text(
                 text       = "=",
