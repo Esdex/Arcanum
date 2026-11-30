@@ -411,7 +411,7 @@ fun FileManagerScreen(
         }
     }
     val settledNow = when {
-        state.error != null                        -> FilesPhase.ERROR
+        state.failure != null                      -> FilesPhase.ERROR
         // Nothing yet, but the search is still walking: "no results" would be a guess.
         state.files.isEmpty() && state.isSearching -> FilesPhase.LOADING
         state.files.isEmpty()                      -> FilesPhase.EMPTY
@@ -450,11 +450,17 @@ fun FileManagerScreen(
                             LoadingSpinner(Modifier.align(Alignment.Center))
                         }
                         FilesPhase.ERROR -> Box(Modifier.fillMaxSize().padding(top = topPadding)) {
-                            // An error, not an empty folder: the ghost is for nothing being there.
+                            /* Not the ghost: that is for nothing being there. A vault closed under
+                             * the list is not an error either, so it gets the padlock shutting, as
+                             * in the PDF and text viewers; a folder that could not be read gets the
+                             * error mark. The reason used to be an English sentence from the view
+                             * model, shown as it was in every language. */
+                            val closed = state.failure == FileManagerViewModel.Failure.VAULT_CLOSED
                             EmptyStateView(
-                                hero      = Hero.ERROR,
-                                title     = stringResource(R.string.files_error_cannot_browse),
-                                subtitle  = state.error,
+                                hero      = if (closed) Hero.LOCKED else Hero.ERROR,
+                                title     = stringResource(
+                                    if (closed) R.string.files_error_vault_closed else R.string.files_error_cannot_browse
+                                ),
                                 modifier  = Modifier.fillMaxSize()
                             )
                         }

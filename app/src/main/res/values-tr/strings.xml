@@ -200,6 +200,7 @@
     <string name="files_empty_no_results_subtitle">Farklı bir arama terimi deneyin</string>
     <string name="files_empty_folder_subtitle">Dosya içe aktarmak veya klasör oluşturmak için + tuşuna dokunun</string>
     <string name="files_error_cannot_browse">Dosyalara göz atılamıyor</string>
+    <string name="files_error_vault_closed">Kasa kapatıldı</string>
     <string name="files_type_folder">Klasör</string>
     <string name="files_action_rename">Yeniden Adlandır</string>
     <string name="files_action_properties">Özellikler</string>

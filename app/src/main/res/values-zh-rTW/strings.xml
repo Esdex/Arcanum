@@ -195,6 +195,7 @@
     <string name="files_empty_no_results_subtitle">請嘗試其他搜尋詞</string>
     <string name="files_empty_folder_subtitle">點選 + 匯入檔案或建立資料夾</string>
     <string name="files_error_cannot_browse">無法瀏覽檔案</string>
+    <string name="files_error_vault_closed">保險庫已關閉</string>
     <string name="files_type_folder">資料夾</string>
     <string name="files_action_rename">重新命名</string>
     <string name="files_action_properties">內容</string>

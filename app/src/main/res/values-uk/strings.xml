@@ -210,6 +210,7 @@
     <string name="files_empty_no_results_subtitle">Спробуйте інший пошуковий запит</string>
     <string name="files_empty_folder_subtitle">Натисніть +, щоб імпортувати файли або створити папку</string>
     <string name="files_error_cannot_browse">Неможливо переглянути файли</string>
+    <string name="files_error_vault_closed">Сховище було закрите</string>
     <string name="files_type_folder">Папка</string>
     <string name="files_action_rename">Перейменувати</string>
     <string name="files_action_properties">Властивості</string>

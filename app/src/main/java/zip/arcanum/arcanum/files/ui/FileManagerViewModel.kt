@@ -246,6 +246,9 @@ class FileManagerViewModel @Inject constructor(
     enum class ViewMode { LIST, GRID }
     enum class SortBy { NAME, DATE, SIZE, TYPE }
 
+    /** Why the folder is not shown. The screen words it, in the user's language. */
+    enum class Failure { VAULT_CLOSED, CANNOT_READ }
+
     data class FileManagerState(
         val containerId: String = "",
         val currentPath: String = "/",
@@ -273,7 +276,7 @@ class FileManagerViewModel @Inject constructor(
          * Only ext4 can; FAT and exFAT have nothing to offer but a copy, and a
          * menu entry that silently copied would be the opposite of the ask (#128). */
         val supportsLinks: Boolean = false,
-        val error: String? = null,
+        val failure: Failure? = null,
         val isOperationInProgress: Boolean = false,
         val operationMessage: String? = null,
         /* Non-null while an import is stopped waiting for an answer about a name (#157). */
@@ -2465,15 +2468,15 @@ class FileManagerViewModel @Inject constructor(
     private fun loadDirectory(path: String) {
         val containerId = _state.value.containerId
         val handle = repo.getContainerHandle(containerId) ?: run {
-            _state.update { it.copy(isLoading = false, error = "Vault not mounted") }
+            _state.update { it.copy(isLoading = false, failure = Failure.VAULT_CLOSED) }
             return
         }
         viewModelScope.launch(Dispatchers.IO) {
-            _state.update { it.copy(isLoading = true, error = null) }
+            _state.update { it.copy(isLoading = true, failure = null) }
             try {
                 val rawFiles = engine.listFilesOrNull(handle, path)
                 if (rawFiles == null) {
-                    _state.update { it.copy(isLoading = false, error = "Failed to list directory") }
+                    _state.update { it.copy(isLoading = false, failure = Failure.CANNOT_READ) }
                     return@launch
                 }
                 val rawList = rawFiles.toList()
@@ -2491,7 +2494,7 @@ class FileManagerViewModel @Inject constructor(
                 // A refresh of the folder being searched walks the search again (#151).
                 _state.value.let { s -> if (s.searchQuery.isNotBlank() && s.currentPath == path) startSearch(s.searchQuery) }
             } catch (_: Exception) {
-                _state.update { it.copy(isLoading = false, error = "Failed to list directory") }
+                _state.update { it.copy(isLoading = false, failure = Failure.CANNOT_READ) }
             }
         }
     }

@@ -205,6 +205,7 @@
     <string name="files_empty_no_results_subtitle">Essayez un autre terme de recherche</string>
     <string name="files_empty_folder_subtitle">Appuyez sur + pour importer des fichiers ou créer un dossier</string>
     <string name="files_error_cannot_browse">Impossible de parcourir les fichiers</string>
+    <string name="files_error_vault_closed">Le coffre a été fermé</string>
     <string name="files_type_folder">Dossier</string>
     <string name="files_action_rename">Renommer</string>
     <string name="files_action_properties">Propriétés</string>

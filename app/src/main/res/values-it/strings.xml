@@ -205,6 +205,7 @@
     <string name="files_empty_no_results_subtitle">Prova un termine di ricerca diverso</string>
     <string name="files_empty_folder_subtitle">Tocca + per importare file o creare una cartella</string>
     <string name="files_error_cannot_browse">Impossibile sfogliare i file</string>
+    <string name="files_error_vault_closed">La cassaforte è stata chiusa</string>
     <string name="files_type_folder">Cartella</string>
     <string name="files_action_rename">Rinomina</string>
     <string name="files_action_properties">Proprietà</string>

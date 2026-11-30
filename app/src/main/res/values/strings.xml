@@ -364,6 +364,7 @@
     <string name="files_search_found_in">in %1$s</string>
     <string name="files_empty_folder_subtitle">Tap + to import files or create a folder</string>
     <string name="files_error_cannot_browse">Cannot browse files</string>
+    <string name="files_error_vault_closed">The vault was closed</string>
     <string name="files_type_folder">Folder</string>
     <string name="files_type_link">Link</string>
     <string name="files_type_link_broken">Link points to nothing</string>

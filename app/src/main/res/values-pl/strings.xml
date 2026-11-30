@@ -210,6 +210,7 @@
     <string name="files_empty_no_results_subtitle">Spróbuj innego wyszukiwanego hasła</string>
     <string name="files_empty_folder_subtitle">Dotknij +, aby zaimportować pliki lub utworzyć folder</string>
     <string name="files_error_cannot_browse">Nie można przeglądać plików</string>
+    <string name="files_error_vault_closed">Skarbiec został zamknięty</string>
     <string name="files_type_folder">Folder</string>
     <string name="files_action_rename">Zmień nazwę</string>
     <string name="files_action_properties">Właściwości</string>

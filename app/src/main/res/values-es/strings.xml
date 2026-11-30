@@ -205,6 +205,7 @@
     <string name="files_empty_no_results_subtitle">Pruebe con otro término de búsqueda</string>
     <string name="files_empty_folder_subtitle">Toque + para importar archivos o crear una carpeta</string>
     <string name="files_error_cannot_browse">No se pueden explorar los archivos</string>
+    <string name="files_error_vault_closed">La bóveda se cerró</string>
     <string name="files_type_folder">Carpeta</string>
     <string name="files_action_rename">Renombrar</string>
     <string name="files_action_properties">Propiedades</string>

@@ -210,6 +210,7 @@
     <string name="files_empty_no_results_subtitle">Попробуйте другой поисковый запрос</string>
     <string name="files_empty_folder_subtitle">Нажмите +, чтобы импортировать файлы или создать папку</string>
     <string name="files_error_cannot_browse">Не удаётся просмотреть файлы</string>
+    <string name="files_error_vault_closed">Хранилище было закрыто</string>
     <string name="files_type_folder">Папка</string>
     <string name="files_action_rename">Переименовать</string>
     <string name="files_action_properties">Свойства</string>

@@ -200,6 +200,7 @@
     <string name="files_empty_no_results_subtitle">Anderen Suchbegriff versuchen</string>
     <string name="files_empty_folder_subtitle">Tippen Sie auf +, um Dateien zu importieren oder einen Ordner zu erstellen</string>
     <string name="files_error_cannot_browse">Dateien können nicht durchsucht werden</string>
+    <string name="files_error_vault_closed">Der Tresor wurde geschlossen</string>
     <string name="files_type_folder">Ordner</string>
     <string name="files_action_rename">Umbenennen</string>
     <string name="files_action_properties">Eigenschaften</string>

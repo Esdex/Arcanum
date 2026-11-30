@@ -195,6 +195,7 @@
     <string name="files_empty_no_results_subtitle">別の検索語を試してください</string>
     <string name="files_empty_folder_subtitle">＋をタップしてファイルをインポートするかフォルダーを作成してください</string>
     <string name="files_error_cannot_browse">ファイルを参照できません</string>
+    <string name="files_error_vault_closed">ボールトが閉じられました</string>
     <string name="files_type_folder">フォルダー</string>
     <string name="files_action_rename">名前変更</string>
     <string name="files_action_properties">プロパティ</string>

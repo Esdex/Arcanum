@@ -195,6 +195,7 @@
     <string name="files_empty_no_results_subtitle">다른 검색어를 사용해 보세요</string>
     <string name="files_empty_folder_subtitle">+를 탭하여 파일을 가져오거나 폴더를 만드세요</string>
     <string name="files_error_cannot_browse">파일을 탐색할 수 없습니다</string>
+    <string name="files_error_vault_closed">보관함이 닫혔습니다</string>
     <string name="files_type_folder">폴더</string>
     <string name="files_action_rename">이름 변경</string>
     <string name="files_action_properties">속성</string>

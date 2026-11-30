@@ -195,6 +195,7 @@
     <string name="files_empty_no_results_subtitle">请尝试其他搜索词</string>
     <string name="files_empty_folder_subtitle">点击 + 导入文件或创建文件夹</string>
     <string name="files_error_cannot_browse">无法浏览文件</string>
+    <string name="files_error_vault_closed">保险库已关闭</string>
     <string name="files_type_folder">文件夹</string>
     <string name="files_action_rename">重命名</string>
     <string name="files_action_properties">属性</string>
