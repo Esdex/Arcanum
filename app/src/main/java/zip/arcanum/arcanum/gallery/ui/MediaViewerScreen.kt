@@ -36,8 +36,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.rememberSplineBasedDecay
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -193,6 +191,7 @@ import zip.arcanum.core.components.WheelDateTimePicker
 import zip.arcanum.core.database.entities.MediaFileEntity
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.LocalNotifications
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.MediaExtensions
 import java.text.DecimalFormat
 import java.time.Instant
@@ -712,8 +711,8 @@ fun MediaViewerScreen(
                 Box(modifier = Modifier.size(pictureW, pictureH).align(Alignment.Center)) {
                     AnimatedVisibility(
                         visible  = showSeekLeft,
-                        enter    = fadeIn(tween(120)),
-                        exit     = fadeOut(tween(300)),
+                        enter    = fadeIn(Motion.quick()),
+                        exit     = fadeOut(Motion.standard()),
                         modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp)
                     ) {
                         Row(
@@ -730,8 +729,8 @@ fun MediaViewerScreen(
 
                     AnimatedVisibility(
                         visible  = showSeekRight,
-                        enter    = fadeIn(tween(120)),
-                        exit     = fadeOut(tween(300)),
+                        enter    = fadeIn(Motion.quick()),
+                        exit     = fadeOut(Motion.standard()),
                         modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp)
                     ) {
                         Row(
@@ -769,8 +768,8 @@ fun MediaViewerScreen(
             if (uiState.currentFile?.fileType == MediaFileType.VIDEO) {
                 AnimatedVisibility(
                     visible  = showBars && userInteracted,
-                    enter    = fadeIn(tween(200)),
-                    exit     = fadeOut(tween(200)),
+                    enter    = fadeIn(Motion.standard()),
+                    exit     = fadeOut(Motion.quick()),
                     modifier = Modifier.align(Alignment.Center)
                 ) {
                     Box(
@@ -830,8 +829,8 @@ fun MediaViewerScreen(
             // ── Hold for 2x: says why the video is running fast ──────────
             AnimatedVisibility(
                 visible  = holdingFast,
-                enter    = fadeIn(tween(120)),
-                exit     = fadeOut(tween(200)),
+                enter    = fadeIn(Motion.quick()),
+                exit     = fadeOut(Motion.standard()),
                 modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 56.dp)
             ) {
                 Row(
@@ -849,8 +848,8 @@ fun MediaViewerScreen(
             // ── Volume / brightness level while a swipe changes it ────────
             AnimatedVisibility(
                 visible  = swipeVisible,
-                enter    = fadeIn(tween(100)),
-                exit     = fadeOut(tween(250)),
+                enter    = fadeIn(Motion.quick()),
+                exit     = fadeOut(Motion.standard()),
                 modifier = Modifier.align(Alignment.Center)
             ) {
                 SwipeLevelIndicator(kind = swipeKind, level = swipeLevel)
@@ -876,8 +875,8 @@ fun MediaViewerScreen(
             }
             AnimatedVisibility(
                 visible  = isLocked && showUnlock,
-                enter    = fadeIn(tween(150)),
-                exit     = fadeOut(tween(250)),
+                enter    = fadeIn(Motion.quick()),
+                exit     = fadeOut(Motion.standard()),
                 modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 32.dp)
             ) {
                 Row(
@@ -1544,12 +1543,12 @@ private fun ZoomableImagePage(
                         scope.launch {
                             if (scale.value > 1.05f) {
                                 onScaleChanged(1f)
-                                launch { scale.animateTo(1f, tween(280, easing = FastOutSlowInEasing)) }
-                                launch { panX.animateTo(0f, tween(280, easing = FastOutSlowInEasing)) }
-                                launch { panY.animateTo(0f, tween(280, easing = FastOutSlowInEasing)) }
+                                launch { scale.animateTo(1f, Motion.standard()) }
+                                launch { panX.animateTo(0f, Motion.standard()) }
+                                launch { panY.animateTo(0f, Motion.standard()) }
                             } else {
                                 onScaleChanged(2.5f)
-                                scale.animateTo(2.5f, tween(280, easing = FastOutSlowInEasing))
+                                scale.animateTo(2.5f, Motion.standard())
                             }
                         }
                     }

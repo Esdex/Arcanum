@@ -1,7 +1,6 @@
 package zip.arcanum.arcanum.files.ui
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,6 +34,7 @@ import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.AppSheet
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Motion
 
 /**
  * The whole picture of one operation, opened by tapping the line above the file list (#158).
@@ -205,7 +205,7 @@ private fun RunningBody(
                 )
             }
             Spacer(Modifier.height(4.dp))
-            val animated by animateFloatAsState(fileFraction, tween(200), label = "op_file")
+            val animated by animateFloatAsState(fileFraction, Motion.linear(Motion.STANDARD), label = "op_file")
             LinearProgressIndicator(progress = { animated }, modifier = Modifier.fillMaxWidth())
         } else {
             LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -232,7 +232,7 @@ private fun RunningBody(
         Spacer(Modifier.height(4.dp))
         val batch = progress.totalFraction
         if (batch != null) {
-            val animatedBatch by animateFloatAsState(batch, tween(200), label = "op_batch")
+            val animatedBatch by animateFloatAsState(batch, Motion.linear(Motion.STANDARD), label = "op_batch")
             LinearProgressIndicator(progress = { animatedBatch }, modifier = Modifier.fillMaxWidth())
         } else {
             LinearProgressIndicator(Modifier.fillMaxWidth())

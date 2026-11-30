@@ -7,7 +7,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -87,6 +86,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
@@ -429,8 +429,8 @@ private fun ChKfStep2(
 
         AnimatedVisibility(
             visible = state.addKeyfilesEnabled,
-            enter   = fadeIn(tween(200)) + expandVertically(tween(250)),
-            exit    = fadeOut(tween(150)) + shrinkVertically(tween(200))
+            enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
         ) {
             Column {
                 Spacer(Modifier.height(16.dp))
@@ -477,8 +477,8 @@ private fun ChKfStep2(
 
         AnimatedVisibility(
             visible = !state.addKeyfilesEnabled,
-            enter   = fadeIn(tween(200)) + expandVertically(tween(250)),
-            exit    = fadeOut(tween(150)) + shrinkVertically(tween(200))
+            enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
         ) {
             Column {
                 Spacer(Modifier.height(12.dp))

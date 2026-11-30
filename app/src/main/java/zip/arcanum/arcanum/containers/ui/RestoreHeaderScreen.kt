@@ -4,7 +4,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -58,6 +57,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import zip.arcanum.core.icons.ArcanumIcons
@@ -256,8 +256,8 @@ private fun RestoreFormContent(
         // ── External file picker ──────────────────────────────────────────
         AnimatedVisibility(
             visible = state.fromExternal,
-            enter   = fadeIn(tween(150)) + expandVertically(tween(200)),
-            exit    = fadeOut(tween(100)) + shrinkVertically(tween(150))
+            enter   = fadeIn(Motion.standard()) + expandVertically(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkVertically(Motion.quick())
         ) {
             Column {
                 Spacer(Modifier.height(8.dp))

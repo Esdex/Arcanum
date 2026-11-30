@@ -1,7 +1,6 @@
 package zip.arcanum.setup
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.R
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun PinEntryScreen(
@@ -65,7 +65,7 @@ fun PinEntryScreen(
     val titleColor by animateColorAsState(
         targetValue   = if (isError) MaterialTheme.colorScheme.error
                         else MaterialTheme.colorScheme.onBackground,
-        animationSpec = tween(200),
+        animationSpec = Motion.standard(),
         label         = "title_color"
     )
 

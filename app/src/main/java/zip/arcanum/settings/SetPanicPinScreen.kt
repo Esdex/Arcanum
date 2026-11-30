@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.components.ResultMark
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun SetPanicPinScreen(
@@ -210,7 +211,7 @@ private fun SetPanicPinEntry(
     val titleColor by animateColorAsState(
         targetValue   = if (state.isError) MaterialTheme.colorScheme.error
                         else MaterialTheme.colorScheme.onBackground,
-        animationSpec = tween(200),
+        animationSpec = Motion.standard(),
         label         = "title_color"
     )
 
@@ -304,7 +305,7 @@ private fun PinDots(pinLength: Int, isError: Boolean) {
             val filled = i < pinLength
             val size by animateDpAsState(
                 targetValue   = if (filled) 14.dp else 12.dp,
-                animationSpec = tween(150),
+                animationSpec = Motion.quick(),
                 label         = "dot_size_$i"
             )
             val color by animateColorAsState(
@@ -313,7 +314,7 @@ private fun PinDots(pinLength: Int, isError: Boolean) {
                     filled            -> MaterialTheme.colorScheme.primary
                     else              -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
                 },
-                animationSpec = tween(150),
+                animationSpec = Motion.quick(),
                 label         = "dot_color_$i"
             )
             Box(

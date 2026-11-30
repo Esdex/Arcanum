@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import zip.arcanum.R
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun ChangePinScreen(
@@ -176,7 +177,7 @@ private fun ChangePinEntry(
     val titleColor by animateColorAsState(
         targetValue   = if (state.isError) MaterialTheme.colorScheme.error
                         else MaterialTheme.colorScheme.onBackground,
-        animationSpec = tween(200),
+        animationSpec = Motion.standard(),
         label         = "title_color"
     )
 
@@ -290,7 +291,7 @@ private fun ChangePinDots(pinLength: Int, isError: Boolean) {
             val filled = i < pinLength
             val size by animateDpAsState(
                 targetValue   = if (filled) 14.dp else 12.dp,
-                animationSpec = tween(150),
+                animationSpec = Motion.quick(),
                 label         = "dot_size_$i"
             )
             val color by animateColorAsState(
@@ -299,7 +300,7 @@ private fun ChangePinDots(pinLength: Int, isError: Boolean) {
                     filled            -> MaterialTheme.colorScheme.primary
                     else              -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
                 },
-                animationSpec = tween(150),
+                animationSpec = Motion.quick(),
                 label         = "dot_color_$i"
             )
             Box(

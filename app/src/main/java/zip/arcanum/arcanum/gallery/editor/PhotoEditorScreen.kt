@@ -6,7 +6,6 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -88,6 +87,7 @@ import zip.arcanum.arcanum.gallery.editor.model.DrawMode
 import zip.arcanum.arcanum.gallery.editor.model.EditorTab
 import zip.arcanum.arcanum.gallery.editor.model.PathProperties
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun PhotoEditorScreen(
@@ -113,9 +113,9 @@ fun PhotoEditorScreen(
 
     val isMarkup      = s.selectedTab == EditorTab.MARKUP
     val canUndo       = s.undoStack.isNotEmpty() || s.sliderUndoStack.isNotEmpty() || s.hasActiveEdit
-    val blurRadius by animateDpAsState(if (s.isSaving) 24.dp else 0.dp, tween(300), label = "blur")
-    val cornerRadius by animateDpAsState(if (isMarkup) 0.dp else 12.dp, tween(350), label = "corner")
-    val cropInset by animateDpAsState(if (s.selectedTab == EditorTab.CROP) 24.dp else 0.dp, tween(300), label = "cropInset")
+    val blurRadius by animateDpAsState(if (s.isSaving) 24.dp else 0.dp, Motion.standard(), label = "blur")
+    val cornerRadius by animateDpAsState(if (isMarkup) 0.dp else 12.dp, Motion.standard(), label = "corner")
+    val cropInset by animateDpAsState(if (s.selectedTab == EditorTab.CROP) 24.dp else 0.dp, Motion.standard(), label = "cropInset")
 
     Box(
         modifier = Modifier
@@ -190,8 +190,8 @@ fun PhotoEditorScreen(
             // ── Crop toolbar ─────────────────────────────────────────────
             AnimatedVisibility(
                 visible = s.selectedTab == EditorTab.CROP,
-                enter   = fadeIn(tween(200)),
-                exit    = fadeOut(tween(150))
+                enter   = fadeIn(Motion.standard()),
+                exit    = fadeOut(Motion.quick())
             ) {
                 CropToolbar(
                     selectedAspect = s.aspectRatio,
@@ -346,7 +346,7 @@ fun PhotoEditorScreen(
             ) {
                 AnimatedContent(
                     targetState = isMarkup,
-                    transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(150)) },
+                    transitionSpec = { fadeIn(Motion.standard()) togetherWith fadeOut(Motion.quick()) },
                     label       = "bottomContent"
                 ) { inMarkup ->
                     if (inMarkup) {

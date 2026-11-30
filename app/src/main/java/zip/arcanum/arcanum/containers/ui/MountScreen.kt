@@ -100,6 +100,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import zip.arcanum.core.icons.ArcanumIcons
@@ -1085,8 +1086,8 @@ private fun MountScreenContent(
         // ── Hidden volume protection success overlay ──────────────────────────
         AnimatedVisibility(
             visible  = hiddenProtectionMountSuccessId != null,
-            enter    = fadeIn(animationSpec = tween(250)),
-            exit     = fadeOut(animationSpec = tween(300)),
+            enter    = fadeIn(animationSpec = Motion.screen()),
+            exit     = fadeOut(animationSpec = Motion.standard()),
             modifier = Modifier.fillMaxSize().zIndex(99f)
         ) {
             BackHandler(enabled = hiddenProtectionMountSuccessId != null) {
@@ -1149,8 +1150,8 @@ private fun MountScreenContent(
         }
         AnimatedVisibility(
             visible  = bioBailOut,
-            enter    = fadeIn(animationSpec = tween(250)),
-            exit     = fadeOut(animationSpec = tween(300)),
+            enter    = fadeIn(animationSpec = Motion.screen()),
+            exit     = fadeOut(animationSpec = Motion.standard()),
             modifier = Modifier.fillMaxSize().zIndex(99f)
         ) {
             BackHandler(enabled = bioBailOut) { dismissBioBailOut() }

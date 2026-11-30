@@ -30,7 +30,6 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -96,6 +95,7 @@ import zip.arcanum.core.components.ActionCapsule
 import zip.arcanum.core.components.SettingsGroup
 import zip.arcanum.core.components.GroupedRow
 import zip.arcanum.core.components.GroupedBox
+import zip.arcanum.core.theme.Motion
 
 // Settings / About: version, links, licences and what is new.
 
@@ -183,8 +183,8 @@ internal fun AboutSubScreen(
                     )
                     AnimatedVisibility(
                         visible = showTapHint,
-                        enter   = fadeIn(tween(80)),
-                        exit    = fadeOut(tween(200))
+                        enter   = fadeIn(Motion.quick()),
+                        exit    = fadeOut(Motion.standard())
                     ) {
                         Text(
                             text  = tapMessage,

@@ -1,8 +1,6 @@
 package zip.arcanum.arcanum.containers.ui
 
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +43,7 @@ import zip.arcanum.arcanum.containers.domain.Container
 import zip.arcanum.arcanum.containers.domain.StorageBreakdown
 import zip.arcanum.arcanum.containers.domain.StorageCategory
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Motion
 
 /**
  * The container's Storage tab: a usage donut plus a checkable category legend.
@@ -113,7 +112,7 @@ fun VaultStorageScreen(
         // Muted filesystem caption directly under the donut (dims during a peek).
         val captionAlpha by animateFloatAsState(
             targetValue = if (peekedCategory != null) 0.25f else 1f,
-            animationSpec = tween(220, easing = FastOutSlowInEasing),
+            animationSpec = Motion.standard(),
             label = "caption_alpha"
         )
         Text(
@@ -181,7 +180,7 @@ private fun StorageLegendRow(
     val color = Color(category.colorValue)
     val rowAlpha by animateFloatAsState(
         targetValue = if (dimmed) 0.25f else 1f,
-        animationSpec = tween(220, easing = FastOutSlowInEasing),
+        animationSpec = Motion.standard(),
         label = "legend_row_alpha"
     )
     Row(

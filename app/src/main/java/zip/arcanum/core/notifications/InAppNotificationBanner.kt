@@ -52,6 +52,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import zip.arcanum.core.theme.Motion
 
 /** How long the arrival takes, and how long it waits for the one before it to leave. */
 private const val ENTER_MS       = 400L
@@ -108,7 +109,7 @@ fun InAppNotificationBanner(
         transitionSpec = {
             (slideInVertically(tween(ENTER_MS.toInt(), delayMillis = ENTER_DELAY_MS.toInt())) { -it } +
              fadeIn(tween(ENTER_MS.toInt(), delayMillis = ENTER_DELAY_MS.toInt()))) togetherWith
-            (slideOutHorizontally(tween(350)) { it } + fadeOut(tween(250)))
+            (slideOutHorizontally(Motion.screen()) { it } + fadeOut(Motion.standard()))
         },
         label    = "notification_swap",
         modifier = modifier

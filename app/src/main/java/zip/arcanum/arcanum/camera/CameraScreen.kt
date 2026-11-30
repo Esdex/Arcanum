@@ -10,7 +10,6 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.lifecycle.awaitInstance
 import androidx.camera.view.PreviewView
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -71,6 +70,7 @@ import zip.arcanum.R
 import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.BackButton
 import java.io.ByteArrayOutputStream
+import zip.arcanum.core.theme.Motion
 
 /**
  * The camera, for photos that go straight into the folder it was opened from (#145).
@@ -151,7 +151,7 @@ fun CameraScreen(
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         scope.launch {
             shutterFlash.snapTo(0.6f)
-            shutterFlash.animateTo(0f, tween(220))
+            shutterFlash.animateTo(0f, Motion.standard())
         }
         // The JPEG is made into memory; the view model writes it into the vault.
         val out = ByteArrayOutputStream()

@@ -5,7 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import zip.arcanum.arcanum.gallery.editor.adjustments.lerpColorMatrix
 import zip.arcanum.arcanum.gallery.editor.adjustments.namedFilters
 import androidx.compose.ui.graphics.ColorMatrix
+import zip.arcanum.core.theme.Motion
 
 private fun makeThumbnail(src: Bitmap, matrix: FloatArray?, intensity: Float = 1f): Bitmap? {
     if (src.width == 0 || src.height == 0) return null
@@ -91,10 +91,10 @@ fun FiltersSection(
         ) {
             itemsIndexed(namedFilters) { index, filter ->
                 val isSelected = index == selectedIndex
-                val borderWidth by animateDpAsState(if (isSelected) 2.5.dp else 0.dp, tween(150), label = "filterBorder")
+                val borderWidth by animateDpAsState(if (isSelected) 2.5.dp else 0.dp, Motion.quick(), label = "filterBorder")
                 val borderColor by animateColorAsState(
                     if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                    tween(150), label = "filterBorderColor"
+                    Motion.quick(), label = "filterBorderColor"
                 )
                 val thumb = remember(workBitmap, filter.matrix, intensity) {
                     workBitmap?.let { makeThumbnail(it, filter.matrix, if (isSelected) intensity else 1f) }

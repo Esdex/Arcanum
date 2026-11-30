@@ -99,6 +99,7 @@ import zip.arcanum.arcanum.gallery.EncryptedDataSourceFactory
 import zip.arcanum.arcanum.gallery.domain.AudioMetadata
 import kotlin.random.Random
 import zip.arcanum.core.components.BackButton
+import zip.arcanum.core.theme.Motion
 
 @OptIn(ExperimentalMaterial3Api::class)
 @androidx.annotation.OptIn(UnstableApi::class)
@@ -133,7 +134,7 @@ fun AudioPlayerDirectScreen(
     // Animate dominant color smoothly across track changes
     val animatedDominantColor by animateColorAsState(
         targetValue = state.dominantColor?.let { Color(it).copy(alpha = 0.35f) } ?: Color.Transparent,
-        animationSpec = tween(700),
+        animationSpec = tween(Motion.AMBIENT, easing = Motion.Easing),
         label = "dominant_color"
     )
 
@@ -214,7 +215,7 @@ fun AudioPlayerDirectScreen(
             AnimatedContent(
                 targetState = state.metadata,
                 transitionSpec = {
-                    fadeIn(tween(400)) togetherWith fadeOut(tween(280))
+                    fadeIn(Motion.screen()) togetherWith fadeOut(Motion.standard())
                 },
                 label = "track_content",
                 modifier = Modifier.fillMaxWidth()
@@ -486,7 +487,7 @@ private fun WaveformView(
     val heights = List(WAVEFORM_BARS) { i ->
         animateFloatAsState(
             targetValue   = waveformBars?.getOrNull(i) ?: 0f,
-            animationSpec = tween(durationMillis = 300),
+            animationSpec = Motion.standard(),
             label         = "waveform_bar"
         )
     }
@@ -499,7 +500,7 @@ private fun WaveformView(
             initialValue = 0f,
             targetValue = 1f,
             animationSpec = infiniteRepeatable(
-                animation = tween(1400, easing = LinearEasing),
+                animation = Motion.linear(Motion.SHIMMER),
                 repeatMode = RepeatMode.Restart
             ),
             label = "shimmerX"

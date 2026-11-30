@@ -10,7 +10,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -107,6 +106,7 @@ import zip.arcanum.core.database.entities.ContainerEntity
 import zip.arcanum.core.theme.ArcanumHazeStyle
 import zip.arcanum.core.theme.LocalAmoledMode
 import zip.arcanum.core.theme.LocalDynamicColor
+import zip.arcanum.core.theme.Motion
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -700,12 +700,12 @@ private fun VaultInfoHero(
 
     val iconBg by animateColorAsState(
         targetValue   = if (isMounted) Color(0xFF16A34A) else MaterialTheme.colorScheme.primaryContainer,
-        animationSpec = tween(300),
+        animationSpec = Motion.standard(),
         label         = "hero_bg"
     )
     val iconTint by animateColorAsState(
         targetValue   = if (isMounted) Color.White else MaterialTheme.colorScheme.primary,
-        animationSpec = tween(300),
+        animationSpec = Motion.standard(),
         label         = "hero_tint"
     )
 

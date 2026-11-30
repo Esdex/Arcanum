@@ -82,6 +82,7 @@ import zip.arcanum.core.theme.LocalAmoledMode
 import androidx.compose.material3.Surface
 import zip.arcanum.core.components.BackButton
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.theme.Motion
 
 private val containerTabs = listOf(
     BottomNavItem.ContainerFiles,
@@ -347,8 +348,8 @@ private fun GalleryTopBar(
                 targetState = selectionMode,
                 transitionSpec = {
                     val dir = if (targetState) 1 else -1
-                    (fadeIn(tween(200)) + slideInVertically(tween(200)) { it * dir / 3 }) togetherWith
-                    (fadeOut(tween(150)) + slideOutVertically(tween(150)) { it * -dir / 3 })
+                    (fadeIn(Motion.standard()) + slideInVertically(Motion.standard()) { it * dir / 3 }) togetherWith
+                    (fadeOut(Motion.quick()) + slideOutVertically(Motion.quick()) { it * -dir / 3 })
                 },
                 label = "gallery_title"
             ) { inSelection ->
@@ -393,7 +394,7 @@ private fun GalleryTopBar(
             AnimatedContent(
                 targetState = selectionMode,
                 transitionSpec = {
-                    fadeIn(tween(200)) togetherWith fadeOut(tween(150))
+                    fadeIn(Motion.standard()) togetherWith fadeOut(Motion.quick())
                 },
                 label = "gallery_actions"
             ) { inSelection ->

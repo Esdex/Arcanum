@@ -1,7 +1,6 @@
 package zip.arcanum.arcanum.containers.ui
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -73,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.DotVisualTransformation
 import zip.arcanum.R
 import kotlin.math.roundToInt
@@ -125,7 +125,7 @@ fun StepPassword(
             1    -> Color(0xFFFF6B35)
             else -> Color(0xFF16A34A)
         },
-        animationSpec = tween(300),
+        animationSpec = Motion.standard(),
         label = "strength_color"
     )
     val strengthLabels = listOf(

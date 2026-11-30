@@ -73,6 +73,7 @@ import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.LinkOff
 import androidx.compose.material.icons.outlined.FolderOpen
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.usb.isExtendedContainer
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.Usb
@@ -322,7 +323,7 @@ fun VaultScreen(
     )
     val scrimAlpha  by animateFloatAsState(
         targetValue   = if (fabExpanded || contextMenuContainerId != null) 0.6f else 0f,
-        animationSpec = tween(300),
+        animationSpec = Motion.standard(),
         label         = "scrim_alpha"
     )
 
@@ -587,10 +588,10 @@ fun VaultScreen(
                 AnimatedVisibility(
                     visible = fabExpanded,
                     enter   = slideInVertically(
-                        animationSpec  = tween(300, delayMillis = 100),
+                        animationSpec  = tween(Motion.STANDARD, delayMillis = 100, easing = Motion.Easing),
                         initialOffsetY = { it / 2 }
-                    ) + fadeIn(tween(200, delayMillis = 100)),
-                    exit    = slideOutVertically(tween(160), targetOffsetY = { it / 2 }) + fadeOut(tween(150))
+                    ) + fadeIn(tween(Motion.QUICK, delayMillis = 100, easing = Motion.Easing)),
+                    exit    = slideOutVertically(Motion.quick(), targetOffsetY = { it / 2 }) + fadeOut(Motion.quick())
                 ) {
                     FabMenuItem(
                         icon    = ArcanumIcons.Keyfile,
@@ -605,10 +606,10 @@ fun VaultScreen(
                 AnimatedVisibility(
                     visible = fabExpanded,
                     enter   = slideInVertically(
-                        animationSpec  = tween(300, delayMillis = 50),
+                        animationSpec  = tween(Motion.STANDARD, delayMillis = 50, easing = Motion.Easing),
                         initialOffsetY = { it / 2 }
-                    ) + fadeIn(tween(200, delayMillis = 50)),
-                    exit    = slideOutVertically(tween(180), targetOffsetY = { it / 2 }) + fadeOut(tween(150))
+                    ) + fadeIn(tween(Motion.QUICK, delayMillis = 50, easing = Motion.Easing)),
+                    exit    = slideOutVertically(Motion.quick(), targetOffsetY = { it / 2 }) + fadeOut(Motion.quick())
                 ) {
                     FabMenuItem(
                         icon    = Icons.Outlined.FolderOpen,
@@ -623,10 +624,10 @@ fun VaultScreen(
                 AnimatedVisibility(
                     visible = fabExpanded,
                     enter   = slideInVertically(
-                        animationSpec  = tween(300),
+                        animationSpec  = Motion.standard(),
                         initialOffsetY = { it / 2 }
-                    ) + fadeIn(tween(200)),
-                    exit    = slideOutVertically(tween(200), targetOffsetY = { it / 2 }) + fadeOut(tween(150))
+                    ) + fadeIn(Motion.quick()),
+                    exit    = slideOutVertically(Motion.quick(), targetOffsetY = { it / 2 }) + fadeOut(Motion.quick())
                 ) {
                     FabMenuItem(
                         icon    = Icons.Outlined.EnhancedEncryption,
@@ -810,8 +811,8 @@ fun VaultScreen(
             if (containerNotFound != null) overlayContainer.value = containerNotFound
             AnimatedVisibility(
                 visible  = containerNotFound != null,
-                enter    = fadeIn(tween(250)),
-                exit     = fadeOut(tween(200)),
+                enter    = fadeIn(Motion.standard()),
+                exit     = fadeOut(Motion.quick()),
                 modifier = Modifier.zIndex(30f)
             ) {
                 val c = overlayContainer.value ?: return@AnimatedVisibility
@@ -1384,7 +1385,7 @@ private fun VaultCard(
             cardShape != null -> MaterialTheme.colorScheme.surfaceContainerHigh
             else            -> Color.Transparent
         },
-        animationSpec = tween<androidx.compose.ui.graphics.Color>(150),
+        animationSpec = Motion.quick(),
         label         = "card_sel_bg"
     )
     val density     = LocalDensity.current
@@ -1442,7 +1443,7 @@ private fun VaultCard(
                     container.isMounted  -> Color(0xFF16A34A)
                     else                 -> MaterialTheme.colorScheme.primaryContainer
                 },
-                animationSpec = tween<Color>(300),
+                animationSpec = Motion.standard(),
                 label         = "icon_bg"
             )
             val iconTint by animateColorAsState(
@@ -1451,7 +1452,7 @@ private fun VaultCard(
                     container.isMounted  -> Color.White
                     else                 -> MaterialTheme.colorScheme.onPrimaryContainer
                 },
-                animationSpec = tween<Color>(300),
+                animationSpec = Motion.standard(),
                 label         = "icon_tint"
             )
             Surface(

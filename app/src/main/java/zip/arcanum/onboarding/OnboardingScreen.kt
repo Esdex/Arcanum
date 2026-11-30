@@ -2,7 +2,6 @@ package zip.arcanum.onboarding
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import zip.arcanum.R
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.theme.Motion
 
 private data class OnboardingPage(
     val titleRes: Int,
@@ -84,13 +84,13 @@ fun OnboardingScreen(onFinish: () -> Unit) {
                     val isSelected = pagerState.currentPage == index
                     val dotWidth by animateDpAsState(
                         targetValue   = if (isSelected) 24.dp else 8.dp,
-                        animationSpec = tween(300),
+                        animationSpec = Motion.standard(),
                         label         = "indicator_width"
                     )
                     val dotColor by animateColorAsState(
                         targetValue   = if (isSelected) MaterialTheme.colorScheme.primary
                                         else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f),
-                        animationSpec = tween(300),
+                        animationSpec = Motion.standard(),
                         label         = "indicator_color"
                     )
                     Box(

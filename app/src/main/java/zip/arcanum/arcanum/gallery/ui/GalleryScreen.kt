@@ -1,7 +1,6 @@
 package zip.arcanum.arcanum.gallery.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -115,6 +114,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.activity.compose.BackHandler
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.theme.Motion
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -758,7 +758,7 @@ private fun MediaGridItem(
     )
     val borderAlpha by animateFloatAsState(
         targetValue   = if (isSelected) 1f else 0f,
-        animationSpec = tween(200),
+        animationSpec = Motion.standard(),
         label         = "border_alpha"
     )
 
@@ -928,7 +928,7 @@ private fun shimmerBrush(): Brush {
     val translateAnim by transition.animateFloat(
         initialValue  = 0f,
         targetValue   = 1000f,
-        animationSpec = infiniteRepeatable(tween(1200, easing = LinearEasing), RepeatMode.Restart),
+        animationSpec = infiniteRepeatable(Motion.linear(Motion.SHIMMER), RepeatMode.Restart),
         label         = "shimmer_translate"
     )
     return Brush.linearGradient(

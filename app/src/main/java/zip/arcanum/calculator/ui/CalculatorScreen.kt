@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -51,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.withTimeoutOrNull
+import zip.arcanum.core.theme.Motion
 
 private val buttons = listOf(
     listOf("AC", "+/-", "%", "÷"),
@@ -153,15 +153,15 @@ private fun CalculatorDisplay(
                             dampingRatio = Spring.DampingRatioMediumBouncy,
                             stiffness    = Spring.StiffnessMedium
                         )
-                    ) + fadeIn(animationSpec = tween(250))) togetherWith
+                    ) + fadeIn(animationSpec = Motion.standard())) togetherWith
                     (slideOutVertically(
                         targetOffsetY = { -it / 4 },
-                        animationSpec = tween(200)
-                    ) + fadeOut(animationSpec = tween(200)))
+                        animationSpec = Motion.quick()
+                    ) + fadeOut(animationSpec = Motion.quick()))
                 } else {
                     // User starts typing after "=" → new expression fades in
-                    fadeIn(animationSpec = tween(180)) togetherWith
-                    fadeOut(animationSpec = tween(150))
+                    fadeIn(animationSpec = Motion.quick()) togetherWith
+                    fadeOut(animationSpec = Motion.quick())
                 }
             },
             modifier         = Modifier

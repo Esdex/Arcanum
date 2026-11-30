@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -45,6 +44,7 @@ import dev.chrisbanes.haze.HazeTint
 import dev.chrisbanes.haze.hazeEffect
 import kotlinx.coroutines.delay
 import zip.arcanum.core.theme.Corners
+import zip.arcanum.core.theme.Motion
 
 @Composable
 fun FloatingBottomBar(
@@ -110,7 +110,7 @@ private fun FloatingBarItem(
 ) {
     val bgColor by androidx.compose.animation.animateColorAsState(
         targetValue   = if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f) else Color.Transparent,
-        animationSpec = tween(durationMillis = 200),
+        animationSpec = Motion.standard(),
         label         = "tab_bg"
     )
 
@@ -158,8 +158,8 @@ private fun FloatingBarItem(
         )
         AnimatedVisibility(
             visible = selected,
-            enter   = fadeIn(tween(200)) + expandHorizontally(tween(300)),
-            exit    = fadeOut(tween(150)) + shrinkHorizontally(tween(350))
+            enter   = fadeIn(Motion.standard()) + expandHorizontally(Motion.standard()),
+            exit    = fadeOut(Motion.quick()) + shrinkHorizontally(Motion.standard())
         ) {
             Row {
                 Spacer(Modifier.width(6.dp))

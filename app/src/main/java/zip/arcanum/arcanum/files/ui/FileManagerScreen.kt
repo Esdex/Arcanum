@@ -155,6 +155,7 @@ import dev.chrisbanes.haze.hazeSource
 import zip.arcanum.R
 import zip.arcanum.arcanum.camera.rememberCameraPermission
 import zip.arcanum.core.components.hazeOrSolid
+import zip.arcanum.core.theme.Motion
 import zip.arcanum.core.utils.MediaExtensions
 import zip.arcanum.arcanum.containers.domain.Container
 import zip.arcanum.arcanum.files.ui.FileManagerViewModel.SortBy
@@ -215,7 +216,7 @@ fun FileManagerScreen(
     )
     val scrimAlpha  by animateFloatAsState(
         targetValue   = if (showFabMenu) 0.6f else 0f,
-        animationSpec = tween(300),
+        animationSpec = Motion.standard(),
         label         = "scrim_alpha"
     )
 
@@ -482,7 +483,7 @@ fun FileManagerScreen(
             ) {
                 AnimatedContent(
                     targetState = state.isSelectionMode,
-                    transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(150)) },
+                    transitionSpec = { fadeIn(Motion.standard()) togetherWith fadeOut(Motion.quick()) },
                     label = "topbar_mode"
                 ) { selectionMode ->
                     if (selectionMode) {
@@ -538,8 +539,8 @@ fun FileManagerScreen(
 
                 AnimatedVisibility(
                     visible = !state.isSelectionMode && !state.isSearchActive,
-                    enter = fadeIn(tween(200)),
-                    exit = fadeOut(tween(150))
+                    enter = fadeIn(Motion.standard()),
+                    exit = fadeOut(Motion.quick())
                 ) {
                     BreadcrumbRow(
                         pathSegments   = state.pathSegments,
@@ -627,10 +628,10 @@ fun FileManagerScreen(
             AnimatedVisibility(
                 visible = showFabMenu,
                 enter   = slideInVertically(
-                    animationSpec  = tween(300, delayMillis = 50),
+                    animationSpec  = tween(Motion.STANDARD, delayMillis = 50, easing = Motion.Easing),
                     initialOffsetY = { it / 2 }
-                ) + fadeIn(tween(200, delayMillis = 50)),
-                exit    = slideOutVertically(tween(180), targetOffsetY = { it / 2 }) + fadeOut(tween(150))
+                ) + fadeIn(tween(Motion.QUICK, delayMillis = 50, easing = Motion.Easing)),
+                exit    = slideOutVertically(Motion.quick(), targetOffsetY = { it / 2 }) + fadeOut(Motion.quick())
             ) {
                 FabMenuItem(stringResource(R.string.files_action_import), Icons.Outlined.FileUpload) {
                     showImportSheet = true; showFabMenu = false
@@ -639,10 +640,10 @@ fun FileManagerScreen(
             AnimatedVisibility(
                 visible = showFabMenu,
                 enter   = slideInVertically(
-                    animationSpec  = tween(300),
+                    animationSpec  = Motion.standard(),
                     initialOffsetY = { it / 2 }
-                ) + fadeIn(tween(200)),
-                exit    = slideOutVertically(tween(200), targetOffsetY = { it / 2 }) + fadeOut(tween(150))
+                ) + fadeIn(Motion.quick()),
+                exit    = slideOutVertically(Motion.quick(), targetOffsetY = { it / 2 }) + fadeOut(Motion.quick())
             ) {
                 FabMenuItem(stringResource(R.string.files_action_new), Icons.Outlined.PostAdd) {
                     showCreateNewSheet = true; showFabMenu = false
@@ -2062,11 +2063,11 @@ private fun DestinationPickerSheetContent(
                      * the left edge and folds back into it, while the name only fades.
                      * Making the name expand as well would read as two things moving at once. */
                     if (targetState) {
-                        (fadeIn(tween(120)) + expandHorizontally(expandFrom = Alignment.Start)) togetherWith
-                            fadeOut(tween(90))
+                        (fadeIn(Motion.quick()) + expandHorizontally(expandFrom = Alignment.Start)) togetherWith
+                            fadeOut(Motion.quick())
                     } else {
-                        fadeIn(tween(120)) togetherWith
-                            (fadeOut(tween(90)) + shrinkHorizontally(shrinkTowards = Alignment.Start))
+                        fadeIn(Motion.quick()) togetherWith
+                            (fadeOut(Motion.quick()) + shrinkHorizontally(shrinkTowards = Alignment.Start))
                     }
                 },
                 label = "dest_search"
@@ -2335,7 +2336,7 @@ private fun OperationProgressRow(progress: FileManagerViewModel.OperationProgres
         } else {
             val animated by animateFloatAsState(
                 targetValue   = fraction,
-                animationSpec = tween(200),
+                animationSpec = Motion.linear(Motion.STANDARD),
                 label         = "operationProgress"
             )
             LinearProgressIndicator(progress = { animated }, modifier = Modifier.weight(1f))

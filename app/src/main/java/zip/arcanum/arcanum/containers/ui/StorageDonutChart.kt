@@ -67,6 +67,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
+import zip.arcanum.core.theme.Motion
 
 /** One category's contribution to the donut. [included] toggles it in/out. */
 data class StorageSegment(
@@ -178,11 +179,11 @@ fun StorageDonutChart(
     LaunchedEffect(pressedCategory, segments) {
         segments.forEach { seg ->
             val anim = sliceOffsets.getOrPut(seg.category) { Animatable(0f) }
-            launch { anim.animateTo(if (seg.category == pressedCategory) 1f else 0f, tween(220, easing = FastOutSlowInEasing)) }
+            launch { anim.animateTo(if (seg.category == pressedCategory) 1f else 0f, Motion.standard()) }
         }
     }
     LaunchedEffect(pressedCategory) {
-        dimProgress.animateTo(if (pressedCategory != null) 1f else 0f, tween(220, easing = FastOutSlowInEasing))
+        dimProgress.animateTo(if (pressedCategory != null) 1f else 0f, Motion.standard())
     }
 
     // Icon flight cycle — only runs while visible.
@@ -459,8 +460,8 @@ fun StorageDonutChart(
             targetState = centerDisplay,
             transitionSpec = {
                 // New value grows out from the centre; old value shrinks inward.
-                (fadeIn(tween(220)) + scaleIn(tween(220), initialScale = 0.5f)) togetherWith
-                    (fadeOut(tween(180)) + scaleOut(tween(180), targetScale = 0.5f))
+                (fadeIn(Motion.standard()) + scaleIn(Motion.standard(), initialScale = 0.5f)) togetherWith
+                    (fadeOut(Motion.quick()) + scaleOut(Motion.quick(), targetScale = 0.5f))
             },
             label = "storage_center",
             contentAlignment = Alignment.Center,
