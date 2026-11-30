@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
@@ -77,9 +78,15 @@ fun OperationSuccess(
                 extra?.invoke(this)
             }
         }
+        // Clear of the navigation bar, as OperationFailure's is: over OperationScrim nothing
+        // else keeps it there, and with three-button navigation the bar covered half of it
+        // (#203, #204). Under a parent that already pads for the bars this adds nothing.
         Button(
             onClick  = onDone,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(bottom = 24.dp)
         ) {
             Text(doneLabel, fontWeight = FontWeight.SemiBold)
         }
