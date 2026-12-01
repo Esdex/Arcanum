@@ -26,6 +26,7 @@ import zip.arcanum.core.database.entities.MediaFileType
 import zip.arcanum.core.notifications.InAppNotification
 import zip.arcanum.core.notifications.NotificationCenter
 import zip.arcanum.core.security.AppPreferences
+import zip.arcanum.crypto.NativeFileInfo
 import zip.arcanum.crypto.VeraCryptEngine
 import zip.arcanum.core.utils.NaturalOrder
 import zip.arcanum.core.utils.MediaExtensions
@@ -376,6 +377,24 @@ class GalleryViewModel @Inject constructor(
 
     fun clearSelection() {
         _selectedIds.value = emptySet()
+    }
+
+    /**
+     * The selection as the file list's copy and move take it (#206): paths from the vault's
+     * root. Those keep the gallery's index in step themselves, so the photos land in the grid
+     * where they went.
+     */
+    fun selectedFiles(): List<NativeFileInfo> {
+        val ids = _selectedIds.value
+        return _allFiles.value.filter { it.id in ids }.map { f ->
+            NativeFileInfo(
+                name         = f.fileName,
+                path         = "/" + f.relativePath.trimStart('/'),
+                size         = f.size,
+                isDirectory  = false,
+                lastModified = f.dateModified
+            )
+        }
     }
 
     fun requestDeleteSelected() {

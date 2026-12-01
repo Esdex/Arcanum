@@ -930,10 +930,25 @@ class FileManagerViewModel @Inject constructor(
         destinationName: String
     ) {
         val s = _state.value
-        val sourceHandle = repo.getContainerHandle(s.containerId) ?: return
-        val destHandle = repo.getContainerHandle(destinationContainerId) ?: return
-        val toCopy = s.selectedItems.mapNotNull { path -> s.files.find { it.path == path } }
+        copyItems(
+            sourceContainerId      = s.containerId,
+            toCopy                 = s.selectedItems.mapNotNull { path -> s.files.find { it.path == path } },
+            destinationContainerId = destinationContainerId,
+            destinationPath        = destinationPath,
+            destinationName        = destinationName
+        )
+    }
 
+    /** The copy itself, for any list of items: the file list's selection, or the gallery's (#206). */
+    fun copyItems(
+        sourceContainerId: String,
+        toCopy: List<NativeFileInfo>,
+        destinationContainerId: String,
+        destinationPath: String,
+        destinationName: String
+    ) {
+        val sourceHandle = repo.getContainerHandle(sourceContainerId) ?: return
+        val destHandle = repo.getContainerHandle(destinationContainerId) ?: return
         viewModelScope.launch(Dispatchers.IO) {
             beginOperation(
                 OperationKind.COPY,
@@ -955,10 +970,10 @@ class FileManagerViewModel @Inject constructor(
 
             for ((itemIndex, item) in toCopy.withIndex()) {
                 val parentDir = item.path.substringBeforeLast("/").let { if (it.isEmpty()) "/" else it }
-                val intoOwnFolder = destinationContainerId == s.containerId && parentDir == destinationPath
+                val intoOwnFolder = destinationContainerId == sourceContainerId && parentDir == destinationPath
                 /* A copy of a folder inside itself keeps finding its own new copy and
                    nests until the path is too long to write (#208). */
-                if (destinationContainerId == s.containerId && item.isDirectory &&
+                if (destinationContainerId == sourceContainerId && item.isDirectory &&
                     VaultPaths.isWithin(destinationPath, item.path)) { failed++; continue }
 
                 try {
@@ -992,7 +1007,7 @@ class FileManagerViewModel @Inject constructor(
                     val carried = carryOddEntry(
                         EntryKind(item), sourceHandle, item.path,
                         destHandle, destItemPath,
-                        sameVault = destinationContainerId == s.containerId,
+                        sameVault = destinationContainerId == sourceContainerId,
                         isMove = false, tally = tally
                     )
                     if (carried != null) {
@@ -1060,10 +1075,25 @@ class FileManagerViewModel @Inject constructor(
         destinationName: String
     ) {
         val s = _state.value
-        val sourceHandle = repo.getContainerHandle(s.containerId) ?: return
-        val destHandle = repo.getContainerHandle(destinationContainerId) ?: return
-        val toMove = s.selectedItems.mapNotNull { path -> s.files.find { it.path == path } }
+        moveItems(
+            sourceContainerId      = s.containerId,
+            toMove            = s.selectedItems.mapNotNull { path -> s.files.find { it.path == path } },
+            destinationContainerId = destinationContainerId,
+            destinationPath        = destinationPath,
+            destinationName        = destinationName
+        )
+    }
 
+    /** The move itself, for any list of items: the file list's selection, or the gallery's (#206). */
+    fun moveItems(
+        sourceContainerId: String,
+        toMove: List<NativeFileInfo>,
+        destinationContainerId: String,
+        destinationPath: String,
+        destinationName: String
+    ) {
+        val sourceHandle = repo.getContainerHandle(sourceContainerId) ?: return
+        val destHandle = repo.getContainerHandle(destinationContainerId) ?: return
         viewModelScope.launch(Dispatchers.IO) {
             beginOperation(
                 OperationKind.MOVE,
@@ -1080,11 +1110,11 @@ class FileManagerViewModel @Inject constructor(
 
             for ((itemIndex, item) in toMove.withIndex()) {
                 val parentDir = item.path.substringBeforeLast("/").let { if (it.isEmpty()) "/" else it }
-                if (destinationContainerId == s.containerId && parentDir == destinationPath) { skipped++; continue }
+                if (destinationContainerId == sourceContainerId && parentDir == destinationPath) { skipped++; continue }
                 /* Never a folder into itself or into one of its own (#208). On FAT and
                    exFAT the rename went through and the folder vanished with all it held;
                    the picker no longer offers it, and this holds whatever else asks. */
-                if (destinationContainerId == s.containerId && item.isDirectory &&
+                if (destinationContainerId == sourceContainerId && item.isDirectory &&
                     VaultPaths.isWithin(destinationPath, item.path)) { failed++; continue }
 
                 var destName  = item.name
@@ -1109,7 +1139,7 @@ class FileManagerViewModel @Inject constructor(
                    is a rename below and keeps everything it is. */
                 val carried = carryOddEntry(
                     EntryKind(item), sourceHandle, item.path, destHandle, destItemPath,
-                    sameVault = destinationContainerId == s.containerId,
+                    sameVault = destinationContainerId == sourceContainerId,
                     isMove = true, tally = tally
                 )
                 if (carried != null) {
@@ -1122,7 +1152,7 @@ class FileManagerViewModel @Inject constructor(
                 }
 
                 val moved = when {
-                    destinationContainerId == s.containerId -> {
+                    destinationContainerId == sourceContainerId -> {
                         val result = runCatching {
                             engine.renameFile(sourceHandle, item.path, destItemPath)
                         }.getOrDefault(VeraCryptEngine.ERR_FS)
@@ -1140,7 +1170,7 @@ class FileManagerViewModel @Inject constructor(
                        the index for a long time; move never did. */
                     moveMedia(
                         item                   = item,
-                        sourceContainerId      = s.containerId,
+                        sourceContainerId      = sourceContainerId,
                         destinationContainerId = destinationContainerId,
                         destHandle             = destHandle,
                         destItemPath           = destItemPath,

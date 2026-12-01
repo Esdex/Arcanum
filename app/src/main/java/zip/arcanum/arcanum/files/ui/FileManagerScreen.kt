@@ -2028,7 +2028,7 @@ private fun SortSheetContent(
 private val HERE_GREEN = Color(0xFF16A34A)
 
 @Composable
-private fun DestinationPickerSheetContent(
+internal fun DestinationPickerSheetContent(
     title: String,
     confirmLabel: String,
     currentContainerId: String,

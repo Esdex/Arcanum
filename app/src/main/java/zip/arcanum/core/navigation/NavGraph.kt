@@ -20,7 +20,9 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Tune
@@ -34,9 +36,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.runtime.LaunchedEffect
+import zip.arcanum.arcanum.files.ui.DestinationPickerSheetContent
 import zip.arcanum.core.components.AppDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -62,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
 import dev.chrisbanes.haze.hazeSource
+import zip.arcanum.core.components.AppSheet
 import zip.arcanum.core.components.hazeOrSolid
 import zip.arcanum.core.theme.ArcanumHazeStyle
 import zip.arcanum.arcanum.containers.ui.ContainerScreenViewModel
@@ -133,6 +138,10 @@ fun ContainerScreen(
     }
 
     val gallerySelectionMode = gallerySelectedIds.isNotEmpty()
+    // Copy or Move from the gallery's own selection (#206): the file list's sheet and the
+    // file list's operations, so both places pick a folder and carry files the same way.
+    var galleryTransfer by remember { mutableStateOf<GalleryTransfer?>(null) }
+    val mountedContainers by fileManagerViewModel.mountedContainers.collectAsState()
 
     val galleryScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
@@ -187,6 +196,8 @@ fun ContainerScreen(
                         onRescan         = { galleryViewModel.scanContainer(viewModel.containerId) },
                         onClearSelection = { galleryViewModel.clearSelection() },
                         onDeleteSelected = { galleryViewModel.requestDeleteSelected() },
+                        onCopySelected   = { galleryTransfer = GalleryTransfer.COPY },
+                        onMoveSelected   = { galleryTransfer = GalleryTransfer.MOVE },
                         onOptionsClick   = { galleryViewModel.setOptionsSheet(true) },
                         foldersFiltered  = galleryState.folderFilter.isNotEmpty(),
                         onFoldersClick   = { galleryViewModel.setFolderSheet(true) }
@@ -304,8 +315,39 @@ fun ContainerScreen(
 
             }
         }
+
+        galleryTransfer?.let { transfer ->
+            AppSheet(
+                onDismissRequest = { galleryTransfer = null },
+                sheetState       = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            ) {
+                val selected = remember(gallerySelectedIds) { galleryViewModel.selectedFiles() }
+                DestinationPickerSheetContent(
+                    title              = stringResource(
+                        if (transfer == GalleryTransfer.COPY) R.string.files_copy_to_title else R.string.files_move_to_title
+                    ),
+                    currentContainerId = viewModel.containerId,
+                    selectedPaths      = selected.map { it.path }.toSet(),
+                    containers         = mountedContainers,
+                    onListDirs         = fileManagerViewModel::listDirectoriesAt,
+                    onConfirm          = { destContainerId, path, name ->
+                        if (transfer == GalleryTransfer.COPY)
+                            fileManagerViewModel.copyItems(viewModel.containerId, selected, destContainerId, path, name)
+                        else
+                            fileManagerViewModel.moveItems(viewModel.containerId, selected, destContainerId, path, name)
+                        galleryViewModel.clearSelection()
+                        galleryTransfer = null
+                    },
+                    confirmLabel       = stringResource(
+                        if (transfer == GalleryTransfer.COPY) R.string.files_copy_here else R.string.files_move_here
+                    )
+                )
+            }
+        }
     }
 }
+
+private enum class GalleryTransfer { COPY, MOVE }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -324,6 +366,8 @@ private fun GalleryTopBar(
     onRescan: () -> Unit,
     onClearSelection: () -> Unit,
     onDeleteSelected: () -> Unit,
+    onCopySelected: () -> Unit,
+    onMoveSelected: () -> Unit,
     onOptionsClick: () -> Unit,
     foldersFiltered: Boolean = false,
     onFoldersClick: () -> Unit = {}
@@ -397,13 +441,23 @@ private fun GalleryTopBar(
                 label = "gallery_actions"
             ) { inSelection ->
                 if (inSelection) {
-                    IconButton(onClick = onDeleteSelected, enabled = !isReadOnly) {
-                        Icon(
-                            Icons.Outlined.Delete,
-                            contentDescription = stringResource(R.string.gallery_delete_selected),
-                            tint = if (isReadOnly) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
-                                   else MaterialTheme.colorScheme.error
-                        )
+                    // Copy and Move as the file list has them, so a photo can be filed from
+                    // where it was found (#206). Move and Delete need a vault that can be written.
+                    Row {
+                        IconButton(onClick = onCopySelected) {
+                            Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.files_action_copy))
+                        }
+                        IconButton(onClick = onMoveSelected, enabled = !isReadOnly) {
+                            Icon(Icons.AutoMirrored.Outlined.DriveFileMove, contentDescription = stringResource(R.string.files_action_move))
+                        }
+                        IconButton(onClick = onDeleteSelected, enabled = !isReadOnly) {
+                            Icon(
+                                Icons.Outlined.Delete,
+                                contentDescription = stringResource(R.string.gallery_delete_selected),
+                                tint = if (isReadOnly) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
+                                       else MaterialTheme.colorScheme.error
+                            )
+                        }
                     }
                 } else {
                     Row {
