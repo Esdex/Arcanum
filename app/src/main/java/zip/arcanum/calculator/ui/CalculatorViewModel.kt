@@ -126,7 +126,8 @@ class CalculatorViewModel @Inject constructor(
     fun onLongPressEquals() {
         if (_isVerifying.value) return
         val current = _state.value
-        val pin = (current.expression + current.display).filter { it.isDigit() }
+        // The keys as pressed, not the digits on the display, which drops leading zeros (#207).
+        val pin = current.typed
 
         _isVerifying.value = true
         viewModelScope.launch(Dispatchers.IO) {
