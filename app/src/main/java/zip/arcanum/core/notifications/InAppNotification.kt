@@ -207,8 +207,14 @@ sealed class InAppNotification {
      */
     data class KeyfileEmpty(val added: Boolean) : InAppNotification()
 
-    /** [skipped] counts names that were already taken and left alone at the user's word (#157). */
-    data class FilesImported(val count: Int, val skipped: Int = 0) : InAppNotification()
+    /**
+     * [skipped] counts names that were already taken and left alone at the user's word (#157).
+     * [originalsKept] counts sources an import was asked to delete and could not: a provider
+     * that hands out files without letting them be deleted (a photos app, a cloud drive) said
+     * no, and the original is still out there. It used to go unsaid, so a photo meant to be
+     * hidden stayed in the phone's gallery while the app looked as if it had moved it.
+     */
+    data class FilesImported(val count: Int, val skipped: Int = 0, val originalsKept: Int = 0) : InAppNotification()
 
     /**
      * An import the user stopped (#158). Its own notification rather than a count of what

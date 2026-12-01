@@ -1374,6 +1374,9 @@
     <plurals name="notif_files_skipped">
         <item quantity="other">%d 個檔案已經在那裡，維持原樣未動</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="other">有 %d 個原始檔案無法刪除，仍在原處</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="other">停止之前已有 %d 個檔案進入</item>
     </plurals>

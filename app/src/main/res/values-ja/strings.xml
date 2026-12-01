@@ -1374,6 +1374,9 @@
     <plurals name="notif_files_skipped">
         <item quantity="other">%d 件のファイルはすでにあり、そのままにしました</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="other">%d 件の元ファイルを削除できず、元の場所に残っています</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="other">停止するまでに %d 件のファイルが入っていました</item>
     </plurals>

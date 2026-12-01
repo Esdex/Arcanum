@@ -1384,6 +1384,10 @@
         <item quantity="one">%d dosya zaten oradaydı ve olduğu gibi bırakıldı</item>
         <item quantity="other">%d dosya zaten oradaydı ve olduğu gibi bırakıldı</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="one">%d asıl silinemedi ve olduğu yerde duruyor</item>
+        <item quantity="other">%d asıl silinemedi ve oldukları yerde duruyor</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="one">Durmadan önce 1 dosya içeri girmişti</item>
         <item quantity="other">Durmadan önce %d dosya içeri girmişti</item>

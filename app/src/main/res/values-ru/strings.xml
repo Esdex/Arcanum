@@ -1404,6 +1404,12 @@
         <item quantity="many">%d файлов уже были там и оставлены как есть</item>
         <item quantity="other">%d файлов уже были там и оставлены как есть</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="one">%d оригинал не удалось удалить, он остался на месте</item>
+        <item quantity="few">%d оригинала не удалось удалить, они остались на месте</item>
+        <item quantity="many">%d оригиналов не удалось удалить, они остались на месте</item>
+        <item quantity="other">%d оригиналов не удалось удалить, они остались на месте</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="one">%d файл успел попасть внутрь до остановки</item>
         <item quantity="few">%d файла успели попасть внутрь до остановки</item>

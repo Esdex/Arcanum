@@ -1404,6 +1404,12 @@
         <item quantity="many">%d plików już tam było i zostało bez zmian</item>
         <item quantity="other">%d pliku już tam było i zostało bez zmian</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="one">%d oryginał nie dał się usunąć i został na miejscu</item>
+        <item quantity="few">%d oryginały nie dały się usunąć i zostały na miejscu</item>
+        <item quantity="many">%d oryginałów nie dało się usunąć i zostało na miejscu</item>
+        <item quantity="other">%d oryginału nie dało się usunąć i zostało na miejscu</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="one">1 plik zdążył wejść przed zatrzymaniem</item>
         <item quantity="few">%d pliki zdążyły wejść przed zatrzymaniem</item>

@@ -80,7 +80,7 @@ val InAppNotification.severity: NotificationSeverity
             else NotificationSeverity.SUCCESS
 
         is InAppNotification.FilesImported           ->
-            if (skipped > 0) NotificationSeverity.WARNING else NotificationSeverity.SUCCESS
+            if (skipped > 0 || originalsKept > 0) NotificationSeverity.WARNING else NotificationSeverity.SUCCESS
 
         is InAppNotification.VaultNeedsCheck,
         is InAppNotification.VaultAlreadyExists,
@@ -305,9 +305,12 @@ private fun InAppNotification.subtitle(ctx: Context): String = when (this) {
 
     /* When names were left alone, say how many rather than reporting only what landed: 40 out
      * of 112 is otherwise indistinguishable from a failure. */
-    is InAppNotification.FilesImported ->
-        if (skipped > 0) ctx.resources.getQuantityString(R.plurals.notif_files_skipped, skipped, skipped)
-        else ctx.getString(R.string.notif_files_imported_subtitle)
+    is InAppNotification.FilesImported -> when {
+        // First: a file the user meant to hide is still in plain sight somewhere.
+        originalsKept > 0 -> ctx.resources.getQuantityString(R.plurals.notif_import_originals_kept, originalsKept, originalsKept)
+        skipped > 0       -> ctx.resources.getQuantityString(R.plurals.notif_files_skipped, skipped, skipped)
+        else              -> ctx.getString(R.string.notif_files_imported_subtitle)
+    }
 
     /* One line, so when both are true the skipped items come first: something the user picked
      * is not out there at all, which is worth more than knowing something went out twice. */

@@ -1374,6 +1374,9 @@
     <plurals name="notif_files_skipped">
         <item quantity="other">파일 %d개는 이미 있어 그대로 두었습니다</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="other">원본 %d개를 삭제하지 못해 원래 위치에 남아 있습니다</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="other">멈추기 전에 파일 %d개가 이미 들어갔습니다</item>
     </plurals>

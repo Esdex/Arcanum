@@ -1384,6 +1384,10 @@
         <item quantity="one">%d Datei war schon da und wurde in Ruhe gelassen</item>
         <item quantity="other">%d Dateien waren schon da und wurden in Ruhe gelassen</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="one">%d Original ließ sich nicht löschen und liegt noch, wo es war</item>
+        <item quantity="other">%d Originale ließen sich nicht löschen und liegen noch, wo sie waren</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="one">1 Datei war schon drin, bevor es stoppte</item>
         <item quantity="other">%d Dateien waren schon drin, bevor es stoppte</item>

@@ -112,6 +112,10 @@
         <item quantity="one">%d file was already there and was left alone</item>
         <item quantity="other">%d files were already there and were left alone</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="one">%d original could not be deleted and is still where it was</item>
+        <item quantity="other">%d originals could not be deleted and are still where they were</item>
+    </plurals>
     <string name="import_conflict_title">This name is already taken</string>
     <string name="import_conflict_body">A file called \"%1$s\" is already in this folder. Your answer applies to the rest of this import.</string>
     <string name="copy_conflict_body">A file called \"%1$s\" is already in this folder. Your answer applies to the rest of this copy.</string>

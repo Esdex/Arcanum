@@ -1500,6 +1500,8 @@ class FileManagerViewModel @Inject constructor(
             /* Null while everything is fine; set to the first failing native
                code so the banner can say what actually went wrong (#114). */
             var failureCode: Int? = null
+            /* Sources it was asked to delete and could not, so the user hears of it. */
+            var originalsKept = 0
             val chunkSize = 1 * 1024 * 1024
             val importedMedia = mutableListOf<Pair<String, Long>>()
             for ((index, uri) in uris.withIndex()) {
@@ -1567,8 +1569,11 @@ class FileManagerViewModel @Inject constructor(
                         if (ext in MediaExtensions.IMAGE || ext in MediaExtensions.VIDEO) {
                             importedMedia.add(Pair(destPath, fileSize))
                         }
-                        if (deleteAfterImport && fileOk)
-                            runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+                        if (deleteAfterImport && fileOk) {
+                            val gone = runCatching { DocumentsContract.deleteDocument(context.contentResolver, uri) }
+                                .getOrDefault(false)
+                            if (!gone) originalsKept++
+                        }
                     }
                 } catch (_: Exception) { }
             }
@@ -1578,7 +1583,7 @@ class FileManagerViewModel @Inject constructor(
                 stopped              -> InAppNotification.ImportCancelled(count)
                 hiddenProtected      -> InAppNotification.HiddenVolumeWriteProtection
                 failureCode != null  -> InAppNotification.ImportFailed(importFailureReason(failureCode))
-                count > 0            -> InAppNotification.FilesImported(count, skipped)
+                count > 0            -> InAppNotification.FilesImported(count, skipped, originalsKept)
                 skipped > 0          -> InAppNotification.FilesImported(0, skipped)
                 else                 -> null
             })
@@ -1634,8 +1639,8 @@ class FileManagerViewModel @Inject constructor(
                source folder with it: most of it never came in. */
             val stopped = operationCancelled.value
 
-            if (deleteAfterImport && !stopped && !hiddenProtected && failureCode == null && count > 0)
-                runCatching { DocumentsContract.deleteDocument(context.contentResolver, rootDocUri) }
+            val folderKept = deleteAfterImport && !stopped && !hiddenProtected && failureCode == null && count > 0 &&
+                !runCatching { DocumentsContract.deleteDocument(context.contentResolver, rootDocUri) }.getOrDefault(false)
 
             refreshNow()
             finishOperation(done = count, skipped = skipped, failed = failedFiles)
@@ -1643,7 +1648,7 @@ class FileManagerViewModel @Inject constructor(
                 stopped              -> InAppNotification.ImportCancelled(count)
                 hiddenProtected      -> InAppNotification.HiddenVolumeWriteProtection
                 failureCode != null  -> InAppNotification.ImportFailed(importFailureReason(failureCode))
-                count > 0            -> InAppNotification.FilesImported(count, skipped)
+                count > 0            -> InAppNotification.FilesImported(count, skipped, if (folderKept) 1 else 0)
                 skipped > 0          -> InAppNotification.FilesImported(0, skipped)
                 else                 -> null
             })

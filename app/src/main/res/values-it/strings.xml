@@ -1394,6 +1394,10 @@
         <item quantity="many">%d file erano già lì e sono stati lasciati com\'erano</item>
         <item quantity="other">%d file erano già lì e sono stati lasciati com\'erano</item>
     </plurals>
+    <plurals name="notif_import_originals_kept">
+        <item quantity="one">%d originale non si è potuto eliminare ed è ancora dov\'era</item>
+        <item quantity="other">%d originali non si sono potuti eliminare e sono ancora dov\'erano</item>
+    </plurals>
     <plurals name="notif_import_cancelled_body">
         <item quantity="one">1 file era già entrato prima che si fermasse</item>
         <item quantity="many">%d file erano già entrati prima che si fermasse</item>
