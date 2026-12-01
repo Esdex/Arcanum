@@ -2,7 +2,7 @@ package zip.arcanum.setup
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -31,11 +31,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
@@ -199,39 +203,44 @@ private fun PinEntryContent(
 }
 
 /**
- * The PIN typed so far, one dot a digit: four empty ones to start, growing to twelve. Six
- * fixed dots here said a PIN was six digits long, and the setup screen took no more (#201).
- * The one widget for every PIN screen.
+ * The PIN typed so far, one dot a digit and nothing before the first: a dot comes in as a
+ * digit does, the way Android's own lock screen shows it. Empty places said how long a PIN
+ * was meant to be - six of them once, and the setup screen took no more (#201). The row
+ * keeps a dot's height while empty so nothing under it moves. The one widget for every PIN
+ * screen.
  */
 @Composable
 internal fun PinDots(pinLength: Int, isError: Boolean) {
-    val displayCount = pinLength.coerceIn(PinManager.MIN_LENGTH, PinManager.MAX_LENGTH)
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        repeat(displayCount) { i ->
-            val filled = i < pinLength
-            val size by animateDpAsState(
-                targetValue   = if (filled) 14.dp else 12.dp,
-                animationSpec = Motion.quick(),
-                label         = "dot_size_$i"
-            )
-            val color by animateColorAsState(
-                targetValue = when {
-                    isError && filled -> MaterialTheme.colorScheme.error
-                    filled            -> MaterialTheme.colorScheme.primary
-                    else              -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
-                },
-                animationSpec = Motion.quick(),
-                label         = "dot_color_$i"
-            )
-            Box(
-                modifier = Modifier
-                    .size(size)
-                    .clip(CircleShape)
-                    .background(color)
-            )
+    Row(
+        modifier              = Modifier.height(PIN_DOT),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment     = Alignment.CenterVertically
+    ) {
+        repeat(pinLength.coerceAtMost(PinManager.MAX_LENGTH)) { i ->
+            key(i) { PinDot(isError) }
         }
     }
 }
+
+@Composable
+private fun PinDot(isError: Boolean) {
+    val shown = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { shown.animateTo(1f, Motion.quick()) }
+    val color by animateColorAsState(
+        targetValue   = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+        animationSpec = Motion.quick(),
+        label         = "dot_color"
+    )
+    Box(
+        modifier = Modifier
+            .size(PIN_DOT)
+            .graphicsLayer { scaleX = shown.value; scaleY = shown.value; alpha = shown.value }
+            .clip(CircleShape)
+            .background(color)
+    )
+}
+
+private val PIN_DOT = 14.dp
 
 @Composable
 internal fun NumPad(
