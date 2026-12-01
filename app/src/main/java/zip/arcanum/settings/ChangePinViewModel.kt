@@ -34,8 +34,7 @@ class ChangePinViewModel @Inject constructor(
 
     fun onDigit(d: Char) {
         _state.update { s ->
-            val max = if (s.step == Step.VERIFY_CURRENT) 12 else 12
-            if (s.pin.length >= max) s else s.copy(pin = s.pin + d, isError = false)
+            if (s.pin.length >= PinManager.MAX_LENGTH) s else s.copy(pin = s.pin + d, isError = false)
         }
     }
 
@@ -45,7 +44,7 @@ class ChangePinViewModel @Inject constructor(
 
     fun advance() {
         val s = _state.value
-        if (s.pin.length < 4) return
+        if (s.pin.length < PinManager.MIN_LENGTH) return
         when (s.step) {
             Step.VERIFY_CURRENT -> {
                 viewModelScope.launch {

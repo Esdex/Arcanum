@@ -32,7 +32,9 @@ class SetupPinViewModel @Inject constructor(
 
     fun onDigit(d: Char) {
         _state.update { s ->
-            if (s.pin.length >= 6) s else s.copy(pin = s.pin + d, isError = false)
+            // It stopped at 6 here while every other PIN screen took 12, so a longer PIN
+            // was saved as its first six digits and the whole of it never worked (#201).
+            if (s.pin.length >= PinManager.MAX_LENGTH) s else s.copy(pin = s.pin + d, isError = false)
         }
     }
 
@@ -42,7 +44,7 @@ class SetupPinViewModel @Inject constructor(
 
     fun advance() {
         val s = _state.value
-        if (s.pin.length < 4) return
+        if (s.pin.length < PinManager.MIN_LENGTH) return
         when (s.step) {
             Step.ENTER -> {
                 firstPin = s.pin

@@ -297,6 +297,10 @@ class PinManager @Inject constructor(
     }
 
     companion object {
+        /** A PIN is 4 to 12 digits, wherever it is typed - set, changed, entered or panic (#201). */
+        const val MIN_LENGTH = 4
+        const val MAX_LENGTH = 12
+
         private const val KEY_PIN_HASH           = "pin_hash"
         private const val KEY_PIN_HASH_VERSION   = "pin_hash_v"
         private const val KEY_PANIC_PIN_HASH     = "panic_pin_hash"

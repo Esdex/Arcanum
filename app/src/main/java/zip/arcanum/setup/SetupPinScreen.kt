@@ -47,6 +47,7 @@ import zip.arcanum.R
 import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.components.ResultMark
+import zip.arcanum.core.security.PinManager
 import zip.arcanum.core.theme.Motion
 
 @Composable
@@ -164,6 +165,14 @@ private fun PinEntryContent(
             )
             Spacer(Modifier.height(40.dp))
             PinDots(pinLength = state.pin.length, isError = state.isError)
+            if (state.step == SetupPinViewModel.Step.ENTER) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text  = stringResource(R.string.change_pin_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
 
         NumPad(
@@ -189,10 +198,16 @@ private fun PinEntryContent(
     }
 }
 
+/**
+ * The PIN typed so far, one dot a digit: four empty ones to start, growing to twelve. Six
+ * fixed dots here said a PIN was six digits long, and the setup screen took no more (#201).
+ * The one widget for every PIN screen.
+ */
 @Composable
 internal fun PinDots(pinLength: Int, isError: Boolean) {
-    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        repeat(6) { i ->
+    val displayCount = pinLength.coerceIn(PinManager.MIN_LENGTH, PinManager.MAX_LENGTH)
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        repeat(displayCount) { i ->
             val filled = i < pinLength
             val size by animateDpAsState(
                 targetValue   = if (filled) 14.dp else 12.dp,

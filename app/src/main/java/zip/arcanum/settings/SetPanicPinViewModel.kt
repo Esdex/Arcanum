@@ -39,7 +39,7 @@ class SetPanicPinViewModel @Inject constructor(
     }
 
     fun onDigit(d: Char) {
-        _state.update { s -> if (s.pin.length >= 12) s else s.copy(pin = s.pin + d, isError = false) }
+        _state.update { s -> if (s.pin.length >= PinManager.MAX_LENGTH) s else s.copy(pin = s.pin + d, isError = false) }
     }
 
     fun onBackspace() {
@@ -48,7 +48,7 @@ class SetPanicPinViewModel @Inject constructor(
 
     fun advance() {
         val s = _state.value
-        if (s.pin.length < 4) return
+        if (s.pin.length < PinManager.MIN_LENGTH) return
         when (s.step) {
             Step.ENTER -> {
                 viewModelScope.launch {

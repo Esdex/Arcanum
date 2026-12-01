@@ -41,6 +41,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import zip.arcanum.R
 import zip.arcanum.core.components.InlineSpinner
+import zip.arcanum.core.security.PinManager
 import zip.arcanum.core.theme.Motion
 
 @Composable
@@ -108,7 +109,8 @@ fun PinEntryScreen(
 
         NumPad(
             onDigit     = {
-                if (!isVerifying && pin.length < 6) {
+                // Not 6: a PIN changed to 7-12 digits could not be typed here at all (#201).
+                if (!isVerifying && pin.length < PinManager.MAX_LENGTH) {
                     pin = pin + it
                     if (isError) viewModel.clearError()
                 }

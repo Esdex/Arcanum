@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -13,7 +12,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -47,7 +45,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -63,6 +60,7 @@ import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.components.ResultMark
 import zip.arcanum.core.theme.Corners
 import zip.arcanum.core.theme.Motion
+import zip.arcanum.setup.PinDots
 
 @Composable
 fun SetPanicPinScreen(
@@ -289,36 +287,6 @@ private fun SetPanicPinEntry(
                     )
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun PinDots(pinLength: Int, isError: Boolean) {
-    val displayCount = pinLength.coerceAtLeast(4).coerceAtMost(12)
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        repeat(displayCount) { i ->
-            val filled = i < pinLength
-            val size by animateDpAsState(
-                targetValue   = if (filled) 14.dp else 12.dp,
-                animationSpec = Motion.quick(),
-                label         = "dot_size_$i"
-            )
-            val color by animateColorAsState(
-                targetValue = when {
-                    isError && filled -> MaterialTheme.colorScheme.error
-                    filled            -> MaterialTheme.colorScheme.primary
-                    else              -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
-                },
-                animationSpec = Motion.quick(),
-                label         = "dot_color_$i"
-            )
-            Box(
-                modifier = Modifier
-                    .size(size)
-                    .clip(CircleShape)
-                    .background(color)
-            )
         }
     }
 }
