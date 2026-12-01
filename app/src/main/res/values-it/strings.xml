@@ -426,6 +426,12 @@
     <string name="settings_card_debug_desc">Log e strumenti sviluppatore</string>
     <string name="settings_security_title">Sicurezza</string>
     <string name="settings_security_change_pin">Cambia PIN</string>
+    <string name="settings_security_biometric">Sblocca con l\'impronta</string>
+    <string name="settings_security_biometric_desc">Apri Arcanum con la tua impronta o il tuo volto invece del PIN. Il travestimento da calcolatrice non la chiede mai: una calcolatrice che vuole un\'impronta si tradirebbe.</string>
+    <string name="settings_security_biometric_unavailable">Aggiungi prima un\'impronta o il tuo volto nelle impostazioni di Android.</string>
+    <string name="biometric_app_enable_title">Attiva lo sblocco con impronta</string>
+    <string name="biometric_app_unlock_title">Sblocca Arcanum</string>
+    <string name="biometric_confirm_subtitle">Conferma che sei tu</string>
     <string name="settings_security_auto_lock">Blocco automatico</string>
     <string name="settings_security_auto_lock_desc">Blocca quando l\'app va in background</string>
     <string name="settings_security_screen_capture">Protezione acquisizione schermo</string>

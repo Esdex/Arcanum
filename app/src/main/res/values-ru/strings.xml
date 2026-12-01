@@ -433,6 +433,12 @@
     <string name="settings_card_debug_desc">Журналы и инструменты разработчика</string>
     <string name="settings_security_title">Безопасность</string>
     <string name="settings_security_change_pin">Изменить PIN</string>
+    <string name="settings_security_biometric">Разблокировка отпечатком</string>
+    <string name="settings_security_biometric_desc">Открывайте Arcanum отпечатком пальца или лицом вместо PIN. Маскировка калькулятором его никогда не спрашивает: калькулятор, которому нужен отпечаток, выдал бы себя.</string>
+    <string name="settings_security_biometric_unavailable">Сначала добавьте отпечаток пальца или лицо в настройках Android.</string>
+    <string name="biometric_app_enable_title">Включить разблокировку отпечатком</string>
+    <string name="biometric_app_unlock_title">Разблокировать Arcanum</string>
+    <string name="biometric_confirm_subtitle">Подтвердите, что это вы</string>
     <string name="settings_security_auto_lock">Автоблокировка</string>
     <string name="settings_security_auto_lock_desc">Блокировать при переходе в фон</string>
     <string name="settings_security_screen_capture">Защита от захвата экрана</string>

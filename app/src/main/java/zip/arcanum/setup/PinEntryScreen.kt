@@ -52,6 +52,8 @@ fun PinEntryScreen(
     val state                 by viewModel.state.collectAsState()
     val biometricUnlockEnabled by viewModel.biometricUnlockEnabled.collectAsState()
     val context               = LocalContext.current
+    val unlockTitle           = stringResource(R.string.biometric_app_unlock_title)
+    val unlockSubtitle        = stringResource(R.string.biometric_confirm_subtitle)
     val haptic                = LocalHapticFeedback.current
     var pin                   by remember { mutableStateOf("") }
 
@@ -81,7 +83,7 @@ fun PinEntryScreen(
         if (!viewModel.loadInitialBiometricEnabled() || !viewModel.isBiometricAvailable) return@LaunchedEffect
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             (context as? FragmentActivity)?.let { activity ->
-                viewModel.authenticate(activity) { onAuthenticated() }
+                viewModel.authenticate(activity, unlockTitle, unlockSubtitle) { onAuthenticated() }
             }
         }
     }
@@ -105,7 +107,9 @@ fun PinEntryScreen(
             PinDots(pinLength = pin.length, isError = isError)
         }
 
-        val showBiometric = viewModel.isBiometricAvailable
+        // Only when fingerprint unlock is on: it is switched on in Settings > Security now,
+        // and a button that does nothing until a PIN is typed was all this offered (#198).
+        val showBiometric = viewModel.isBiometricAvailable && biometricUnlockEnabled
 
         NumPad(
             onDigit     = {
@@ -127,15 +131,7 @@ fun PinEntryScreen(
                         onClick  = {
                             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             (context as? FragmentActivity)?.let { activity ->
-                                if (pin.isNotEmpty()) {
-                                    // PIN entered → register biometric
-                                    viewModel.registerBiometricWithPin(pin, activity) {
-                                        onAuthenticated()
-                                    }
-                                } else if (biometricUnlockEnabled) {
-                                    // No PIN → just unlock via biometric (already registered)
-                                    viewModel.authenticate(activity) { onAuthenticated() }
-                                }
+                                viewModel.authenticate(activity, unlockTitle, unlockSubtitle) { onAuthenticated() }
                             }
                         },
                         modifier = Modifier.size(72.dp)

@@ -412,6 +412,12 @@
     <string name="settings_card_debug_desc">ログと開発者ツール</string>
     <string name="settings_security_title">セキュリティ</string>
     <string name="settings_security_change_pin">PINを変更</string>
+    <string name="settings_security_biometric">指紋でロック解除</string>
+    <string name="settings_security_biometric_desc">PIN の代わりに指紋や顔で Arcanum を開きます。電卓の偽装では求めません。指紋を求める電卓は正体を明かしてしまうからです。</string>
+    <string name="settings_security_biometric_unavailable">先に Android の設定で指紋か顔を登録してください。</string>
+    <string name="biometric_app_enable_title">指紋によるロック解除をオンにする</string>
+    <string name="biometric_app_unlock_title">Arcanum のロックを解除</string>
+    <string name="biometric_confirm_subtitle">本人確認をしてください</string>
     <string name="settings_security_auto_lock">自動ロック</string>
     <string name="settings_security_auto_lock_desc">アプリがバックグラウンドに移行するとロック</string>
     <string name="settings_security_screen_capture">画面キャプチャ保護</string>

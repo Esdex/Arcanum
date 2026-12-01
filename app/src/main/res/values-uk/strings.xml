@@ -433,6 +433,12 @@
     <string name="settings_card_debug_desc">Журнали та інструменти розробника</string>
     <string name="settings_security_title">Безпека</string>
     <string name="settings_security_change_pin">Змінити PIN-код</string>
+    <string name="settings_security_biometric">Розблокування відбитком</string>
+    <string name="settings_security_biometric_desc">Відкривайте Arcanum відбитком пальця або обличчям замість PIN-коду. Маскування калькулятором ніколи його не запитує: калькулятор, якому потрібен відбиток, видав би себе.</string>
+    <string name="settings_security_biometric_unavailable">Спершу додайте відбиток пальця або обличчя в налаштуваннях Android.</string>
+    <string name="biometric_app_enable_title">Увімкнути розблокування відбитком</string>
+    <string name="biometric_app_unlock_title">Розблокувати Arcanum</string>
+    <string name="biometric_confirm_subtitle">Підтвердьте, що це ви</string>
     <string name="settings_security_auto_lock">Автоблокування</string>
     <string name="settings_security_auto_lock_desc">Блокувати при переведенні додатку у фоновий режим</string>
     <string name="settings_security_screen_capture">Захист від захоплення екрана</string>

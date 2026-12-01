@@ -426,6 +426,12 @@
     <string name="settings_card_debug_desc">Registos e ferramentas de programador</string>
     <string name="settings_security_title">Segurança</string>
     <string name="settings_security_change_pin">Alterar PIN</string>
+    <string name="settings_security_biometric">Desbloquear com impressão digital</string>
+    <string name="settings_security_biometric_desc">Abra o Arcanum com a impressão digital ou o rosto em vez do PIN. O disfarce de calculadora nunca a pede, porque uma calculadora que quer uma impressão digital denunciar-se-ia.</string>
+    <string name="settings_security_biometric_unavailable">Adicione primeiro uma impressão digital ou o rosto nas definições do Android.</string>
+    <string name="biometric_app_enable_title">Ativar o desbloqueio por impressão digital</string>
+    <string name="biometric_app_unlock_title">Desbloquear o Arcanum</string>
+    <string name="biometric_confirm_subtitle">Confirme que é você</string>
     <string name="settings_security_auto_lock">Bloqueio automático</string>
     <string name="settings_security_auto_lock_desc">Bloquear quando a aplicação for para segundo plano</string>
     <string name="settings_security_screen_capture">Proteção contra captura de tela</string>

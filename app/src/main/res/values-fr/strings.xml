@@ -426,6 +426,12 @@
     <string name="settings_card_debug_desc">Journaux et outils développeur</string>
     <string name="settings_security_title">Sécurité</string>
     <string name="settings_security_change_pin">Modifier le PIN</string>
+    <string name="settings_security_biometric">Déverrouiller avec l\'empreinte</string>
+    <string name="settings_security_biometric_desc">Ouvrez Arcanum avec votre empreinte ou votre visage au lieu du PIN. Le déguisement en calculatrice ne la demande jamais : une calculatrice qui veut une empreinte se trahirait.</string>
+    <string name="settings_security_biometric_unavailable">Ajoutez d\'abord une empreinte ou votre visage dans les paramètres d\'Android.</string>
+    <string name="biometric_app_enable_title">Activer le déverrouillage par empreinte</string>
+    <string name="biometric_app_unlock_title">Déverrouiller Arcanum</string>
+    <string name="biometric_confirm_subtitle">Confirmez que c\'est vous</string>
     <string name="settings_security_auto_lock">Verrouillage auto</string>
     <string name="settings_security_auto_lock_desc">Verrouiller lorsque l\'app passe en arrière-plan</string>
     <string name="settings_security_screen_capture">Protection contre la capture d\'écran</string>

@@ -412,6 +412,12 @@
     <string name="settings_card_debug_desc">로그 및 개발자 도구</string>
     <string name="settings_security_title">보안</string>
     <string name="settings_security_change_pin">PIN 변경</string>
+    <string name="settings_security_biometric">지문으로 잠금 해제</string>
+    <string name="settings_security_biometric_desc">PIN 대신 지문이나 얼굴로 Arcanum을 엽니다. 계산기 위장에서는 요구하지 않습니다. 지문을 요구하는 계산기는 정체가 드러나기 때문입니다.</string>
+    <string name="settings_security_biometric_unavailable">먼저 Android 설정에서 지문이나 얼굴을 등록하세요.</string>
+    <string name="biometric_app_enable_title">지문 잠금 해제 켜기</string>
+    <string name="biometric_app_unlock_title">Arcanum 잠금 해제</string>
+    <string name="biometric_confirm_subtitle">본인임을 확인하세요</string>
     <string name="settings_security_auto_lock">자동 잠금</string>
     <string name="settings_security_auto_lock_desc">앱이 백그라운드로 이동할 때 잠금</string>
     <string name="settings_security_screen_capture">화면 캡처 보호</string>

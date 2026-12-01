@@ -419,6 +419,12 @@
     <string name="settings_card_debug_desc">Günlükler ve geliştirici araçları</string>
     <string name="settings_security_title">Güvenlik</string>
     <string name="settings_security_change_pin">PIN\'i Değiştir</string>
+    <string name="settings_security_biometric">Parmak iziyle kilidi aç</string>
+    <string name="settings_security_biometric_desc">Arcanum\'u PIN yerine parmak izinizle veya yüzünüzle açın. Hesap makinesi kılığı bunu hiç sormaz, çünkü parmak izi isteyen bir hesap makinesi kendini ele verirdi.</string>
+    <string name="settings_security_biometric_unavailable">Önce Android ayarlarında bir parmak izi veya yüz ekleyin.</string>
+    <string name="biometric_app_enable_title">Parmak iziyle kilit açmayı etkinleştir</string>
+    <string name="biometric_app_unlock_title">Arcanum kilidini aç</string>
+    <string name="biometric_confirm_subtitle">Siz olduğunuzu doğrulayın</string>
     <string name="settings_security_auto_lock">Otomatik kilitleme</string>
     <string name="settings_security_auto_lock_desc">Uygulama arka plana geçtiğinde kilitle</string>
     <string name="settings_security_screen_capture">Ekran Yakalama Koruması</string>

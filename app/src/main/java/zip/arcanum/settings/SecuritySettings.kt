@@ -92,6 +92,7 @@ internal fun SecuritySubScreen(
     val mediaSessionContent by viewModel.mediaSessionContent.collectAsState()
     val argon2Offer         by viewModel.argon2Offer.collectAsState()
     val keepVaultsMounted   by viewModel.keepVaultsMounted.collectAsState()
+    val appBiometricEnabled by viewModel.appBiometricEnabled.collectAsState()
     val notifications = LocalNotifications.current
 
     SubScreenScaffold(title = stringResource(R.string.settings_security_title), onBack = onBack) { innerPadding ->
@@ -109,6 +110,26 @@ internal fun SecuritySubScreen(
                         shape   = shape,
                         title   = stringResource(R.string.settings_security_change_pin),
                         onClick = onChangePin
+                    )
+                }
+                row { shape ->
+                    val enrolTitle    = stringResource(R.string.biometric_app_enable_title)
+                    val enrolSubtitle = stringResource(R.string.biometric_confirm_subtitle)
+                    GroupedSwitch(
+                        shape           = shape,
+                        title           = stringResource(R.string.settings_security_biometric),
+                        subtitle        = stringResource(
+                            if (viewModel.biometricAvailable) R.string.settings_security_biometric_desc
+                            else R.string.settings_security_biometric_unavailable
+                        ),
+                        checked         = appBiometricEnabled,
+                        enabled         = viewModel.biometricAvailable,
+                        onCheckedChange = { on ->
+                            if (!on) viewModel.disableAppBiometric()
+                            else (context as? FragmentActivity)?.let {
+                                viewModel.enableAppBiometric(it, enrolTitle, enrolSubtitle)
+                            }
+                        }
                     )
                 }
                 row { shape ->

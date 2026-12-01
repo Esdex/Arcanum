@@ -426,6 +426,12 @@
     <string name="settings_card_debug_desc">Registros y herramientas de desarrollador</string>
     <string name="settings_security_title">Seguridad</string>
     <string name="settings_security_change_pin">Cambiar PIN</string>
+    <string name="settings_security_biometric">Desbloquear con huella</string>
+    <string name="settings_security_biometric_desc">Abre Arcanum con tu huella o tu cara en lugar del PIN. El disfraz de calculadora nunca la pide, porque una calculadora que quiere una huella se delataría.</string>
+    <string name="settings_security_biometric_unavailable">Primero añade una huella o tu cara en los ajustes de Android.</string>
+    <string name="biometric_app_enable_title">Activar el desbloqueo con huella</string>
+    <string name="biometric_app_unlock_title">Desbloquear Arcanum</string>
+    <string name="biometric_confirm_subtitle">Confirma que eres tú</string>
     <string name="settings_security_auto_lock">Bloqueo automático</string>
     <string name="settings_security_auto_lock_desc">Bloquear cuando la app pase a segundo plano</string>
     <string name="settings_security_screen_capture">Protección contra capturas de pantalla</string>

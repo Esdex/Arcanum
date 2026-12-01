@@ -433,6 +433,12 @@
     <string name="settings_card_debug_desc">Dzienniki i narzędzia programistyczne</string>
     <string name="settings_security_title">Bezpieczeństwo</string>
     <string name="settings_security_change_pin">Zmień PIN</string>
+    <string name="settings_security_biometric">Odblokuj odciskiem palca</string>
+    <string name="settings_security_biometric_desc">Otwieraj Arcanum odciskiem palca lub twarzą zamiast PIN-em. Przebranie za kalkulator nigdy o to nie prosi, bo kalkulator chcący odcisku palca zdradziłby się.</string>
+    <string name="settings_security_biometric_unavailable">Najpierw dodaj odcisk palca lub twarz w ustawieniach Androida.</string>
+    <string name="biometric_app_enable_title">Włącz odblokowanie odciskiem palca</string>
+    <string name="biometric_app_unlock_title">Odblokuj Arcanum</string>
+    <string name="biometric_confirm_subtitle">Potwierdź, że to Ty</string>
     <string name="settings_security_auto_lock">Autoblokada</string>
     <string name="settings_security_auto_lock_desc">Blokuj, gdy aplikacja przejdzie w tło</string>
     <string name="settings_security_screen_capture">Ochrona przed przechwytywaniem ekranu</string>

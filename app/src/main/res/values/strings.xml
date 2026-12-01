@@ -779,6 +779,12 @@
     <string name="settings_security_group_apps">Other apps</string>
     <string name="settings_security_title">Security</string>
     <string name="settings_security_change_pin">Change PIN</string>
+    <string name="settings_security_biometric">Unlock with fingerprint</string>
+    <string name="settings_security_biometric_desc">Open Arcanum with your fingerprint or face instead of the PIN. The calculator disguise never asks for it, since a calculator that wants a fingerprint would give itself away.</string>
+    <string name="settings_security_biometric_unavailable">Add a fingerprint or face in Android\'s settings first.</string>
+    <string name="biometric_app_enable_title">Turn on fingerprint unlock</string>
+    <string name="biometric_app_unlock_title">Unlock Arcanum</string>
+    <string name="biometric_confirm_subtitle">Confirm it is you</string>
     <string name="settings_security_auto_lock">Auto-lock</string>
     <string name="settings_security_auto_lock_desc">Lock after a period of inactivity</string>
     <string name="settings_auto_lock_delay">Lock after</string>

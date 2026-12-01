@@ -104,88 +104,21 @@ class PinEntryViewModel @Inject constructor(
         }
     }
 
-    // Verifies PIN, then if correct shows biometric prompt to register biometric unlock.
-    // On biometric success: saves pref + calls onAuthenticated.
-    fun registerBiometricWithPin(pin: String, activity: FragmentActivity, onAuthenticated: () -> Unit) {
-        if (_state.value is PinEntryState.Verifying) return
-        _state.value = PinEntryState.Verifying
-        viewModelScope.launch(Dispatchers.IO) {
-            when (pinManager.verifyPin(pin)) {
-                PinResult.NORMAL -> {
-                    panicManager.getPanicSettings()
-                    pinManager.dummyPromote()
-                    withContext(Dispatchers.Main) {
-                        _state.value = PinEntryState.Idle
-                        // Bind app-entry biometric to a Keystore CryptoObject (#89): register by
-                        // wrapping the unlock token behind a real biometric. The PIN is already
-                        // verified, so if the Keystore/biometric is unavailable just proceed
-                        // without enabling quick unlock rather than blocking entry.
-                        val crypto = appEntryBiometric.getCryptoObjectForEnroll()
-                        if (crypto == null) {
-                            onAuthenticated()
-                            return@withContext
-                        }
-                        biometricAuth.authenticateWithCryptoObject(
-                            activity     = activity,
-                            title        = "Enable biometric unlock",
-                            subtitle     = "Confirm your identity to register",
-                            cryptoObject = crypto,
-                            onSuccess    = { cipher ->
-                                viewModelScope.launch {
-                                    if (appEntryBiometric.saveToken(cipher)) {
-                                        prefs.setBiometricUnlockEnabled(true)
-                                    }
-                                    onAuthenticated()
-                                }
-                            },
-                            onError  = { _, _ -> },
-                            onFailed = {}
-                        )
-                    }
-                }
-                PinResult.PANIC -> {
-                    val panicEnabled = panicManager.prepareForPanic() != null
-                    if (panicEnabled) {
-                        WorkManager.getInstance(context)
-                            .enqueueUniqueWork(
-                                PanicWipeWorker.WORK_NAME,
-                                ExistingWorkPolicy.REPLACE,
-                                OneTimeWorkRequestBuilder<PanicWipeWorker>()
-                                    .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
-                                    .build()
-                            )
-                    }
-                    withContext(Dispatchers.Main) {
-                        _state.value = PinEntryState.Idle
-                        onAuthenticated()
-                    }
-                }
-                PinResult.WRONG -> {
-                    withContext(Dispatchers.Main) { _state.value = PinEntryState.WrongPin }
-                }
-                PinResult.LOCKED -> {
-                    val sec = (pinManager.lockoutRemainingMs() / 1000L).coerceAtLeast(1L)
-                    withContext(Dispatchers.Main) { _state.value = PinEntryState.Locked(sec) }
-                }
-            }
-        }
-    }
-
     // Only ever called when app-entry biometric is enabled (auto-prompt + fingerprint button
     // both gate on biometricUnlockEnabled). Unlock is bound to a Keystore CryptoObject (#89):
     // a real biometric must unwrap the token before we navigate in. If nothing is registered
     // yet - a first-run enable, or an account upgraded from the old bare-prompt flow that has
     // no token - the first successful biometric wraps the token (enroll-on-unlock migration).
     // Any failure (spoofed callback, cancel, invalidated key) silently falls back to PIN entry.
-    fun authenticate(activity: FragmentActivity, onAuthenticated: () -> Unit) {
+    fun authenticate(activity: FragmentActivity, title: String, subtitle: String, onAuthenticated: () -> Unit) {
         val hasToken = appEntryBiometric.hasToken()
         val crypto = if (hasToken) appEntryBiometric.getCryptoObjectForUnlock()
                      else          appEntryBiometric.getCryptoObjectForEnroll()
         if (crypto == null) return  // not usable (unregistered / invalidated) -> fall back to PIN
         biometricAuth.authenticateWithCryptoObject(
             activity     = activity,
-            title        = "Unlock Arcanum",
-            subtitle     = "Confirm your identity",
+            title        = title,
+            subtitle     = subtitle,
             cryptoObject = crypto,
             onSuccess    = { cipher ->
                 viewModelScope.launch {

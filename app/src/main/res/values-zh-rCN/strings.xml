@@ -412,6 +412,12 @@
     <string name="settings_card_debug_desc">日志和开发者工具</string>
     <string name="settings_security_title">安全</string>
     <string name="settings_security_change_pin">更改 PIN</string>
+    <string name="settings_security_biometric">用指纹解锁</string>
+    <string name="settings_security_biometric_desc">用指纹或面孔代替 PIN 打开 Arcanum。计算器伪装从不要求指纹，因为要指纹的计算器会暴露自己。</string>
+    <string name="settings_security_biometric_unavailable">请先在 Android 设置中添加指纹或面孔。</string>
+    <string name="biometric_app_enable_title">开启指纹解锁</string>
+    <string name="biometric_app_unlock_title">解锁 Arcanum</string>
+    <string name="biometric_confirm_subtitle">请确认是您本人</string>
     <string name="settings_security_auto_lock">自动锁定</string>
     <string name="settings_security_auto_lock_desc">应用进入后台时锁定</string>
     <string name="settings_security_screen_capture">屏幕捕获保护</string>

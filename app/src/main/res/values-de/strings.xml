@@ -419,6 +419,12 @@
     <string name="settings_card_debug_desc">Protokolle und Entwicklertools</string>
     <string name="settings_security_title">Sicherheit</string>
     <string name="settings_security_change_pin">PIN ändern</string>
+    <string name="settings_security_biometric">Mit Fingerabdruck entsperren</string>
+    <string name="settings_security_biometric_desc">Öffne Arcanum mit deinem Fingerabdruck oder Gesicht statt mit der PIN. Die Rechner-Tarnung fragt nie danach, denn ein Rechner, der einen Fingerabdruck will, würde sich verraten.</string>
+    <string name="settings_security_biometric_unavailable">Richte zuerst in den Android-Einstellungen einen Fingerabdruck oder dein Gesicht ein.</string>
+    <string name="biometric_app_enable_title">Entsperren per Fingerabdruck einschalten</string>
+    <string name="biometric_app_unlock_title">Arcanum entsperren</string>
+    <string name="biometric_confirm_subtitle">Bestätige, dass du es bist</string>
     <string name="settings_security_auto_lock">Autosperre</string>
     <string name="settings_security_auto_lock_desc">Sperren, wenn App in Hintergrund geht</string>
     <string name="settings_security_screen_capture">Bildschirmaufnahme-Schutz</string>

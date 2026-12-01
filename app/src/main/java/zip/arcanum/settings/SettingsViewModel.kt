@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import zip.arcanum.core.navigation_components.DefaultContainerTab
+import zip.arcanum.core.security.AppEntryBiometricManager
 import zip.arcanum.core.security.AppPreferences
 import zip.arcanum.core.security.TextEditorPrefs
 import zip.arcanum.core.security.VideoPlayerPrefs
@@ -45,8 +46,46 @@ class SettingsViewModel @Inject constructor(
     private val lockController: LockController,
     private val shareIntake: ShareIntake,
     private val traceCleaner: zip.arcanum.core.security.VaultTraceCleaner,
+    private val appEntryBiometric: AppEntryBiometricManager,
     @ApplicationContext private val appContext: Context
 ) : ViewModel() {
+
+    /*
+     * Fingerprint (or face) instead of the PIN on the way in (#198). It used to have no
+     * setting at all: it was switched on by typing the PIN and then tapping the fingerprint
+     * button on the PIN screen, which did nothing at all without a PIN typed first, and
+     * nothing said so. The switch enrols it - a real biometric wraps the unlock token, as
+     * the PIN screen's own way did (#89) - and turning it off forgets the token.
+     */
+    val biometricAvailable: Boolean = biometricAuth.isAvailable()
+
+    val appBiometricEnabled = prefs.biometricUnlockEnabled.stateIn(
+        viewModelScope, SharingStarted.WhileSubscribed(5_000), false
+    )
+
+    fun enableAppBiometric(activity: FragmentActivity, title: String, subtitle: String) {
+        val crypto = appEntryBiometric.getCryptoObjectForEnroll() ?: return
+        biometricAuth.authenticateWithCryptoObject(
+            activity     = activity,
+            title        = title,
+            subtitle     = subtitle,
+            cryptoObject = crypto,
+            onSuccess    = { cipher ->
+                viewModelScope.launch {
+                    if (appEntryBiometric.saveToken(cipher)) prefs.setBiometricUnlockEnabled(true)
+                }
+            },
+            onError  = { _, _ -> },
+            onFailed = {}
+        )
+    }
+
+    fun disableAppBiometric() {
+        viewModelScope.launch {
+            appEntryBiometric.clear()
+            prefs.setBiometricUnlockEnabled(false)
+        }
+    }
 
     /**
      * The "what's new" notification is answered rather than dismissed: it keeps coming back
