@@ -97,7 +97,13 @@ fun AppNavigation(
         return
     }
 
-    val useCalculator = calculatorEnabled == true
+    // Under the calculator's icon the lock screen is the calculator, whatever the setting
+    // says: the two can disagree after the app's storage is cleared (see reconcileDisguise).
+    val disguiseApplied by settingsViewModel.disguiseApplied.collectAsState()
+    val pinSet = isPinSet == true
+    LaunchedEffect(pinSet) { settingsViewModel.reconcileDisguise(pinSet) }
+
+    val useCalculator = calculatorEnabled == true || (pinSet && disguiseApplied)
     val lockScreenRoute = if (useCalculator) Screen.Calculator.route else Screen.PinEntry.route
 
     val startDestination = remember {

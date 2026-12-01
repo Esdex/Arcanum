@@ -326,6 +326,26 @@ class SettingsViewModel @Inject constructor(
         _manualShowDisguise.value = false
     }
 
+    /**
+     * The launcher icon is the system's to keep, not the app's: an activity-alias state that
+     * clearing the app's storage leaves alone. So a calculator icon could open a fresh app on
+     * its onboarding, or an app whose lock screen setting had been lost would show its PIN
+     * screen under the calculator's icon. Called once the PIN state is known.
+     *  - No PIN: the app is as if just installed, so the icon is too.
+     *  - A PIN: the icon is the user's last word on the disguise, so the lock screen follows it.
+     */
+    fun reconcileDisguise(pinSet: Boolean) {
+        if (!disguiseManager.isDisguiseApplied()) return
+        viewModelScope.launch {
+            if (pinSet) {
+                prefs.setCalculatorEnabled(true)
+            } else {
+                disguiseManager.reset()
+                _disguiseApplied.value = false
+            }
+        }
+    }
+
     fun resetDisguise() {
         viewModelScope.launch {
             disguiseManager.reset()
