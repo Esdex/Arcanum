@@ -74,6 +74,8 @@ class AppPreferences @Inject constructor(
         val PLAYER_SPEED_MENU         = booleanPreferencesKey("player_speed_menu")
         val PLAYER_LOOP               = booleanPreferencesKey("player_loop")
         val PLAYER_RESUME_MUSIC       = booleanPreferencesKey("player_resume_music")
+        val PLAYER_VIDEO_LOOPING      = booleanPreferencesKey("player_video_looping")
+        val PLAYER_MUSIC_REPEAT       = stringPreferencesKey("player_music_repeat")
         val GALLERY_FAST_SCROLL       = booleanPreferencesKey("gallery_fast_scroll")
 
         /** Survives panic mode's "Clear app settings" - see [clearSettingsForPanic]. */
@@ -493,6 +495,19 @@ class AppPreferences @Inject constructor(
     suspend fun setPlayerHoldForSpeed(on: Boolean)    { context.appPrefsDataStore.edit { it[Keys.PLAYER_HOLD_SPEED] = on } }
     suspend fun setPlayerSpeedMenu(on: Boolean)       { context.appPrefsDataStore.edit { it[Keys.PLAYER_SPEED_MENU] = on } }
     suspend fun setPlayerLoop(on: Boolean)            { context.appPrefsDataStore.edit { it[Keys.PLAYER_LOOP] = on } }
+
+    /*
+     * Where the loop was left, for videos and for music apart (#210). It used to start off
+     * with every video opened, so a loop wanted for everything had to be put back each time.
+     * The loop control itself is the switch; Settings' "Loop" still decides whether a video
+     * offers one at all.
+     */
+    val videoLooping: Flow<Boolean> = context.appPrefsDataStore.data.map { it[Keys.PLAYER_VIDEO_LOOPING] ?: false }
+    suspend fun setVideoLooping(on: Boolean) { context.appPrefsDataStore.edit { it[Keys.PLAYER_VIDEO_LOOPING] = on } }
+
+    /** NONE, ALL or ONE, as AudioPlayerDirectViewModel.RepeatMode names them. */
+    val musicRepeat: Flow<String> = context.appPrefsDataStore.data.map { it[Keys.PLAYER_MUSIC_REPEAT] ?: "NONE" }
+    suspend fun setMusicRepeat(mode: String) { context.appPrefsDataStore.edit { it[Keys.PLAYER_MUSIC_REPEAT] = mode } }
     suspend fun setPlayerResumeMusic(on: Boolean)     { context.appPrefsDataStore.edit { it[Keys.PLAYER_RESUME_MUSIC] = on } }
 }
 

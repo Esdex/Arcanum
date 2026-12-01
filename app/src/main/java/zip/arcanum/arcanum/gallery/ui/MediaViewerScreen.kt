@@ -262,9 +262,10 @@ fun MediaViewerScreen(
 
     // ── Player extras (#151), each behind its own switch in Settings ──────
     val playerPrefs by viewModel.playerPrefs.collectAsState()
-    // Chosen for this viewing only: the viewer opens at 1x and playing once every time.
+    // The speed is for this viewing only: the viewer opens at 1x every time. The loop is kept
+    // from the last video, as it was left (#210).
     var playbackSpeed by remember { mutableFloatStateOf(1f) }
-    var looping       by remember { mutableStateOf(false) }
+    val looping       by viewModel.videoLooping.collectAsState()
     // Held down for 2x; whether the hold started the video, so letting go can pause it again.
     var holdingFast   by remember { mutableStateOf(false) }
     var holdResumed   by remember { mutableStateOf(false) }
@@ -945,7 +946,7 @@ fun MediaViewerScreen(
                                             leadingIcon  = { Icon(Icons.Outlined.RepeatOne, null) },
                                             text         = { Text(stringResource(R.string.player_loop)) },
                                             trailingIcon = { if (looping) Icon(Icons.Outlined.Check, null) },
-                                            onClick      = { looping = !looping; videoMenuExpanded = false }
+                                            onClick      = { viewModel.setVideoLooping(!looping); videoMenuExpanded = false }
                                         )
                                     }
                                     DropdownMenuItem(

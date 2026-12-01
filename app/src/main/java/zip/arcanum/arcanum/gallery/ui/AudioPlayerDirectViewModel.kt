@@ -31,6 +31,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -176,6 +177,14 @@ class AudioPlayerDirectViewModel @Inject constructor(
 
         viewModelScope.launch {
             tagEvents.saved.collect { if (it.containerId == containerId) onTagsSaved(it) }
+        }
+
+        // The repeat mode as it was left, not NONE with every new list (#210). Read alongside
+        // the connection: whichever comes second puts it on the player.
+        viewModelScope.launch {
+            val saved = runCatching { RepeatMode.valueOf(prefs.musicRepeat.first()) }.getOrDefault(RepeatMode.NONE)
+            _state.update { it.copy(repeatMode = saved) }
+            withContext(Dispatchers.Main) { mediaController?.repeatMode = saved.toPlayerRepeatMode() }
         }
 
         controllerFuture = MediaController.Builder(appContext, token).buildAsync()
@@ -692,6 +701,7 @@ class AudioPlayerDirectViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.Main) {
             mediaController?.repeatMode = next.toPlayerRepeatMode()
         }
+        viewModelScope.launch { prefs.setMusicRepeat(next.name) }
     }
 
     private fun RepeatMode.toPlayerRepeatMode(): Int = when (this) {

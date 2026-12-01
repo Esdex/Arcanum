@@ -93,6 +93,11 @@ class PhotoViewerViewModel @Inject constructor(
     val playerPrefs = prefs.videoPlayer
         .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Eagerly, VideoPlayerPrefs())
 
+    /** The loop as it was left on the last video, kept for the next one (#210). */
+    val videoLooping = prefs.videoLooping
+        .stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.Eagerly, false)
+    fun setVideoLooping(on: Boolean) { viewModelScope.launch { prefs.setVideoLooping(on) } }
+
     private val _uiState = MutableStateFlow(UiState())
     val uiState = _uiState.asStateFlow()
 
