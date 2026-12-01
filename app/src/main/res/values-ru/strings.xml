@@ -888,6 +888,9 @@
     <string name="files_open_with_no_app">На этом устройстве нет приложения, способного открыть такой файл.</string>
     <string name="files_action_import_files">Импортировать файлы</string>
     <string name="files_action_import_folder">Импортировать папку</string>
+    <string name="files_action_import_app">Импорт из приложения</string>
+    <string name="files_action_import_app_desc">Галерея, фото или любое другое приложение, которое умеет отдавать файлы. Оригиналы остаются на месте.</string>
+    <string name="files_import_app_chooser">Импорт из</string>
     <string name="files_media_location_title">Сохранять места съёмки</string>
     <string name="files_media_location_body">Android сейчас запросит доступ к фото и видео. Arcanum нужен он ради одного: фотография хранит внутри себя место съёмки, и без этого разрешения Android стирает его ещё до того, как Arcanum увидит файл. Arcanum по-прежнему открывает только те файлы, которые вы выбрали. Отказаться — нормально: импорт работает в любом случае, теряется только место съёмки.</string>
     <string name="files_import_delete_source">Удалять исходные файлы после импорта</string>

@@ -888,6 +888,9 @@
     <string name="files_open_with_no_app">Żadna aplikacja na tym urządzeniu nie otworzy tego pliku.</string>
     <string name="files_action_import_files">Importuj pliki</string>
     <string name="files_action_import_folder">Importuj folder</string>
+    <string name="files_action_import_app">Importuj z aplikacji</string>
+    <string name="files_action_import_app_desc">Galeria, zdjęcia lub inna aplikacja, która udostępnia pliki. Oryginały zostają tam, gdzie są.</string>
+    <string name="files_import_app_chooser">Importuj z</string>
     <string name="files_media_location_title">Zachowaj miejsca zdjęć</string>
     <string name="files_media_location_body">Android zaraz poprosi o dostęp do zdjęć i filmów. Arcanum potrzebuje go do jednej rzeczy: zdjęcie nosi w sobie miejsce, w którym powstało, a bez tego uprawnienia Android usuwa je, zanim Arcanum w ogóle zobaczy plik. Arcanum nadal otwiera tylko te pliki, które wybierzesz. Odmowa jest w porządku — import zadziała tak czy inaczej, straci się tylko miejsce.</string>
     <string name="files_import_delete_source">Usuń pliki źródłowe po imporcie</string>

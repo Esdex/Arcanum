@@ -861,6 +861,9 @@
     <string name="files_open_with_no_app">이 기기에는 이 파일을 열 수 있는 앱이 없습니다.</string>
     <string name="files_action_import_files">파일 가져오기</string>
     <string name="files_action_import_folder">폴더 가져오기</string>
+    <string name="files_action_import_app">앱에서 가져오기</string>
+    <string name="files_action_import_app_desc">갤러리, 사진 또는 파일을 공유하는 다른 앱에서 가져옵니다. 원본은 그대로 남습니다.</string>
+    <string name="files_import_app_chooser">가져올 위치</string>
     <string name="files_media_location_title">사진의 촬영 장소 유지</string>
     <string name="files_media_location_body">Android가 곧 사진과 동영상 접근을 요청합니다. Arcanum에 필요한 이유는 하나뿐입니다. 사진은 찍은 장소를 안에 담고 있는데, 이 권한이 없으면 Arcanum이 파일을 보기도 전에 Android가 그것을 지웁니다. Arcanum은 여전히 당신이 고른 파일만 엽니다. 거절해도 괜찮습니다. 가져오기는 어느 쪽이든 동작하고, 잃는 것은 장소 정보뿐입니다.</string>
     <string name="files_import_delete_source">가져온 뒤 원본 파일 삭제</string>

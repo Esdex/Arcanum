@@ -870,6 +870,9 @@
     <string name="files_open_with_no_app">Bu aygıttaki hiçbir uygulama bu dosyayı açamaz.</string>
     <string name="files_action_import_files">Dosyaları içe aktar</string>
     <string name="files_action_import_folder">Klasör içe aktar</string>
+    <string name="files_action_import_app">Bir uygulamadan içe aktar</string>
+    <string name="files_action_import_app_desc">Galeri, fotoğraflar ya da dosya paylaşan başka bir uygulama. Asıllar oldukları yerde kalır.</string>
+    <string name="files_import_app_chooser">Şuradan içe aktar</string>
     <string name="files_media_location_title">Fotoğraf konumlarını koru</string>
     <string name="files_media_location_body">Android birazdan fotoğraf ve videolara erişim isteyecek. Arcanum\'un buna tek bir nedenle ihtiyacı var: bir fotoğraf çekildiği yeri içinde taşır ve bu izin olmadan Android onu, Arcanum dosyayı görmeden bile siler. Arcanum yine yalnızca sizin seçtiğiniz dosyaları açar. Reddetmek sorun değil: içe aktarma yine çalışır, yalnızca konum kaybolur.</string>
     <string name="files_import_delete_source">İçe aktardıktan sonra kaynak dosyaları sil</string>

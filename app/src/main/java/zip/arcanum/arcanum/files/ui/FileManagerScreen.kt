@@ -1,5 +1,6 @@
 package zip.arcanum.arcanum.files.ui
 
+import android.content.Intent
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
@@ -7,6 +8,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.rounded.Add
 import android.content.Context
 import android.provider.DocumentsContract
@@ -272,6 +274,24 @@ fun FileManagerScreen(
     val importLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenMultipleDocuments()
     ) { uris -> if (uris.isNotEmpty()) viewModel.importFiles(context, uris, deleteAfterImport) }
+
+    /*
+     * Any app that hands out files - the phone's gallery, a photos app, a file manager - as
+     * Google Drive's picker offers them (#206). What such an app gives is a copy to read, not
+     * a document Arcanum may delete, so this import never deletes and says so: a "delete after
+     * import" that quietly left the photo in the gallery would be worse than none.
+     */
+    val importFromAppLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val data = result.data ?: return@rememberLauncherForActivityResult
+        val uris = buildList {
+            data.clipData?.let { clip -> for (i in 0 until clip.itemCount) add(clip.getItemAt(i).uri) }
+            if (isEmpty()) data.data?.let { add(it) }
+        }
+        if (uris.isNotEmpty()) viewModel.importFiles(context, uris, deleteAfterImport = false)
+    }
+    val importChooserTitle = stringResource(R.string.files_import_app_chooser)
 
     val importFolderLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree()
@@ -960,6 +980,21 @@ fun FileManagerScreen(
                 modifier        = Modifier.clickable {
                     showImportSheet = false
                     withMediaLocation { importFolderLauncher.launch(null) }
+                }
+            )
+            ListItem(
+                colors            = ListItemDefaults.colors(containerColor = Color.Transparent),
+                leadingContent    = { Icon(Icons.Outlined.Apps, contentDescription = null) },
+                headlineContent   = { Text(stringResource(R.string.files_action_import_app)) },
+                supportingContent = { Text(stringResource(R.string.files_action_import_app_desc)) },
+                trailingContent   = { Icon(Icons.Outlined.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                modifier          = Modifier.clickable {
+                    showImportSheet = false
+                    val pick = Intent(Intent.ACTION_GET_CONTENT)
+                        .setType("*/*")
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+                    withMediaLocation { importFromAppLauncher.launch(Intent.createChooser(pick, importChooserTitle)) }
                 }
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))

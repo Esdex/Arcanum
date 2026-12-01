@@ -861,6 +861,9 @@
     <string name="files_open_with_no_app">この端末には、このファイルを開けるアプリがありません。</string>
     <string name="files_action_import_files">ファイルをインポート</string>
     <string name="files_action_import_folder">フォルダをインポート</string>
+    <string name="files_action_import_app">アプリからインポート</string>
+    <string name="files_action_import_app_desc">ギャラリー、写真、ファイルを共有できるほかのアプリから。元のファイルはそのまま残ります。</string>
+    <string name="files_import_app_chooser">インポート元</string>
     <string name="files_media_location_title">写真の撮影場所を保持</string>
     <string name="files_media_location_body">Android がこれから写真と動画へのアクセスを求めます。Arcanum がそれを必要とする理由はひとつだけです。写真には撮影場所が埋め込まれており、この権限がないと Arcanum がファイルを見る前に Android がそれを消してしまいます。Arcanum が開くのは、あなたが選んだファイルだけです。断っても問題ありません。インポートはどちらでも動き、失われるのは場所の情報だけです。</string>
     <string name="files_import_delete_source">インポート後に元のファイルを削除</string>

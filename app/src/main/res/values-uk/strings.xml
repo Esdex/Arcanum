@@ -888,6 +888,9 @@
     <string name="files_open_with_no_app">На цьому пристрої немає застосунку, здатного відкрити такий файл.</string>
     <string name="files_action_import_files">Імпортувати файли</string>
     <string name="files_action_import_folder">Імпортувати теку</string>
+    <string name="files_action_import_app">Імпорт із застосунку</string>
+    <string name="files_action_import_app_desc">Галерея, фото або будь-який інший застосунок, що віддає файли. Оригінали залишаються на місці.</string>
+    <string name="files_import_app_chooser">Імпорт із</string>
     <string name="files_media_location_title">Зберігати місця зйомки</string>
     <string name="files_media_location_body">Android зараз запитає доступ до фото й відео. Arcanum потребує його заради одного: світлина зберігає в собі місце зйомки, і без цього дозволу Android стирає його ще до того, як Arcanum побачить файл. Arcanum, як і раніше, відкриває лише ті файли, які ви обрали. Відмовитися — нормально: імпорт працює в будь-якому разі, втрачається тільки місце зйомки.</string>
     <string name="files_import_delete_source">Видаляти вихідні файли після імпорту</string>

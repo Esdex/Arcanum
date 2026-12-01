@@ -879,6 +879,9 @@
     <string name="files_open_with_no_app">Nenhuma aplicação deste dispositivo consegue abrir este ficheiro.</string>
     <string name="files_action_import_files">Importar ficheiros</string>
     <string name="files_action_import_folder">Importar pasta</string>
+    <string name="files_action_import_app">Importar de uma aplicação</string>
+    <string name="files_action_import_app_desc">Galeria, fotografias ou qualquer outra aplicação que partilhe ficheiros. Os originais ficam onde estão.</string>
+    <string name="files_import_app_chooser">Importar de</string>
     <string name="files_media_location_title">Manter os locais das fotografias</string>
     <string name="files_media_location_body">O Android vai pedir acesso a fotografias e vídeos. O Arcanum precisa dele para uma coisa apenas: uma fotografia guarda dentro de si o local onde foi tirada e, sem esta permissão, o Android apaga-o antes mesmo de o Arcanum ver o ficheiro. O Arcanum continua a abrir apenas os ficheiros que escolher. Recusar não faz mal: a importação funciona à mesma, só se perde o local.</string>
     <string name="files_import_delete_source">Apagar os ficheiros de origem após a importação</string>

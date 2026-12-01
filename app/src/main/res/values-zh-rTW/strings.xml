@@ -861,6 +861,9 @@
     <string name="files_open_with_no_app">這台裝置上沒有應用程式能開啟這個檔案。</string>
     <string name="files_action_import_files">匯入檔案</string>
     <string name="files_action_import_folder">匯入資料夾</string>
+    <string name="files_action_import_app">從應用程式匯入</string>
+    <string name="files_action_import_app_desc">圖庫、相簿或其他可分享檔案的應用程式。原始檔案會留在原處。</string>
+    <string name="files_import_app_chooser">匯入自</string>
     <string name="files_media_location_title">保留相片的拍攝地點</string>
     <string name="files_media_location_body">Android 即將要求存取相片和影片。Arcanum 只為一件事需要它：相片內部記著拍攝地點，沒有這項權限，Android 會在 Arcanum 看到檔案之前先把它抹掉。Arcanum 仍然只開啟您挑選的檔案。拒絕也沒關係：匯入照樣可用，只是會失去地點資訊。</string>
     <string name="files_import_delete_source">匯入後刪除來源檔案</string>

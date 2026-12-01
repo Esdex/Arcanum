@@ -861,6 +861,9 @@
     <string name="files_open_with_no_app">此设备上没有应用能打开这个文件。</string>
     <string name="files_action_import_files">导入文件</string>
     <string name="files_action_import_folder">导入文件夹</string>
+    <string name="files_action_import_app">从应用导入</string>
+    <string name="files_action_import_app_desc">图库、相册或其他可分享文件的应用。原文件保留在原处。</string>
+    <string name="files_import_app_chooser">导入自</string>
     <string name="files_media_location_title">保留照片的拍摄地点</string>
     <string name="files_media_location_body">Android 即将请求访问照片和视频。Arcanum 只为一件事需要它：照片内部记录着拍摄地点，没有这项权限，Android 会在 Arcanum 看到文件之前把它抹掉。Arcanum 仍然只打开您选择的文件。拒绝也没关系：导入照样能用，只是会失去地点信息。</string>
     <string name="files_import_delete_source">导入后删除源文件</string>
