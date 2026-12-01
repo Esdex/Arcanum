@@ -1,7 +1,11 @@
 package zip.arcanum.arcanum.files.ui
 
 import androidx.compose.animation.expandVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.automirrored.outlined.DriveFileMove
 import androidx.compose.material.icons.rounded.Add
 import android.content.Context
@@ -1478,48 +1482,39 @@ private fun FileListItem(
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Selection indicator or icon
-        AnimatedContent(targetState = isSelectionMode, transitionSpec = { fadeIn(Motion.quick()) togetherWith fadeOut(Motion.quick()) }, label = "icon_mode") { selMode ->
-            if (selMode) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(42.dp)
-                        .clip(RoundedCornerShape(Corners.Tile))
-                        .background(if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    if (isSelected) {
-                        Icon(Icons.Outlined.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(20.dp))
-                    } else {
-                        Icon(icon, null, tint = iconColor, modifier = Modifier.size(22.dp))
-                    }
-                }
-            } else {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(42.dp)
-                        .clip(RoundedCornerShape(Corners.Tile))
-                        .background(iconColor.copy(alpha = 0.12f))
-                ) {
-                    if (thumbnail != null) {
-                        Box(Modifier.fillMaxSize()) {
-                            Box(
-                                Modifier.fillMaxSize().paint(
-                                    painter      = BitmapPainter(thumbnail.asImageBitmap()),
-                                    contentScale = ContentScale.Crop
-                                )
+        // The picture stays while selecting - a thumbnail is how a photo is told from the
+        // next one - and a mark in its corner says whether it is picked. Selecting used to
+        // swap the thumbnail for a plain icon (#206).
+        Box(Modifier.size(42.dp)) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(Corners.Tile))
+                    .background(iconColor.copy(alpha = 0.12f))
+            ) {
+                if (thumbnail != null) {
+                    Box(Modifier.fillMaxSize()) {
+                        Box(
+                            Modifier.fillMaxSize().paint(
+                                painter      = BitmapPainter(thumbnail.asImageBitmap()),
+                                contentScale = ContentScale.Crop
                             )
-                            // Cover art and a photo are both just a picture at this size, so
-                            // the badge is what says which one you are looking at - same job
-                            // the play triangle does for video.
-                            MediaBadge(file.name, size = 20.dp)
-                        }
-                    } else {
-                        Icon(icon, null, tint = iconColor, modifier = Modifier.size(22.dp))
+                        )
+                        // Cover art and a photo are both just a picture at this size, so
+                        // the badge is what says which one you are looking at - same job
+                        // the play triangle does for video.
+                        MediaBadge(file.name, size = 20.dp)
                     }
+                } else {
+                    Icon(icon, null, tint = iconColor, modifier = Modifier.size(22.dp))
                 }
             }
+            SelectionMark(
+                inSelection = isSelectionMode,
+                selected    = isSelected,
+                modifier    = Modifier.align(Alignment.BottomEnd).offset(x = 4.dp, y = 4.dp)
+            )
         }
 
         Spacer(Modifier.width(12.dp))
@@ -1703,14 +1698,11 @@ private fun FileGridContent(
                                 Icon(icon, null, tint = iconColor, modifier = Modifier.size(28.dp))
                             }
                         }
-                        if (isSelected) {
-                            Icon(
-                                Icons.Outlined.CheckCircle,
-                                null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
+                        SelectionMark(
+                            inSelection = isSelectionMode,
+                            selected    = isSelected,
+                            modifier    = Modifier.offset(x = 4.dp, y = (-4).dp)
+                        )
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
@@ -1721,6 +1713,43 @@ private fun FileGridContent(
                         textAlign = TextAlign.Center
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Picked or not, on the corner of a file's picture while files are being selected: a ring
+ * when not, filled with a check when it is. One mark for the list and the grid, so the two
+ * views say the same thing the same way.
+ */
+@Composable
+private fun SelectionMark(inSelection: Boolean, selected: Boolean, modifier: Modifier = Modifier) {
+    AnimatedVisibility(
+        visible  = inSelection,
+        enter    = fadeIn(Motion.quick()) + scaleIn(Motion.quick()),
+        exit     = fadeOut(Motion.quick()) + scaleOut(Motion.quick()),
+        modifier = modifier
+    ) {
+        val fill by animateColorAsState(
+            targetValue   = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
+            animationSpec = Motion.quick(),
+            label         = "selection_mark"
+        )
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(20.dp)
+                .clip(CircleShape)
+                .background(fill)
+                .border(
+                    width = if (selected) 2.dp else 1.5.dp,
+                    color = if (selected) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.outline,
+                    shape = CircleShape
+                )
+        ) {
+            if (selected) {
+                Icon(Icons.Outlined.Check, null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(13.dp))
             }
         }
     }
