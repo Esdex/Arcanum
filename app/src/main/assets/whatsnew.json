@@ -1,7 +1,7 @@
 {
   "versions": [
     {
-      "version": "0.0.0",
+      "version": "1.7.1",
       "versionCode": 13,
       "entries": [
         { "type": "new", "title": "Every picture in the app is its own", "description": "The animations on the screens that tell you something - an operation that worked or failed, something loading, a list with nothing in it, a warning, the first screens after installing - are now drawn by Arcanum itself instead of played from animation files. They take the colours of your theme, light, dark, AMOLED or Material You. Opening a vault shows a safe whose handle turns while it works; once the vault is open, the door swings open and the papers fall out, and closing the vault puts them back and locks the door again. The app is a little smaller for it.", "fdroid": false },

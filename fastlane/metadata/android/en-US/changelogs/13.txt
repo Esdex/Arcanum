@@ -1,0 +1,9 @@
+- New: Unlock with fingerprint has its own switch
+- New: Copy, Move and import from apps in the gallery and files
+- Security: Fingerprint unlock is stricter
+- Security: Damaged or hostile volumes are refused more strictly
+- Fix: Moving to another vault never loses a file
+- Fix: Importing a folder keeps what was skipped
+- Fix: A folder can no longer disappear when moved into itself
+- Fix: A PIN can be up to 12 digits everywhere
+- Fix: A PIN starting with 0 works in the calculator
