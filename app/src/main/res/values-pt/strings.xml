@@ -1396,6 +1396,7 @@
     </plurals>
     <plurals name="notif_import_originals_kept">
         <item quantity="one">%d original não pôde ser apagado e continua onde estava</item>
+        <item quantity="many">%d originais não puderam ser apagados e continuam onde estavam</item>
         <item quantity="other">%d originais não puderam ser apagados e continuam onde estavam</item>
     </plurals>
     <plurals name="notif_import_cancelled_body">
