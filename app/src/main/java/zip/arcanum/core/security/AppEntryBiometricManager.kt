@@ -111,8 +111,8 @@ class AppEntryBiometricManager @Inject constructor(
 
     /**
      * CryptoObject for unlock (DECRYPT). Null when nothing is registered, or when the key was
-     * invalidated by re-enrollment - in which case the stale token is cleared so the next
-     * biometric attempt re-enrolls (see [getCryptoObjectForEnroll]).
+     * invalidated by re-enrollment - in which case the stale token is cleared, and only
+     * Settings, inside the app, can register again (see [getCryptoObjectForEnroll]).
      */
     fun getCryptoObjectForUnlock(): BiometricPrompt.CryptoObject? {
         val ivB64 = prefs.getString(PREF_IV, null) ?: return null

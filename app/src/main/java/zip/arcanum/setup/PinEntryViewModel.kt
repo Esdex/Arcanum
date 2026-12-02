@@ -106,34 +106,30 @@ class PinEntryViewModel @Inject constructor(
 
     // Only ever called when app-entry biometric is enabled (auto-prompt + fingerprint button
     // both gate on biometricUnlockEnabled). Unlock is bound to a Keystore CryptoObject (#89):
-    // a real biometric must unwrap the token before we navigate in. If nothing is registered
-    // yet - a first-run enable, or an account upgraded from the old bare-prompt flow that has
-    // no token - the first successful biometric wraps the token (enroll-on-unlock migration).
-    // Any failure (spoofed callback, cancel, invalidated key) silently falls back to PIN entry.
+    // a real biometric must unwrap the token before we navigate in.
+    //
+    // Nothing is ever registered here. This is the locked side of the door: enrolling on it let
+    // in whichever finger came next once the token was gone, and the token goes exactly when a
+    // new finger is added in Android. Without one the setting is turned off and the PIN is the
+    // way in; Settings > Security turns it on again, from the inside.
+    // Any other failure (spoofed callback, cancel, busy Keystore) silently falls back to the PIN.
     fun authenticate(activity: FragmentActivity, title: String, subtitle: String, onAuthenticated: () -> Unit) {
-        val hasToken = appEntryBiometric.hasToken()
-        val crypto = if (hasToken) appEntryBiometric.getCryptoObjectForUnlock()
-                     else          appEntryBiometric.getCryptoObjectForEnroll()
-        if (crypto == null) return  // not usable (unregistered / invalidated) -> fall back to PIN
+        val crypto = appEntryBiometric.getCryptoObjectForUnlock()
+        if (crypto == null) {
+            if (!appEntryBiometric.hasToken())
+                viewModelScope.launch { prefs.setBiometricUnlockEnabled(false) }
+            return
+        }
         biometricAuth.authenticateWithCryptoObject(
             activity     = activity,
             title        = title,
             subtitle     = subtitle,
             cryptoObject = crypto,
-            onSuccess    = { cipher ->
-                viewModelScope.launch {
-                    val ok = if (hasToken) appEntryBiometric.verifyToken(cipher)
-                             else          appEntryBiometric.saveToken(cipher)
-                    if (ok) {
-                        if (!hasToken) prefs.setBiometricUnlockEnabled(true)
-                        onAuthenticated()
-                    }
-                    // !ok (e.g. a spoofed callback that can't drive the real cipher): do nothing,
-                    // the user completes entry with the PIN.
-                }
-            },
-            onError  = { _, _ -> },
-            onFailed = {}
+            // !verifyToken: a spoofed callback that can't drive the real cipher. The user
+            // completes entry with the PIN.
+            onSuccess    = { cipher -> if (appEntryBiometric.verifyToken(cipher)) onAuthenticated() },
+            onError      = { _, _ -> },
+            onFailed     = {}
         )
     }
 
