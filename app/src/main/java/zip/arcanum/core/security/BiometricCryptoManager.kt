@@ -2,6 +2,7 @@ package zip.arcanum.core.security
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import androidx.biometric.BiometricPrompt
@@ -64,9 +65,21 @@ class BiometricCryptoManager @Inject constructor(
         return ks.getKey(KEY_ALIAS, null) as SecretKey
     }
 
+    /**
+     * For saving a vault's password behind the fingerprint. A finger added in Android
+     * invalidates the key for good, and while it stayed in the Keystore no vault could be
+     * saved again. Here, with the vault's password just typed, is the place to start over:
+     * the dead key goes, and with it what it had encrypted, which nothing can read any more.
+     */
     fun getCryptoObjectForEncrypt(): BiometricPrompt.CryptoObject {
         val cipher = Cipher.getInstance(TRANSFORM)
-        cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
+        try {
+            cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
+        } catch (_: KeyPermanentlyInvalidatedException) {
+            KeyStore.getInstance("AndroidKeyStore").also { it.load(null) }.deleteEntry(KEY_ALIAS)
+            knownContainerIds().forEach(::deleteCredentials)
+            cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
+        }
         return BiometricPrompt.CryptoObject(cipher)
     }
 
