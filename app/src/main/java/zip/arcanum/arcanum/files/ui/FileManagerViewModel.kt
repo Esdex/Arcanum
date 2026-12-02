@@ -1551,6 +1551,13 @@ class FileManagerViewModel @Inject constructor(
                                 }
                             }
                         }
+                        /* Nothing to write is nothing written: an empty file was counted as
+                           imported and never made. */
+                        if (offset == 0L && !done) {
+                            val rc = makeEmpty(handle, destPath)
+                            if (rc == VeraCryptEngine.ERR_OK) fileOk = true
+                            else { failureCode = rc; failedFiles++ }
+                        }
                         fileSize = offset
                     }
                     if (!hiddenProtected && failureCode == null && !stopped) {
@@ -1676,6 +1683,12 @@ class FileManagerViewModel @Inject constructor(
     // "." and ".." so it can never be used to climb out of the destination folder.
     private fun sanitizeEntryName(name: String): String? =
         File(name).name.takeUnless { it.isEmpty() || it == "." || it == ".." }
+
+    /** An empty file at [path], whether or not one with content is there to be replaced. */
+    private fun makeEmpty(handle: Long, path: String): Int {
+        if (engine.emptyFile(handle, path) == VeraCryptEngine.ERR_OK) return VeraCryptEngine.ERR_OK
+        return engine.writeAt(handle, path, ByteArray(0), 0L)
+    }
 
     /* More than a Triple should carry. [failed] counts the files that could not be written,
      * which the details sheet reports; [failureCode] is the first cause, which the banner
@@ -1855,6 +1868,10 @@ class FileManagerViewModel @Inject constructor(
                                         operationBytes(offset)
                                     }
                                 }
+                            }
+                            if (offset == 0L && !done) {
+                                val rc = makeEmpty(handle, childDest)
+                                if (rc != VeraCryptEngine.ERR_OK) { failureCode = rc; failed++ }
                             }
                             childFileSize = offset
                         }
