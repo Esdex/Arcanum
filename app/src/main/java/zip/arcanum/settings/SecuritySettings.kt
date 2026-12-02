@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.fragment.app.FragmentActivity
 import androidx.compose.ui.res.stringResource
+import zip.arcanum.core.components.AppDialog
 import zip.arcanum.core.components.HeroSize
 import zip.arcanum.core.components.InlineSpinner
 import zip.arcanum.core.notifications.InAppNotification
@@ -66,6 +67,7 @@ import zip.arcanum.core.components.GroupedSwitch
 import zip.arcanum.core.components.GroupedBox
 import zip.arcanum.core.components.WarningMark
 import zip.arcanum.core.components.ShieldMark
+import zip.arcanum.core.security.PinManager
 import zip.arcanum.core.theme.Corners
 
 // Settings / Security: the PIN, biometrics, auto-lock, screenshots and the disguise.
@@ -93,9 +95,22 @@ internal fun SecuritySubScreen(
     val argon2Offer         by viewModel.argon2Offer.collectAsState()
     val keepVaultsMounted   by viewModel.keepVaultsMounted.collectAsState()
     val appBiometricEnabled by viewModel.appBiometricEnabled.collectAsState()
+    var askPinForBiometric  by remember { mutableStateOf(false) }
     val notifications = LocalNotifications.current
 
     SubScreenScaffold(title = stringResource(R.string.settings_security_title), onBack = onBack) { innerPadding ->
+        if (askPinForBiometric) {
+            val enrolTitle    = stringResource(R.string.biometric_app_enable_title)
+            val enrolSubtitle = stringResource(R.string.biometric_confirm_subtitle)
+            PinDialog(
+                verify     = viewModel::verifyPin,
+                onDismiss  = { askPinForBiometric = false },
+                onVerified = {
+                    askPinForBiometric = false
+                    (context as? FragmentActivity)?.let { viewModel.enableAppBiometric(it, enrolTitle, enrolSubtitle) }
+                }
+            )
+        }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -113,8 +128,6 @@ internal fun SecuritySubScreen(
                     )
                 }
                 row { shape ->
-                    val enrolTitle    = stringResource(R.string.biometric_app_enable_title)
-                    val enrolSubtitle = stringResource(R.string.biometric_confirm_subtitle)
                     GroupedSwitch(
                         shape           = shape,
                         title           = stringResource(R.string.settings_security_biometric),
@@ -125,10 +138,9 @@ internal fun SecuritySubScreen(
                         checked         = appBiometricEnabled,
                         enabled         = viewModel.biometricAvailable,
                         onCheckedChange = { on ->
-                            if (!on) viewModel.disableAppBiometric()
-                            else (context as? FragmentActivity)?.let {
-                                viewModel.enableAppBiometric(it, enrolTitle, enrolSubtitle)
-                            }
+                            // A new way in is the PIN's to give: an app left open and any
+                            // finger the phone knows must not be enough to make one.
+                            if (on) askPinForBiometric = true else viewModel.disableAppBiometric()
                         }
                     )
                 }
@@ -452,6 +464,55 @@ private fun ScreenshotWarningOverlay(
             }
         }
     }
+}
+
+/** Asks for the app's PIN before something only its owner should turn on. */
+@Composable
+private fun PinDialog(
+    verify: suspend (String) -> Boolean,
+    onDismiss: () -> Unit,
+    onVerified: () -> Unit
+) {
+    val scope     = rememberCoroutineScope()
+    var pin       by remember { mutableStateOf("") }
+    var wrong     by remember { mutableStateOf(false) }
+    var verifying by remember { mutableStateOf(false) }
+
+    AppDialog(
+        onDismissRequest = { if (!verifying) onDismiss() },
+        title = { Text(stringResource(R.string.change_pin_enter_current)) },
+        text  = {
+            OutlinedTextField(
+                value                = pin,
+                onValueChange        = { pin = it.filter(Char::isDigit).take(PinManager.MAX_LENGTH); wrong = false },
+                label                = { Text(stringResource(R.string.settings_security_screenshot_pin_label)) },
+                isError              = wrong,
+                supportingText       = if (wrong) { { Text(stringResource(R.string.settings_security_screenshot_pin_error)) } } else null,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions      = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                singleLine           = true,
+                modifier             = Modifier.fillMaxWidth()
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    scope.launch {
+                        verifying = true
+                        val ok = verify(pin)
+                        verifying = false
+                        if (ok) onVerified() else { wrong = true; pin = "" }
+                    }
+                },
+                enabled = pin.length >= PinManager.MIN_LENGTH && !verifying
+            ) {
+                if (verifying) InlineSpinner() else Text(stringResource(R.string.panic_pin_btn_continue))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, enabled = !verifying) { Text(stringResource(R.string.common_cancel)) }
+        }
+    )
 }
 
 /**
