@@ -254,5 +254,4 @@ The cryptographic core (`app/src/main/cpp/veracrypt/`) incorporates source code 
 - **[Aire](https://github.com/awxkee/aire)** — image processing behind the photo editor
 - **[Coil](https://coil-kt.github.io/coil/)** — thumbnail and image loading
 - **[metadata-extractor](https://drewnoakes.com/code/exif/)** — EXIF and media metadata
-- **[Lottie](https://github.com/airbnb/lottie-android)** — animations
 - **[AboutLibraries](https://github.com/mikepenz/AboutLibraries)** — open-source license screen
