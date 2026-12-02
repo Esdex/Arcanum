@@ -1627,15 +1627,17 @@ class FileManagerViewModel @Inject constructor(
             runCatching { engine.createDirectory(handle, destPath) }
 
             val importedMedia = mutableListOf<Pair<String, Long>>()
-            val (count, skipped, hiddenProtected, failureCode, failedFiles) =
-                importFolderRecursive(context, handle, treeUri, rootDocId, destPath, importedMedia)
+            val result = importFolderRecursive(context, handle, treeUri, rootDocId, destPath, importedMedia)
+            val (count, skipped, hiddenProtected, failureCode, failedFiles) = result
 
             /* Read before finishOperation clears it. A stopped import must not take the
                source folder with it: most of it never came in. */
             val stopped = operationCancelled.value
 
-            val folderKept = deleteAfterImport && !stopped && !hiddenProtected && failureCode == null && count > 0 &&
-                !runCatching { DocumentsContract.deleteDocument(context.contentResolver, rootDocUri) }.getOrDefault(false)
+            /* The folder goes as one, with whatever is in it, so it goes only when all of that
+               came in. A name answered with Skip used to be deleted along with the rest. */
+            val folderKept = deleteAfterImport && !stopped && !(result.complete &&
+                runCatching { DocumentsContract.deleteDocument(context.contentResolver, rootDocUri) }.getOrDefault(false))
 
             refreshNow()
             finishOperation(done = count, skipped = skipped, failed = failedFiles)
@@ -1677,14 +1679,21 @@ class FileManagerViewModel @Inject constructor(
 
     /* More than a Triple should carry. [failed] counts the files that could not be written,
      * which the details sheet reports; [failureCode] is the first cause, which the banner
-     * names (#158). */
+     * names (#158). [leftOut] counts what never came in without being either of those: a
+     * child with no usable name, a file that would not open, a subfolder that would not list. */
     private data class FolderImport(
         val count: Int,
         val skipped: Int,
         val hiddenProtected: Boolean,
         val failureCode: Int?,
-        val failed: Int
-    )
+        val failed: Int,
+        val leftOut: Int
+    ) {
+        /** Everything the folder holds is in the vault, so nothing is lost with the folder. */
+        val complete: Boolean
+            get() = count > 0 && skipped == 0 && failed == 0 && leftOut == 0 &&
+                !hiddenProtected && failureCode == null
+    }
 
     /** What a folder holds, measured before anything is written. */
     private data class TreeCount(val files: Int, val folders: Int, val bytes: Long, val sizesKnown: Boolean)
@@ -1757,13 +1766,16 @@ class FileManagerViewModel @Inject constructor(
         var count           = 0
         var skipped         = 0
         var failed          = 0
+        var leftOut         = 0
         var stopped         = false
         var hiddenProtected = false
         /* First failing native code, or null while everything succeeded. */
         var failureCode: Int? = null
         val chunkSize       = 1 * 1024 * 1024
 
-        context.contentResolver.query(childrenUri, projection, null, null, null)?.use { cursor ->
+        val children = context.contentResolver.query(childrenUri, projection, null, null, null)
+        if (children == null) leftOut++
+        children?.use { cursor ->
             val idCol   = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
             val nameCol = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
             val mimeCol = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_MIME_TYPE)
@@ -1772,13 +1784,15 @@ class FileManagerViewModel @Inject constructor(
 
             while (cursor.moveToNext() && !hiddenProtected && failureCode == null && !stopped) {
                 if (cancelRequested()) { stopped = true; break }
-                val childDocId  = cursor.getString(idCol) ?: continue
-                val childName   = cursor.getString(nameCol) ?: continue
-                val childMime   = cursor.getString(mimeCol) ?: continue
+                val childDocId  = cursor.getString(idCol)
+                val childName   = cursor.getString(nameCol)
+                val childMime   = cursor.getString(mimeCol)
+                if (childDocId == null || childName == null || childMime == null) { leftOut++; continue }
                 // Strip any path components a hostile DocumentsProvider might smuggle in
                 // COLUMN_DISPLAY_NAME before using it as an in-vault path (defense-in-depth;
                 // the single-file import path sanitizes the same way).
-                val safeName    = sanitizeEntryName(childName) ?: continue
+                val safeName    = sanitizeEntryName(childName)
+                if (safeName == null) { leftOut++; continue }
 
                 try {
                     if (childMime == DocumentsContract.Document.MIME_TYPE_DIR) {
@@ -1790,6 +1804,7 @@ class FileManagerViewModel @Inject constructor(
                         count += sub.count
                         skipped += sub.skipped
                         failed += sub.failed
+                        leftOut += sub.leftOut
                         if (sub.hiddenProtected) hiddenProtected = true
                         if (sub.failureCode != null) failureCode = sub.failureCode
                     } else {
@@ -1807,7 +1822,9 @@ class FileManagerViewModel @Inject constructor(
                            batch it is counting against was measured before it started. */
                         operationNextItem(safeName, childSize)
                         var childFileSize = 0L
-                        context.contentResolver.openInputStream(childUri)?.use { input ->
+                        val stream = context.contentResolver.openInputStream(childUri)
+                        if (stream == null) { leftOut++; continue }
+                        stream.use { input ->
                             var offset = 0L
                             val buffer = ByteArray(chunkSize)
                             var read = 0
@@ -1854,7 +1871,7 @@ class FileManagerViewModel @Inject constructor(
                 } catch (_: Exception) { failureCode = VeraCryptEngine.ERR_FS }
             }
         }
-        return FolderImport(count, skipped, hiddenProtected, failureCode, failed)
+        return FolderImport(count, skipped, hiddenProtected, failureCode, failed, leftOut)
     }
 
     /**
