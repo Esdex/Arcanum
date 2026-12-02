@@ -37,6 +37,7 @@ import zip.arcanum.arcanum.containers.data.ContainerRepository
 import zip.arcanum.arcanum.containers.domain.Container
 import zip.arcanum.arcanum.files.data.FileBrowserPrefs
 import zip.arcanum.arcanum.files.data.fileManagerPrefs
+import zip.arcanum.arcanum.files.VaultFileCopy
 import zip.arcanum.arcanum.files.VaultPaths
 import zip.arcanum.arcanum.gallery.AudioPlayerQueue
 import zip.arcanum.arcanum.gallery.MediaScanner
@@ -966,9 +967,11 @@ class FileManagerViewModel @Inject constructor(
             var failed  = 0
             var skipped = 0
             val tally   = CarryTally()
-            val chunkSize = 1 * 1024 * 1024
 
-            for ((itemIndex, item) in toCopy.withIndex()) {
+            val live = liveEntries(sourceHandle, toCopy)
+            for ((itemIndex, picked) in toCopy.withIndex()) {
+                val item = live[picked.path]
+                if (item == null) { failed++; continue }
                 val parentDir = item.path.substringBeforeLast("/").let { if (it.isEmpty()) "/" else it }
                 val intoOwnFolder = destinationContainerId == sourceContainerId && parentDir == destinationPath
                 /* A copy of a folder inside itself keeps finding its own new copy and
@@ -1030,18 +1033,7 @@ class FileManagerViewModel @Inject constructor(
                             )
                         } else failed++
                     } else {
-                        var offset = 0L
-                        var writeOk = true
-                        while (offset < item.size) {
-                            val chunk = engine.readFile(sourceHandle, item.path, offset, chunkSize) ?: run { writeOk = false; break }
-                            val rc = engine.writeFile(destHandle, destItemPath, chunk, offset)
-                            if (rc != VeraCryptEngine.ERR_OK) { writeOk = false; break }
-                            offset += chunk.size
-                            operationBytes(offset)
-                            if (chunk.size < chunkSize) break
-                        }
-                        if (!writeOk) runCatching { engine.deleteFile(destHandle, destItemPath) }
-                        if (writeOk) {
+                        if (copyWhole(sourceHandle, item.path, destHandle, destItemPath, item.size, ::operationBytes)) {
                             count++
                             indexAndThumbnail(
                                 destHandle, destinationContainerId, listOf(destItemPath to item.size)
@@ -1108,7 +1100,10 @@ class FileManagerViewModel @Inject constructor(
             var skipped = 0
             val tally   = CarryTally()
 
-            for ((itemIndex, item) in toMove.withIndex()) {
+            val live = liveEntries(sourceHandle, toMove)
+            for ((itemIndex, picked) in toMove.withIndex()) {
+                val item = live[picked.path]
+                if (item == null) { failed++; continue }
                 val parentDir = item.path.substringBeforeLast("/").let { if (it.isEmpty()) "/" else it }
                 if (destinationContainerId == sourceContainerId && parentDir == destinationPath) { skipped++; continue }
                 /* Never a folder into itself or into one of its own (#208). On FAT and
@@ -2233,28 +2228,46 @@ class FileManagerViewModel @Inject constructor(
         return null
     }
 
-    private suspend fun moveFile(
+    /** The original goes only once every byte of it is in the other vault. */
+    private fun moveFile(
         srcHandle: Long, srcPath: String,
         destHandle: Long, destPath: String,
         fileSize: Long
     ): Boolean {
-        val chunkSize = 1 * 1024 * 1024
-        return try {
-            var offset = 0L
-            while (offset < fileSize) {
-                val chunk = engine.readFile(srcHandle, srcPath, offset, chunkSize) ?: return false
-                val rc = engine.writeFile(destHandle, destPath, chunk, offset)
-                if (rc != VeraCryptEngine.ERR_OK) {
-                    runCatching { engine.deleteFile(destHandle, destPath) }
-                    return false
-                }
-                offset += chunk.size
-                if (chunk.size < chunkSize) break
-            }
-            runCatching { engine.deleteFile(srcHandle, srcPath) }
-            true
-        } catch (_: Exception) { false }
+        if (!copyWhole(srcHandle, srcPath, destHandle, destPath, fileSize)) return false
+        runCatching { engine.deleteFile(srcHandle, srcPath) }
+        return true
     }
+
+    /** One file, vault to vault: all of it, or nothing left where it was going. */
+    private fun copyWhole(
+        srcHandle: Long, srcPath: String,
+        destHandle: Long, destPath: String,
+        size: Long,
+        onBytes: (Long) -> Unit = {}
+    ): Boolean {
+        val whole = runCatching {
+            VaultFileCopy.copy(
+                size        = size,
+                onBytes     = onBytes,
+                createEmpty = { engine.writeAt(destHandle, destPath, ByteArray(0), 0L) },
+                read        = { offset, length -> engine.readFile(srcHandle, srcPath, offset, length) },
+                write       = { chunk, offset -> engine.writeFile(destHandle, destPath, chunk, offset) }
+            )
+        }.getOrDefault(false)
+        if (!whole) runCatching { engine.deleteFile(destHandle, destPath) }
+        return whole
+    }
+
+    /**
+     * The picked items as the vault has them now, by path. What picked them may be out of
+     * date: the gallery goes by its index, and another app writing a photo over SAF does not
+     * update that, so its size there can be the old one (#206).
+     */
+    private fun liveEntries(handle: Long, items: List<NativeFileInfo>): Map<String, NativeFileInfo> =
+        items.map { it.path.substringBeforeLast('/').ifEmpty { "/" } }.distinct()
+            .flatMap { dir -> runCatching { engine.listFilesOrNull(handle, dir)?.toList() }.getOrNull().orEmpty() }
+            .associateBy { it.path }
 
     /**
      * Writes one file out through SAF. Shared by the picked items and by the walk, so
@@ -2386,7 +2399,6 @@ class FileManagerViewModel @Inject constructor(
             val entries = engine.listFilesOrNull(srcHandle, srcPath)?.toList()
                 ?: return false
             var allCopied = true
-            val chunkSize = 1 * 1024 * 1024
             val sameVault = srcHandle == destHandle
             for (entry in entries) {
                 val srcEntry  = if (srcPath  == "/") "/${entry.name}" else "$srcPath/${entry.name}"
@@ -2419,18 +2431,7 @@ class FileManagerViewModel @Inject constructor(
                 val copied = if (entry.opensAsDirectory) {
                     copyDirectoryRecursive(srcHandle, srcEntry, destHandle, destEntry, tally)
                 } else {
-                    var offset = 0L
-                    var ok = true
-                    while (offset < entry.size) {
-                        val chunk = engine.readFile(srcHandle, srcEntry, offset, chunkSize)
-                            ?: run { ok = false; break }
-                        val rc = engine.writeFile(destHandle, destEntry, chunk, offset)
-                        if (rc != VeraCryptEngine.ERR_OK) { ok = false; break }
-                        offset += chunk.size
-                        if (chunk.size < chunkSize) break
-                    }
-                    if (!ok) runCatching { engine.deleteFile(destHandle, destEntry) }
-                    ok
+                    copyWhole(srcHandle, srcEntry, destHandle, destEntry, entry.size)
                 }
                 if (!copied) allCopied = false
             }
