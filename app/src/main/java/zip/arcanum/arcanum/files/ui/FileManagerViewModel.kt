@@ -1589,6 +1589,10 @@ class FileManagerViewModel @Inject constructor(
                 skipped > 0          -> InAppNotification.FilesImported(0, skipped)
                 else                 -> null
             })
+            /* A stop or a failure has its own banner, which has no room for this, and the
+               files already in may have left originals that were to be deleted. */
+            if (originalsKept > 0 && (stopped || hiddenProtected || failureCode != null))
+                notifications.notify(InAppNotification.FilesImported(count, skipped, originalsKept))
             /* What did land is indexed even when the rest was stopped: those files are in
                the vault and the gallery has to know about them. */
             if (importedMedia.isNotEmpty()) {
@@ -1653,7 +1657,7 @@ class FileManagerViewModel @Inject constructor(
                 hiddenProtected      -> InAppNotification.HiddenVolumeWriteProtection
                 failureCode != null  -> InAppNotification.ImportFailed(importFailureReason(failureCode))
                 count > 0            -> InAppNotification.FilesImported(count, skipped, if (folderKept) 1 else 0)
-                skipped > 0          -> InAppNotification.FilesImported(0, skipped)
+                skipped > 0          -> InAppNotification.FilesImported(0, skipped, if (folderKept) 1 else 0)
                 else                 -> null
             })
             if (importedMedia.isNotEmpty()) {
