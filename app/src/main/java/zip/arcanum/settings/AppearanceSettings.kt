@@ -68,6 +68,7 @@ private data class AppLanguage(val tag: String, val nativeName: String)
 private val SUPPORTED_LANGUAGES = listOf(
     AppLanguage("",      "System default"),
     AppLanguage("en",    "English"),
+    AppLanguage("ar",    "العربية"),
     AppLanguage("de",    "Deutsch"),
     AppLanguage("es",    "Español"),
     AppLanguage("fr",    "Français"),
