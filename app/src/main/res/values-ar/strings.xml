@@ -110,10 +110,16 @@
     <string name="notif_already_here_subtitle">هذه العناصر موجودة في هذا المجلد بالفعل</string>
     <plurals name="notif_files_skipped">
         <item quantity="one">كان %d ملف موجودًا بالفعل ولم يُلمس</item>
+        <item quantity="two">كان ملفان موجودين بالفعل ولم يُلمسا</item>
+        <item quantity="few">كانت %d ملفات موجودة بالفعل ولم تُلمس</item>
+        <item quantity="many">كان %d ملفًا موجودًا بالفعل ولم يُلمس</item>
         <item quantity="other">كانت %d ملفات موجودة بالفعل ولم تُلمس</item>
     </plurals>
     <plurals name="notif_import_originals_kept">
         <item quantity="one">تعذّر حذف %d أصل ولا يزال في مكانه</item>
+        <item quantity="two">تعذّر حذف أصلين ولا يزالان في مكانهما</item>
+        <item quantity="few">تعذّر حذف %d أصول ولا تزال في مكانها</item>
+        <item quantity="many">تعذّر حذف %d أصلًا ولا يزال في مكانه</item>
         <item quantity="other">تعذّر حذف %d من الأصول ولا تزال في مكانها</item>
     </plurals>
     <string name="import_conflict_title">هذا الاسم مستخدم بالفعل</string>
@@ -158,6 +164,9 @@
     <string name="notif_import_cancelled">توقف الاستيراد</string>
     <plurals name="notif_import_cancelled_body">
         <item quantity="one">كان ملف واحد قد دخل قبل التوقف</item>
+        <item quantity="two">كان ملفان قد دخلا قبل التوقف</item>
+        <item quantity="few">كانت %d ملفات قد دخلت قبل التوقف</item>
+        <item quantity="many">كان %d ملفًا قد دخل قبل التوقف</item>
         <item quantity="other">كانت %d ملفات قد دخلت قبل التوقف</item>
     </plurals>
     <string name="notif_files_exported_subtitle">حُفظ في المجلد المحدد</string>
@@ -179,50 +188,86 @@
 
     <plurals name="notif_items_copied">
         <item quantity="one">تم نسخ %1$d عنصر</item>
+        <item quantity="two">تم نسخ عنصرين</item>
+        <item quantity="few">تم نسخ %1$d عناصر</item>
+        <item quantity="many">تم نسخ %1$d عنصرًا</item>
         <item quantity="other">تم نسخ %1$d عناصر</item>
     </plurals>
     <plurals name="files_delete_also_elsewhere_many">
         <item quantity="one">%1$d منها موجود أيضًا في مكان آخر وسيبقى هناك.</item>
+        <item quantity="two">%1$d منها موجودان أيضًا في مكان آخر وسيبقيان هناك.</item>
+        <item quantity="few">%1$d منها موجودة أيضًا في أماكن أخرى وستبقى هناك.</item>
+        <item quantity="many">%1$d منها موجود أيضًا في أماكن أخرى وسيبقى هناك.</item>
         <item quantity="other">%1$d منها موجودة أيضًا في أماكن أخرى وستبقى هناك.</item>
     </plurals>
     <plurals name="files_props_places_count">
         <item quantity="one">%1$d مكان</item>
+        <item quantity="two">مكانان</item>
+        <item quantity="few">%1$d أماكن</item>
+        <item quantity="many">%1$d مكانًا</item>
         <item quantity="other">%1$d أماكن</item>
     </plurals>
     <plurals name="notif_items_linked">
         <item quantity="one">تم ربط %1$d عنصر</item>
+        <item quantity="two">تم ربط عنصرين</item>
+        <item quantity="few">تم ربط %1$d عناصر</item>
+        <item quantity="many">تم ربط %1$d عنصرًا</item>
         <item quantity="other">تم ربط %1$d عناصر</item>
     </plurals>
     <plurals name="notif_items_left_behind">
         <item quantity="one">بقي %1$d عنصر في مكانه</item>
+        <item quantity="two">بقي عنصران في مكانهما</item>
+        <item quantity="few">بقيت %1$d عناصر في أماكنها</item>
+        <item quantity="many">بقي %1$d عنصرًا في مكانه</item>
         <item quantity="other">بقيت %1$d عناصر في أماكنها</item>
     </plurals>
     <plurals name="notif_items_moved">
         <item quantity="one">تم نقل %1$d عنصر</item>
+        <item quantity="two">تم نقل عنصرين</item>
+        <item quantity="few">تم نقل %1$d عناصر</item>
+        <item quantity="many">تم نقل %1$d عنصرًا</item>
         <item quantity="other">تم نقل %1$d عناصر</item>
     </plurals>
     <plurals name="notif_items_deleted">
         <item quantity="one">تم حذف %1$d عنصر</item>
+        <item quantity="two">تم حذف عنصرين</item>
+        <item quantity="few">تم حذف %1$d عناصر</item>
+        <item quantity="many">تم حذف %1$d عنصرًا</item>
         <item quantity="other">تم حذف %1$d عناصر</item>
     </plurals>
     <plurals name="notif_files_imported">
         <item quantity="one">تم استيراد %1$d ملف</item>
+        <item quantity="two">تم استيراد ملفين</item>
+        <item quantity="few">تم استيراد %1$d ملفات</item>
+        <item quantity="many">تم استيراد %1$d ملفًا</item>
         <item quantity="other">تم استيراد %1$d ملفات</item>
     </plurals>
     <plurals name="notif_files_exported_failed">
         <item quantity="one">لم يخرج %1$d ملف كاملًا، وأُبقي بصيغة .part</item>
+        <item quantity="two">لم يخرج ملفان كاملين، وأُبقيا بصيغة .part</item>
+        <item quantity="few">لم تخرج %1$d ملفات كاملة، وأُبقيت بصيغة .part</item>
+        <item quantity="many">لم يخرج %1$d ملفًا كاملًا، وأُبقي بصيغة .part</item>
         <item quantity="other">لم تخرج %1$d ملفات كاملة، وأُبقيت بصيغة .part</item>
     </plurals>
     <plurals name="notif_files_exported_skipped">
         <item quantity="one">تعذّر خروج %1$d عنصر من الخزنة</item>
+        <item quantity="two">تعذّر خروج عنصرين من الخزنة</item>
+        <item quantity="few">تعذّر خروج %1$d عناصر من الخزنة</item>
+        <item quantity="many">تعذّر خروج %1$d عنصرًا من الخزنة</item>
         <item quantity="other">تعذّر خروج %1$d عناصر من الخزنة</item>
     </plurals>
     <plurals name="notif_files_exported_copies">
         <item quantity="one">خرج %1$d ملف على شكل أكثر من نسخة</item>
+        <item quantity="two">خرج ملفان على شكل أكثر من نسخة</item>
+        <item quantity="few">خرجت %1$d ملفات على شكل أكثر من نسخة</item>
+        <item quantity="many">خرج %1$d ملفًا على شكل أكثر من نسخة</item>
         <item quantity="other">خرجت %1$d ملفات على شكل أكثر من نسخة</item>
     </plurals>
     <plurals name="notif_files_exported">
         <item quantity="one">تم تصدير %1$d ملف</item>
+        <item quantity="two">تم تصدير ملفين</item>
+        <item quantity="few">تم تصدير %1$d ملفات</item>
+        <item quantity="many">تم تصدير %1$d ملفًا</item>
         <item quantity="other">تم تصدير %1$d ملفات</item>
     </plurals>
 
@@ -553,6 +598,9 @@
 
     <plurals name="files_delete_count">
         <item quantity="one">حذف %1$d عنصر؟</item>
+        <item quantity="two">حذف عنصرين؟</item>
+        <item quantity="few">حذف %1$d عناصر؟</item>
+        <item quantity="many">حذف %1$d عنصرًا؟</item>
         <item quantity="other">حذف %1$d عناصر؟</item>
     </plurals>
 
@@ -608,6 +656,9 @@
     <string name="track_info_stereo">ستيريو</string>
     <plurals name="track_info_channels">
         <item quantity="one">%d قناة</item>
+        <item quantity="two">قناتان</item>
+        <item quantity="few">%d قنوات</item>
+        <item quantity="many">%d قناة</item>
         <item quantity="other">%d قنوات</item>
     </plurals>
     <string name="track_info_modified">آخر تعديل %s</string>
@@ -641,6 +692,9 @@
     <string name="vault_cd_forget_selected">نسيان المحدد</string>
     <plurals name="vault_forget_many_title">
         <item quantity="one">نسيان %1$d خزنة؟</item>
+        <item quantity="two">نسيان خزنتين؟</item>
+        <item quantity="few">نسيان %1$d خزائن؟</item>
+        <item quantity="many">نسيان %1$d خزنة؟</item>
         <item quantity="other">نسيان %1$d خزائن؟</item>
     </plurals>
     <string name="vault_forget_many_body">سينسى Arcanum هذه الخزائن ويحذف كل ما خزّنه مؤقتًا عنها — المصغّرات وفهرس محتوياتها. الخزائن نفسها لا تُمسّ: ملفاتها الحاوية، وأي أقراص، تبقى كما هي تمامًا، ويمكنك إضافتها مجددًا في أي وقت.</string>
@@ -767,18 +821,30 @@
     <string name="settings_about_debug_enabled">وضع التصحيح مفعّل</string>
     <plurals name="settings_about_debug_taps">
         <item quantity="one">نقرة أخرى للفتح</item>
+        <item quantity="two">نقرتان أخريان للفتح</item>
+        <item quantity="few">%d نقرات أخرى للفتح</item>
+        <item quantity="many">%d نقرة أخرى للفتح</item>
         <item quantity="other">%d نقرات أخرى للفتح</item>
     </plurals>
     <plurals name="share_target_pick_vault">
         <item quantity="one">اختر خزنة لحفظ الملف فيها</item>
+        <item quantity="two">اختر خزنة لحفظ ملفين فيها</item>
+        <item quantity="few">اختر خزنة لحفظ %d ملفات فيها</item>
+        <item quantity="many">اختر خزنة لحفظ %d ملفًا فيها</item>
         <item quantity="other">اختر خزنة لحفظ %d ملفات فيها</item>
     </plurals>
     <plurals name="share_target_save_here">
         <item quantity="one">حفظ الملف هنا</item>
+        <item quantity="two">حفظ ملفين هنا</item>
+        <item quantity="few">حفظ %d ملفات هنا</item>
+        <item quantity="many">حفظ %d ملفًا هنا</item>
         <item quantity="other">حفظ %d ملفات هنا</item>
     </plurals>
     <plurals name="share_saved_toast">
         <item quantity="one">حُفظ ملف واحد في الخزنة</item>
+        <item quantity="two">حُفظ ملفان في الخزنة</item>
+        <item quantity="few">حُفظت %d ملفات في الخزنة</item>
+        <item quantity="many">حُفظ %d ملفًا في الخزنة</item>
         <item quantity="other">حُفظت %d ملفات في الخزنة</item>
     </plurals>
     <string name="settings_security_group_unlock">الدخول</string>
@@ -1111,6 +1177,9 @@
 
     <plurals name="create_keyfile_count">
         <item quantity="one">أُضيف %1$d ملف مفتاح</item>
+        <item quantity="two">أُضيف ملفّا مفتاح</item>
+        <item quantity="few">أُضيفت %1$d ملفات مفاتيح</item>
+        <item quantity="many">أُضيف %1$d ملف مفتاح</item>
         <item quantity="other">أُضيفت %1$d ملفات مفاتيح</item>
     </plurals>
 
@@ -1240,6 +1309,9 @@
 
     <plurals name="mount_media_files">
         <item quantity="one">%1$d ملف وسائط</item>
+        <item quantity="two">ملفا وسائط</item>
+        <item quantity="few">%1$d ملفات وسائط</item>
+        <item quantity="many">%1$d ملف وسائط</item>
         <item quantity="other">%1$d ملفات وسائط</item>
     </plurals>
 
