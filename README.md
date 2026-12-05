@@ -87,7 +87,7 @@
 **UI**
 - 🎨 AMOLED Glass theme — frosted-glass system bars and dialogs on pure black
 - 🌙 Dynamic Color (Material You) support
-- 🌍 14 languages, switchable inside the app
+- 🌍 15 languages, switchable inside the app
 - 🧭 Pick the tab a vault opens on
 - 📱 Edge-to-edge, Android 10+
 
